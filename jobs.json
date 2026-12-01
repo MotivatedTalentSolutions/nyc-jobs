@@ -7,7 +7,8 @@
   "borough": "Citywide",
   "type": "Full-time",
   "category": "Student services",
-  "url": "https://job-boards.greenhouse.io/achievementfirstnetworksupportcareers/jobs/6265537004"
+  "url": "https://job-boards.greenhouse.io/achievementfirstnetworksupportcareers/jobs/6265537004",
+  "summary": "Every AF school in New York depends on families choosing us, enrolling, and showing up on the first day, and that is getting harder."
  },
  {
   "id": "gh-ambercharterschools-7999555003",
@@ -16,7 +17,7 @@
   "location": "Amber Charter School Kingsbridge",
   "borough": "Bronx",
   "category": "Instructional support",
-  "salary": "$87,000 to $89,610",
+  "salary": "$87,000-$89,610",
   "salaryMin": 87000,
   "url": "https://job-boards.greenhouse.io/ambercharterschools/jobs/7999555003"
  },
@@ -27,7 +28,7 @@
   "location": "Amber Charter School East Harlem",
   "borough": "Manhattan",
   "category": "Teaching",
-  "salary": "$63,781 to $106,246",
+  "salary": "$63,781-$106,246",
   "salaryMin": 63781,
   "url": "https://job-boards.greenhouse.io/ambercharterschools/jobs/8196601003"
  },
@@ -38,7 +39,7 @@
   "location": "Amber Charter School Kingsbridge",
   "borough": "Bronx",
   "category": "Student services",
-  "salary": "$87,000 to $92,298",
+  "salary": "$87,000-$92,298",
   "salaryMin": 87000,
   "url": "https://job-boards.greenhouse.io/ambercharterschools/jobs/8034879003"
  },
@@ -49,7 +50,7 @@
   "location": "Amber Charter School East Harlem",
   "borough": "Manhattan",
   "category": "Teaching",
-  "salary": "$34,963 to $56,494",
+  "salary": "$34,963-$56,494",
   "salaryMin": 34963,
   "url": "https://job-boards.greenhouse.io/ambercharterschools/jobs/8200967003"
  },
@@ -60,9 +61,10 @@
   "location": "Bronx, NY",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$71,020 to $119,000",
+  "salary": "$71,020-$119,000",
   "salaryMin": 71020,
-  "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5239252007"
+  "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5239252007",
+  "summary": "All Brilla teachers share a relentless belief and focus that scholars can and will achieve excellent academic outcomes and a robust character education."
  },
  {
   "id": "gh-brillapubliccharterschools-5286027007",
@@ -71,9 +73,10 @@
   "location": "Bronx, NY",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$71,020 to $119,000",
+  "salary": "$71,020-$119,000",
   "salaryMin": 71020,
-  "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5286027007"
+  "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5286027007",
+  "summary": "All Brilla teachers share a relentless belief and focus that scholars can and will achieve excellent academic outcomes and a robust character education."
  },
  {
   "id": "gh-brillapubliccharterschools-5306736007",
@@ -82,9 +85,10 @@
   "location": "Bronx, NY",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$71,020 to $119,000",
+  "salary": "$71,020-$119,000",
   "salaryMin": 71020,
-  "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5306736007"
+  "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5306736007",
+  "summary": "All Brilla teachers share a relentless belief and focus that scholars can and will achieve excellent academic outcomes and a robust character education."
  },
  {
   "id": "gh-brillapubliccharterschools-5042762007",
@@ -93,7 +97,7 @@
   "location": "Bronx, NY",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$71,020 to $115,479",
+  "salary": "$71,020-$115,479",
   "salaryMin": 71020,
   "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5042762007"
  },
@@ -104,9 +108,10 @@
   "location": "Bronx, NY",
   "borough": "Bronx",
   "category": "Network and central office",
-  "salary": "$71,020 to $119,000",
+  "salary": "$71,020-$119,000",
   "salaryMin": 71020,
-  "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5293499007"
+  "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5293499007",
+  "summary": "All Brilla teachers share a relentless belief and focus that scholars can and will achieve excellent academic outcomes and a robust character education."
  },
  {
   "id": "gh-brillapubliccharterschools-5308310007",
@@ -115,7 +120,7 @@
   "location": "Bronx, NY",
   "borough": "Bronx",
   "category": "School leadership",
-  "salary": "$118,205 to $142,674",
+  "salary": "$118,205-$142,674",
   "salaryMin": 118205,
   "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5308310007"
  },
@@ -128,7 +133,8 @@
   "category": "Teaching",
   "salary": "$31 per hour",
   "salaryMin": 64480,
-  "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5042882007"
+  "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5042882007",
+  "summary": "Brilla Public Charter Schools is seeking a reliable and dedicated part-time Flex Teacher to join our team."
  },
  {
   "id": "gh-brillapubliccharterschools-5296313007",
@@ -137,7 +143,7 @@
   "location": "Bronx, NY",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$71,020 to $119,000",
+  "salary": "$71,020-$119,000",
   "salaryMin": 71020,
   "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5296313007"
  },
@@ -148,9 +154,10 @@
   "location": "Bronx, NY",
   "borough": "Bronx",
   "category": "Student services",
-  "salary": "$87,386 to $104,255",
+  "salary": "$87,386-$104,255",
   "salaryMin": 87386,
-  "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5280629007"
+  "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5280629007",
+  "summary": "The Social Worker provides direct counseling services to students according to what is mandated on their Individualized Education Plans (IEPs)."
  },
  {
   "id": "gh-brillapubliccharterschools-5044185007",
@@ -159,7 +166,7 @@
   "location": "Bronx, NY",
   "borough": "Bronx",
   "category": "Network and central office",
-  "salary": "$92,386 to $109,255",
+  "salary": "$92,386-$109,255",
   "salaryMin": 92386,
   "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5044185007"
  },
@@ -170,7 +177,7 @@
   "location": "Bronx, NY",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$71,020 to $115,479",
+  "salary": "$71,020-$115,479",
   "salaryMin": 71020,
   "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5250248007"
  },
@@ -181,7 +188,7 @@
   "location": "Bronx, NY",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$71,020 to $115,479",
+  "salary": "$71,020-$115,479",
   "salaryMin": 71020,
   "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5250235007"
  },
@@ -195,6 +202,266 @@
   "url": "https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5210377007"
  },
  {
+  "id": "lv-classicalcharterschools-041ee287-b874-4526-b0b1-efa04a9d3173",
+  "title": "2027 ClassiCorps Teaching Fellowship",
+  "org": "Classical Charter Schools",
+  "location": "977 Fox Street, Bronx, NY 10459",
+  "borough": "Bronx",
+  "workMode": "Remote",
+  "type": "Regular Full-Time",
+  "category": "Teaching",
+  "salary": "$67,000",
+  "salaryMin": 67000,
+  "url": "https://jobs.lever.co/classicalcharterschools/041ee287-b874-4526-b0b1-efa04a9d3173"
+ },
+ {
+  "id": "lv-classicalcharterschools-75d76f06-9571-4341-abe6-4d3fa416173f",
+  "title": "Art Teacher (2026-2027)",
+  "org": "Classical Charter Schools",
+  "location": "Bronx, NY",
+  "borough": "Bronx",
+  "type": "Regular Full-Time",
+  "category": "Teaching",
+  "salary": [
+   "$52,000-$105,000",
+   52000
+  ],
+  "salaryMin": 52000.0,
+  "url": "https://jobs.lever.co/classicalcharterschools/75d76f06-9571-4341-abe6-4d3fa416173f"
+ },
+ {
+  "id": "lv-classicalcharterschools-e10bdb4a-0e60-48f3-b4cf-ff26719bf846",
+  "title": "Elementary Teacher (2026-2027)",
+  "org": "Classical Charter Schools",
+  "location": "Bronx, NY",
+  "borough": "Bronx",
+  "type": "Regular Full-Time",
+  "category": "Teaching",
+  "salary": [
+   "$52,000-$105,000",
+   52000
+  ],
+  "salaryMin": 52000.0,
+  "url": "https://jobs.lever.co/classicalcharterschools/e10bdb4a-0e60-48f3-b4cf-ff26719bf846"
+ },
+ {
+  "id": "lv-classicalcharterschools-7528ba38-d3ec-476a-8e02-7b84d69d84e3",
+  "title": "Kindergarten Associate Teacher (2026-2027)",
+  "org": "Classical Charter Schools",
+  "location": "Bronx, NY",
+  "borough": "Bronx",
+  "type": "Regular Full-Time",
+  "category": "Teaching",
+  "salary": [
+   "$52,000-$60,000",
+   52000
+  ],
+  "salaryMin": 52000.0,
+  "url": "https://jobs.lever.co/classicalcharterschools/7528ba38-d3ec-476a-8e02-7b84d69d84e3"
+ },
+ {
+  "id": "lv-classicalcharterschools-d698e5c1-321e-4217-b753-3546c384b9d8",
+  "title": "Middle School Math Teacher (2026-2027)",
+  "org": "Classical Charter Schools",
+  "location": "Bronx, NY",
+  "borough": "Bronx",
+  "type": "Regular Full-Time",
+  "category": "Teaching",
+  "salary": [
+   "$52,000-$105,000",
+   52000
+  ],
+  "salaryMin": 52000.0,
+  "url": "https://jobs.lever.co/classicalcharterschools/d698e5c1-321e-4217-b753-3546c384b9d8"
+ },
+ {
+  "id": "lv-classicalcharterschools-a413b43a-d0c6-49b5-b2aa-3c00feecceba",
+  "title": "Middle School Science Teacher (2026-2027)",
+  "org": "Classical Charter Schools",
+  "location": "Bronx, NY",
+  "borough": "Bronx",
+  "type": "Regular Full-Time",
+  "category": "Teaching",
+  "salary": [
+   "$52,000-$105,000",
+   52000
+  ],
+  "salaryMin": 52000.0,
+  "url": "https://jobs.lever.co/classicalcharterschools/a413b43a-d0c6-49b5-b2aa-3c00feecceba"
+ },
+ {
+  "id": "lv-classicalcharterschools-8afd8fc4-96db-4588-95f3-84282d77bdf3",
+  "title": "Music & Band Teacher (2026-2027)",
+  "org": "Classical Charter Schools",
+  "location": "Bronx, NY",
+  "borough": "Bronx",
+  "type": "Regular Full-Time",
+  "category": "Teaching",
+  "salary": [
+   "$52,000-$105,000",
+   52000
+  ],
+  "salaryMin": 52000.0,
+  "url": "https://jobs.lever.co/classicalcharterschools/8afd8fc4-96db-4588-95f3-84282d77bdf3"
+ },
+ {
+  "id": "lv-classicalcharterschools-a076617e-6582-4141-89d1-b45348f78f30",
+  "title": "Operations Associate (2026-2027)",
+  "org": "Classical Charter Schools",
+  "location": "977 Fox Street, Bronx, NY 10459",
+  "borough": "Bronx",
+  "type": "Regular Full-Time",
+  "category": "Operations and facilities",
+  "salary": "$58,000-$75,000",
+  "salaryMin": 58000,
+  "url": "https://jobs.lever.co/classicalcharterschools/a076617e-6582-4141-89d1-b45348f78f30"
+ },
+ {
+  "id": "lv-classicalcharterschools-6bad1be6-5d25-4493-9ed7-fbb4987198c8",
+  "title": "Resident Substitute Teacher",
+  "org": "Classical Charter Schools",
+  "location": "977 Fox Street, Bronx, NY 10459",
+  "borough": "Bronx",
+  "type": "Regular Full-Time",
+  "category": "Teaching",
+  "salary": "$52,000-$60,000",
+  "salaryMin": 52000,
+  "url": "https://jobs.lever.co/classicalcharterschools/6bad1be6-5d25-4493-9ed7-fbb4987198c8"
+ },
+ {
+  "id": "lv-classicalcharterschools-4fb86c57-99b1-4dbb-8ab5-4491eee09f28",
+  "title": "Special Education Teacher",
+  "org": "Classical Charter Schools",
+  "location": "Bronx, NY",
+  "borough": "Bronx",
+  "type": "Regular Full-Time",
+  "category": "Teaching",
+  "salary": "$52,000-$105,000",
+  "salaryMin": 52000,
+  "url": "https://jobs.lever.co/classicalcharterschools/4fb86c57-99b1-4dbb-8ab5-4491eee09f28"
+ },
+ {
+  "id": "gh-coneyislandprep-8399953",
+  "title": "2026-2027 Lower Elementary School Kindergarten Teacher",
+  "org": "Coney Island Prep",
+  "location": "Brooklyn, New York, United States",
+  "borough": "Brooklyn",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$71,250-$97,750",
+  "salaryMin": 71250,
+  "url": "https://job-boards.greenhouse.io/coneyislandprep/jobs/8399953"
+ },
+ {
+  "id": "gh-coneyislandprep-8358888",
+  "title": "2026-2027 Lower Elementary School Temporary Leave Replacement Drama Teacher",
+  "org": "Coney Island Prep",
+  "location": "Brooklyn, New York, United States",
+  "borough": "Brooklyn",
+  "type": "Temporary or seasonal",
+  "category": "Teaching",
+  "salary": "$71,250-$97,750",
+  "salaryMin": 71250,
+  "url": "https://job-boards.greenhouse.io/coneyislandprep/jobs/8358888"
+ },
+ {
+  "id": "gh-coneyislandprep-8214456",
+  "title": "2026-2027 Middle School Physical Education and Health Teacher",
+  "org": "Coney Island Prep",
+  "location": "Brooklyn, New York, United States",
+  "borough": "Brooklyn",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$71,250-$97,750",
+  "salaryMin": 71250,
+  "url": "https://job-boards.greenhouse.io/coneyislandprep/jobs/8214456"
+ },
+ {
+  "id": "gh-coneyislandprep-8302256",
+  "title": "2026-2027 Middle School Social Worker",
+  "org": "Coney Island Prep",
+  "location": "Brooklyn, New York, United States",
+  "borough": "Brooklyn",
+  "type": "Full-time",
+  "category": "Student services",
+  "salary": "$80,000-$85,000",
+  "salaryMin": 80000,
+  "url": "https://job-boards.greenhouse.io/coneyislandprep/jobs/8302256"
+ },
+ {
+  "id": "gh-coneyislandprep-7326574",
+  "title": "2026-2027 Upper Elementary School STEM Teacher",
+  "org": "Coney Island Prep",
+  "location": "Brooklyn, New York, United States",
+  "borough": "Brooklyn",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$71,250-$97,750",
+  "salaryMin": 71250,
+  "url": "https://job-boards.greenhouse.io/coneyislandprep/jobs/7326574"
+ },
+ {
+  "id": "gh-coneyislandprep-8395502",
+  "title": "Facilities Manager - Leave Replacement",
+  "org": "Coney Island Prep",
+  "location": "Brooklyn, New York, United States",
+  "borough": "Brooklyn",
+  "workMode": "On-site",
+  "type": "Full-time",
+  "category": "Operations and facilities",
+  "salary": "$70,000-$85,000",
+  "salaryMin": 70000,
+  "url": "https://job-boards.greenhouse.io/coneyislandprep/jobs/8395502"
+ },
+ {
+  "id": "gh-coneyislandprep-8249494",
+  "title": "Family and Community Engagement Manager",
+  "org": "Coney Island Prep",
+  "location": "Brooklyn, New York, United States",
+  "borough": "Brooklyn",
+  "type": "Full-time",
+  "category": "Network and central office",
+  "salary": "$70,000-$85,000",
+  "salaryMin": 70000,
+  "url": "https://job-boards.greenhouse.io/coneyislandprep/jobs/8249494"
+ },
+ {
+  "id": "gh-coneyislandprep-8337406",
+  "title": "High School Principal",
+  "org": "Coney Island Prep",
+  "location": "Brooklyn, New York, United States",
+  "borough": "Brooklyn",
+  "type": "Full-time",
+  "category": "School leadership",
+  "salary": "$145,000",
+  "salaryMin": 145000,
+  "url": "https://job-boards.greenhouse.io/coneyislandprep/jobs/8337406"
+ },
+ {
+  "id": "gh-coneyislandprep-8365227",
+  "title": "Operations Associate - Middle School",
+  "org": "Coney Island Prep",
+  "location": "Brooklyn, New York, United States",
+  "borough": "Brooklyn",
+  "type": "Full-time",
+  "category": "Operations and facilities",
+  "salary": "$60,500",
+  "salaryMin": 60500,
+  "url": "https://job-boards.greenhouse.io/coneyislandprep/jobs/8365227"
+ },
+ {
+  "id": "gh-coneyislandprep-8156510",
+  "title": "Postsecondary Success Counselor - High School (Leave Replacement)",
+  "org": "Coney Island Prep",
+  "location": "Brooklyn, New York, United States",
+  "borough": "Brooklyn",
+  "type": "Full-time",
+  "category": "Student services",
+  "salary": "$80,000-$85,000",
+  "salaryMin": 80000,
+  "url": "https://job-boards.greenhouse.io/coneyislandprep/jobs/8156510"
+ },
+ {
   "id": "gh-democracypreppublicschools-8167661",
   "title": "Administrative Manager",
   "org": "Democracy Prep",
@@ -202,7 +469,7 @@
   "borough": "Citywide",
   "workMode": "Remote",
   "category": "Network and central office",
-  "salary": "$66,300 to $74,100",
+  "salary": "$66,300-$74,100",
   "salaryMin": 66300,
   "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/8167661"
  },
@@ -222,7 +489,7 @@
   "location": "New York City, NY",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$115,000 to $135,000",
+  "salary": "$115,000-$135,000",
   "salaryMin": 115000,
   "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/8210095"
  },
@@ -257,7 +524,7 @@
   "borough": "Citywide",
   "workMode": "Remote",
   "category": "Teaching",
-  "salary": "$73,000 to $152,581",
+  "salary": "$73,000-$152,581",
   "salaryMin": 73000,
   "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7659336"
  },
@@ -281,7 +548,7 @@
   "borough": "Citywide",
   "workMode": "Remote",
   "category": "Teaching",
-  "salary": "$73,000 to $152,581",
+  "salary": "$73,000-$152,581",
   "salaryMin": 73000,
   "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7889752"
  },
@@ -293,7 +560,7 @@
   "borough": "Citywide",
   "workMode": "Remote",
   "category": "Teaching",
-  "salary": "$73,000 to $152,581",
+  "salary": "$73,000-$152,581",
   "salaryMin": 73000,
   "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7600383"
  },
@@ -305,7 +572,7 @@
   "borough": "Citywide",
   "workMode": "Remote",
   "category": "Teaching",
-  "salary": "$73,000 to $152,581",
+  "salary": "$73,000-$152,581",
   "salaryMin": 73000,
   "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7943620"
  },
@@ -317,7 +584,7 @@
   "borough": "Citywide",
   "workMode": "Remote",
   "category": "Teaching",
-  "salary": "$73,000 to $152,581",
+  "salary": "$73,000-$152,581",
   "salaryMin": 73000,
   "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7600362"
  },
@@ -329,7 +596,7 @@
   "borough": "Citywide",
   "workMode": "Remote",
   "category": "Teaching",
-  "salary": "$73,000 to $152,581",
+  "salary": "$73,000-$152,581",
   "salaryMin": 73000,
   "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7600373"
  },
@@ -341,7 +608,7 @@
   "borough": "Citywide",
   "workMode": "Remote",
   "category": "Teaching",
-  "salary": "$73,000 to $152,581",
+  "salary": "$73,000-$152,581",
   "salaryMin": 73000,
   "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7864419"
  },
@@ -353,7 +620,7 @@
   "borough": "Citywide",
   "workMode": "Remote",
   "category": "Teaching",
-  "salary": "$73,000 to $152,581",
+  "salary": "$73,000-$152,581",
   "salaryMin": 73000,
   "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7864455"
  },
@@ -365,7 +632,7 @@
   "borough": "Citywide",
   "workMode": "Remote",
   "category": "Teaching",
-  "salary": "$73,000 to $152,581",
+  "salary": "$73,000-$152,581",
   "salaryMin": 73000,
   "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7864445"
  },
@@ -377,7 +644,7 @@
   "borough": "Citywide",
   "workMode": "Remote",
   "category": "Teaching",
-  "salary": "$73,000 to $152,581",
+  "salary": "$73,000-$152,581",
   "salaryMin": 73000,
   "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7373767"
  },
@@ -389,9 +656,10 @@
   "borough": "Citywide",
   "workMode": "Remote",
   "category": "Operations and facilities",
-  "salary": "$74,900 to $87,900",
+  "salary": "$74,900-$87,900",
   "salaryMin": 74900,
-  "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/8160358"
+  "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/8160358",
+  "summary": "The mission of our schools is to ensure that our scholars receive the most rigorous education."
  },
  {
   "id": "gh-democracypreppublicschools-8267295",
@@ -401,7 +669,7 @@
   "borough": "Citywide",
   "workMode": "Remote",
   "category": "Teaching",
-  "salary": "$19.90 to $24.30 per hour",
+  "salary": "$19.90-$24.30 per hour",
   "salaryMin": 41392,
   "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/8267295"
  },
@@ -425,7 +693,7 @@
   "borough": "Citywide",
   "workMode": "Remote",
   "category": "Teaching",
-  "salary": "$73,000 to $152,581",
+  "salary": "$73,000-$152,581",
   "salaryMin": 73000,
   "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7373844"
  },
@@ -436,9 +704,10 @@
   "location": "New York, NY",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$73,000 to $125,652",
+  "salary": "$73,000-$125,652",
   "salaryMin": 73000,
-  "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7981940"
+  "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7981940",
+  "summary": "Democracy Prep Public Schools seeks a Manager of Special Services to serve as the school-based leader responsible for the execution of all Special Services programming."
  },
  {
   "id": "gh-democracypreppublicschools-8132255",
@@ -447,9 +716,489 @@
   "location": "New York, NY",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$85,000 to $105,000",
+  "salary": "$85,000-$105,000",
   "salaryMin": 85000,
   "url": "https://job-boards.greenhouse.io/democracypreppublicschools/jobs/8132255"
+ },
+ {
+  "id": "wk-explore-schools-1-D1A38E2E34",
+  "title": "5th Grade Math Teacher (SY 26-27)",
+  "org": "Explore Schools",
+  "location": "Brooklyn, New York",
+  "borough": "Brooklyn",
+  "workMode": "On-site",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$62,710-$84,000",
+  "salaryMin": 62710,
+  "url": "https://apply.workable.com/j/D1A38E2E34"
+ },
+ {
+  "id": "wk-explore-schools-1-2E6459B552",
+  "title": "Elementary Apprentice Teacher (SY 26-27)",
+  "org": "Explore Schools",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "workMode": "On-site",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$55,000",
+  "salaryMin": 55000,
+  "url": "https://apply.workable.com/j/2E6459B552"
+ },
+ {
+  "id": "wk-explore-schools-1-18A8C11972",
+  "title": "Elementary Science Teacher (SY 26-27)",
+  "org": "Explore Schools",
+  "location": "Brooklyn, New York",
+  "borough": "Brooklyn",
+  "workMode": "On-site",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$62,710-$84,000",
+  "salaryMin": 62710,
+  "url": "https://apply.workable.com/j/18A8C11972"
+ },
+ {
+  "id": "wk-explore-schools-1-51235D7C2C",
+  "title": "Social Worker/School Counselor - Leave Replacement",
+  "org": "Explore Schools",
+  "location": "Brooklyn, New York",
+  "borough": "Brooklyn",
+  "workMode": "On-site",
+  "type": "Full-time",
+  "category": "Student services",
+  "salary": "$65,520-$98,100",
+  "salaryMin": 65520,
+  "url": "https://apply.workable.com/j/51235D7C2C"
+ },
+ {
+  "id": "wk-explore-schools-1-FE75B7C26D",
+  "title": "Upper Elementary Special Education Teacher (SY 26-27)",
+  "org": "Explore Schools",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "workMode": "On-site",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$62,710-$84,000",
+  "salaryMin": 62710,
+  "url": "https://apply.workable.com/j/FE75B7C26D"
+ },
+ {
+  "id": "gh-gonyc-8882838002",
+  "title": "Associate Dean of Students",
+  "org": "Great Oaks Charter Schools",
+  "location": "New York, New York, United States",
+  "borough": "Citywide",
+  "category": "School leadership",
+  "salary": "$60,000-$70,000",
+  "salaryMin": 60000,
+  "url": "https://job-boards.greenhouse.io/gonyc/jobs/8882838002"
+ },
+ {
+  "id": "gh-gonyc-8696954002",
+  "title": "High School ELA Teacher",
+  "org": "Great Oaks Charter Schools",
+  "location": "New York, New York, United States",
+  "borough": "Citywide",
+  "category": "Teaching",
+  "salary": "$63,000-$95,000",
+  "salaryMin": 63000,
+  "url": "https://job-boards.greenhouse.io/gonyc/jobs/8696954002"
+ },
+ {
+  "id": "gh-gonyc-8697000002",
+  "title": "High School History Teacher",
+  "org": "Great Oaks Charter Schools",
+  "location": "New York, New York, United States",
+  "borough": "Citywide",
+  "category": "Teaching",
+  "salary": "$63,000-$95,000",
+  "salaryMin": 63000,
+  "url": "https://job-boards.greenhouse.io/gonyc/jobs/8697000002"
+ },
+ {
+  "id": "gh-gonyc-8696985002",
+  "title": "High School Math Teacher",
+  "org": "Great Oaks Charter Schools",
+  "location": "New York, New York, United States",
+  "borough": "Citywide",
+  "category": "Teaching",
+  "salary": "$63,000-$95,000",
+  "salaryMin": 63000,
+  "url": "https://job-boards.greenhouse.io/gonyc/jobs/8696985002"
+ },
+ {
+  "id": "gh-gonyc-8696990002",
+  "title": "High School Science Teacher",
+  "org": "Great Oaks Charter Schools",
+  "location": "New York, New York, United States",
+  "borough": "Citywide",
+  "category": "Teaching",
+  "salary": "$63,000-$95,000",
+  "salaryMin": 63000,
+  "url": "https://job-boards.greenhouse.io/gonyc/jobs/8696990002"
+ },
+ {
+  "id": "gh-gonyc-8696935002",
+  "title": "Middle School Humanities Teacher",
+  "org": "Great Oaks Charter Schools",
+  "location": "New York, New York, United States",
+  "borough": "Citywide",
+  "category": "Teaching",
+  "salary": "$63,000-$95,000",
+  "salaryMin": 63000,
+  "url": "https://job-boards.greenhouse.io/gonyc/jobs/8696935002"
+ },
+ {
+  "id": "gh-gonyc-8796068002",
+  "title": "Middle School Math Teacher",
+  "org": "Great Oaks Charter Schools",
+  "location": "New York, New York, United States",
+  "borough": "Citywide",
+  "category": "Teaching",
+  "salary": "$63,000-$95,000",
+  "salaryMin": 63000,
+  "url": "https://job-boards.greenhouse.io/gonyc/jobs/8796068002"
+ },
+ {
+  "id": "gh-gonyc-8696903002",
+  "title": "Middle School STEM Teacher",
+  "org": "Great Oaks Charter Schools",
+  "location": "New York, New York, United States",
+  "borough": "Citywide",
+  "category": "Teaching",
+  "salary": "$63,000-$95,000",
+  "salaryMin": 63000,
+  "url": "https://job-boards.greenhouse.io/gonyc/jobs/8696903002"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-97616209B5",
+  "title": "Data and Assessment Manager",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Network and central office",
+  "salary": "$80,000-$95,000",
+  "salaryMin": 80000,
+  "url": "https://apply.workable.com/j/97616209B5"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-BA5AEE81B9",
+  "title": "Director of Special Services",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Network and central office",
+  "salary": "$140,000-$150,000",
+  "salaryMin": 140000,
+  "url": "https://apply.workable.com/j/BA5AEE81B9"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-2E68235EEC",
+  "title": "Education Director",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Network and central office",
+  "salary": "$125,000-$135,000",
+  "salaryMin": 125000,
+  "url": "https://apply.workable.com/j/2E68235EEC"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-87BEFE61F5",
+  "title": "Elementary Academic Intervention Specialist",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Network and central office",
+  "salary": "$71,314-$160,386",
+  "salaryMin": 71314,
+  "url": "https://apply.workable.com/j/87BEFE61F5"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-769E69C264",
+  "title": "Elementary Dean of Students, Promise Academy",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "School leadership",
+  "salary": "$50,000-$70,000",
+  "salaryMin": 50000,
+  "url": "https://apply.workable.com/j/769E69C264"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-520AEB9457",
+  "title": "Elementary ESL Teacher",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$71,000-$145,000",
+  "salaryMin": 71000,
+  "url": "https://apply.workable.com/j/520AEB9457"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-3E8D4FBD39",
+  "title": "Elementary Lead Teacher",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$75,000-$150,000",
+  "salaryMin": 75000,
+  "url": "https://apply.workable.com/j/3E8D4FBD39",
+  "summary": "Design and implement dynamic, standards-aligned lesson plans that inspire curiosity and foster mastery of grade-level content."
+ },
+ {
+  "id": "wk-harlem-childrens-zone-1FB0397DE0",
+  "title": "Elementary Learning Specialist (Special Education Teacher)",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$73,000-$150,000",
+  "salaryMin": 73000,
+  "url": "https://apply.workable.com/j/1FB0397DE0",
+  "summary": "Provide individualized and inclusive instruction through Integrated Co-Teaching (ICT) models. Develop and implement personalized learning plans aligned with students’ IEPs to achieve measurable goals."
+ },
+ {
+  "id": "wk-harlem-childrens-zone-505C86ADD9",
+  "title": "Elementary Math Coach",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Instructional support",
+  "salary": "$125,000-$135,000",
+  "salaryMin": 125000,
+  "url": "https://apply.workable.com/j/505C86ADD9"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-CD1C742FF8",
+  "title": "Elementary Math Teacher",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$75,000-$137,000",
+  "salaryMin": 75000,
+  "url": "https://apply.workable.com/j/CD1C742FF8",
+  "summary": "Design and implement dynamic, standards-aligned lesson plans that inspire curiosity and foster mastery of grade-level content."
+ },
+ {
+  "id": "wk-harlem-childrens-zone-0E896DDB00",
+  "title": "Elementary School Spanish Teacher",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$73,000-$150,000",
+  "salaryMin": 73000,
+  "url": "https://apply.workable.com/j/0E896DDB00"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-CDE77767EB",
+  "title": "Elementary Teaching Assistant",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$45,000-$50,000",
+  "salaryMin": 45000,
+  "url": "https://apply.workable.com/j/CDE77767EB"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-C94F8BC6EB",
+  "title": "Elementary Teaching Assistant (Promise Academy II)",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$45,000-$50,000",
+  "salaryMin": 45000,
+  "url": "https://apply.workable.com/j/C94F8BC6EB"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-7E427A7A07",
+  "title": "High School Health Teacher, Promise Academy",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$71,314-$160,386",
+  "salaryMin": 71314,
+  "url": "https://apply.workable.com/j/7E427A7A07"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-E7F50D7581",
+  "title": "High School Parent Coordinator (PA II)",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Network and central office",
+  "salary": "$45,000-$50,000",
+  "salaryMin": 45000,
+  "url": "https://apply.workable.com/j/E7F50D7581"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-77D1489B94",
+  "title": "Managing Director of Teaching and Learning",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$175,000-$185,000",
+  "salaryMin": 175000,
+  "url": "https://apply.workable.com/j/77D1489B94"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-9837445113",
+  "title": "Middle School Academic Intervention Specialist",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Network and central office",
+  "salary": "$71,314-$160,386",
+  "salaryMin": 71314,
+  "url": "https://apply.workable.com/j/9837445113"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-7A5FD51DE4",
+  "title": "Middle School ELA Teacher (PA I)",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$71,314-$160,386",
+  "salaryMin": 71314,
+  "url": "https://apply.workable.com/j/7A5FD51DE4"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-793DE810B8",
+  "title": "Middle School Math Teacher (PA I )",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Teaching",
+  "salary": "$71,314-$160,386",
+  "salaryMin": 71314,
+  "url": "https://apply.workable.com/j/793DE810B8"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-DF2EF1263D",
+  "title": "Occupational Therapist",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Network and central office",
+  "url": "https://apply.workable.com/j/DF2EF1263D"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-DC4AC8ECBB",
+  "title": "School Counselor, Promise Academy High School",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Student services",
+  "salary": "$70,000-$75,000",
+  "salaryMin": 70000,
+  "url": "https://apply.workable.com/j/DC4AC8ECBB"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-58A8A968B7",
+  "title": "Special Education Coach",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Instructional support",
+  "salary": "$123,000-$133,000",
+  "salaryMin": 123000,
+  "url": "https://apply.workable.com/j/58A8A968B7"
+ },
+ {
+  "id": "wk-harlem-childrens-zone-22F07036F9",
+  "title": "Speech-Language Pathologist, Promise Academy",
+  "org": "Harlem Children's Zone",
+  "location": "New York, New York",
+  "borough": "Citywide",
+  "category": "Network and central office",
+  "url": "https://apply.workable.com/j/22F07036F9"
+ },
+ {
+  "id": "gh-hebrewpublic-8558298002",
+  "title": "Hebrew Teacher",
+  "org": "Hebrew Public",
+  "location": "SIHP 829 Father Capodanno Boulevard Staten Island, NY 10305",
+  "borough": "Staten Island",
+  "category": "Teaching",
+  "salary": "$66,000-$100,000",
+  "salaryMin": 66000,
+  "url": "https://job-boards.greenhouse.io/hebrewpublic/jobs/8558298002"
+ },
+ {
+  "id": "gh-hebrewpublic-8885911002",
+  "title": "MLL Teacher",
+  "org": "Hebrew Public",
+  "location": "SIHP 829 Father Capodanno Boulevard Staten Island, NY 10305",
+  "borough": "Staten Island",
+  "category": "Teaching",
+  "salary": "$62,000-$92,000",
+  "salaryMin": 62000,
+  "url": "https://job-boards.greenhouse.io/hebrewpublic/jobs/8885911002"
+ },
+ {
+  "id": "gh-hebrewpublic-8753151002",
+  "title": "MLL/Intervention Teacher",
+  "org": "Hebrew Public",
+  "location": "HLA2 2286 Cropsey Avenue Brooklyn, NY 11214",
+  "borough": "Brooklyn",
+  "category": "Teaching",
+  "salary": "$62,000-$92,000",
+  "salaryMin": 62000,
+  "url": "https://job-boards.greenhouse.io/hebrewpublic/jobs/8753151002"
+ },
+ {
+  "id": "gh-hebrewpublic-8948872002",
+  "title": "Middle School Math Teacher",
+  "org": "Hebrew Public",
+  "location": "HLA2 2286 Cropsey Avenue Brooklyn, NY 11214",
+  "borough": "Brooklyn",
+  "category": "Teaching",
+  "salary": "$66,000-$100,000",
+  "salaryMin": 66000,
+  "url": "https://job-boards.greenhouse.io/hebrewpublic/jobs/8948872002"
+ },
+ {
+  "id": "gh-hebrewpublic-8831571002",
+  "title": "Substitute Teacher (per diem)",
+  "org": "Hebrew Public",
+  "location": "HLA2 2286 Cropsey Avenue Brooklyn, NY 11214",
+  "borough": "Brooklyn",
+  "category": "Teaching",
+  "url": "https://job-boards.greenhouse.io/hebrewpublic/jobs/8831571002"
  },
  {
   "id": "sr-KIPP-744000153833410",
@@ -459,7 +1208,7 @@
   "borough": "Citywide",
   "type": "Full-time",
   "category": "Network and central office",
-  "salary": "$275,000 to $300,000",
+  "salary": "$275,000-$300,000",
   "salaryMin": 275000,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000153833410-chief-people-officer?oga=true"
  },
@@ -471,9 +1220,10 @@
   "borough": "Citywide",
   "type": "Part-time",
   "category": "Network and central office",
-  "salary": "$23 to $25 per hour",
+  "salary": "$23-$25 per hour",
   "salaryMin": 47840,
-  "url": "https://jobs.smartrecruiters.com/KIPP/744000161543914-community-outreach-specialist-seasonal-support?oga=true"
+  "url": "https://jobs.smartrecruiters.com/KIPP/744000161543914-community-outreach-specialist-seasonal-support?oga=true",
+  "summary": "The Community Outreach Specialist, Seasonal Support is a part-time, seasonal position supporting student recruitment and enrollment efforts across KIPP NYC schools."
  },
  {
   "id": "sr-KIPP-744000149704540",
@@ -483,7 +1233,7 @@
   "borough": "Citywide",
   "type": "Full-time",
   "category": "Network and central office",
-  "salary": "$105,060 to $131,840",
+  "salary": "$105,060-$131,840",
   "salaryMin": 105060,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000149704540-director-people-systems-and-operations?oga=true"
  },
@@ -495,7 +1245,7 @@
   "borough": "Citywide",
   "type": "Full-time",
   "category": "Network and central office",
-  "salary": "$80,340 to $100,940",
+  "salary": "$80,340-$100,940",
   "salaryMin": 80340,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000149688032-manager-accounts-payable?oga=true"
  },
@@ -507,7 +1257,7 @@
   "borough": "Citywide",
   "type": "Full-time",
   "category": "Network and central office",
-  "salary": "$71,070 to $85,490",
+  "salary": "$71,070-$85,490",
   "salaryMin": 71070,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000153835689-senior-associate-salesforce-system-administrator?oga=true"
  },
@@ -519,7 +1269,7 @@
   "borough": "Citywide",
   "type": "Full-time",
   "category": "Network and central office",
-  "salary": "$132,870 to $165,830",
+  "salary": "$132,870-$165,830",
   "salaryMin": 132870,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000149764169-senior-director-payroll?oga=true"
  },
@@ -531,7 +1281,7 @@
   "borough": "Citywide",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$197,000 to $236,500",
+  "salary": "$197,000-$236,500",
   "salaryMin": 197000,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000163321570-vice-president-financial-planning-and-operations?oga=true"
  },
@@ -543,21 +1293,9 @@
   "borough": "Citywide",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$70,829 to $136,704",
+  "salary": "$70,829-$136,704",
   "salaryMin": 70829,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000164384509--2026-2027-math-teacher-middle-school?oga=true"
- },
- {
-  "id": "sr-KIPP-744000164164119",
-  "title": "[2026-2027] School Operations Manager",
-  "org": "KIPP",
-  "location": "Bronx, NY",
-  "borough": "Bronx",
-  "type": "Full-time",
-  "category": "Operations and facilities",
-  "salary": "$80,340 to $88,745",
-  "salaryMin": 80340,
-  "url": "https://jobs.smartrecruiters.com/KIPP/744000164164119--2026-2027-school-operations-manager?oga=true"
  },
  {
   "id": "sr-KIPP-744000149062009",
@@ -567,7 +1305,7 @@
   "borough": "Bronx",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$70,829 to $136,704",
+  "salary": "$70,829-$136,704",
   "salaryMin": 70829,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000149062009--2026-2027-science-teacher-elementary-school?oga=true"
  },
@@ -579,7 +1317,7 @@
   "borough": "Citywide",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$70,829 to $136,704",
+  "salary": "$70,829-$136,704",
   "salaryMin": 70829,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000156178659--2026-2027-special-education-ict-teacher-elementary-school?oga=true"
  },
@@ -591,9 +1329,10 @@
   "borough": "Citywide",
   "type": "Full-time",
   "category": "Network and central office",
-  "salary": "$70,829 to $136,704",
+  "salary": "$70,829-$136,704",
   "salaryMin": 70829,
-  "url": "https://jobs.smartrecruiters.com/KIPP/744000156178519--2026-2027-special-education-learning-specialist-middle-school-?oga=true"
+  "url": "https://jobs.smartrecruiters.com/KIPP/744000156178519--2026-2027-special-education-learning-specialist-middle-school-?oga=true",
+  "summary": "KIPP NYC Special Education Teachers work closely both as a team and with General Education Teachers to plan targeted, high-leverage interventions for their students."
  },
  {
   "id": "sr-KIPP-744000148831289",
@@ -603,7 +1342,7 @@
   "borough": "Bronx",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$70,829 to $136,704",
+  "salary": "$70,829-$136,704",
   "salaryMin": 70829,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000148831289--2026-2027-world-languages-teacher-french-high-school?oga=true"
  },
@@ -615,7 +1354,7 @@
   "borough": "Bronx",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$70,829 to $136,704",
+  "salary": "$70,829-$136,704",
   "salaryMin": 70829,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000162802834--2027-2028-ela-teacher-high-school?oga=true"
  },
@@ -627,7 +1366,7 @@
   "borough": "Bronx",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$70,829 to $136,704",
+  "salary": "$70,829-$136,704",
   "salaryMin": 70829,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000162801579--2027-2028-history-teacher-high-school?oga=true"
  },
@@ -639,7 +1378,7 @@
   "borough": "Citywide",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$70,829 to $136,704",
+  "salary": "$70,829-$136,704",
   "salaryMin": 70829,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000162366170--2027-2028-lead-teacher-elementary-school?oga=true"
  },
@@ -651,7 +1390,7 @@
   "borough": "Bronx",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$70,829 to $136,704",
+  "salary": "$70,829-$136,704",
   "salaryMin": 70829,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000162365329--2027-2028-lead-teacher-high-school?oga=true"
  },
@@ -663,7 +1402,7 @@
   "borough": "Citywide",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$70,829 to $136,704",
+  "salary": "$70,829-$136,704",
   "salaryMin": 70829,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000162365909--2027-2028-lead-teacher-middle-school?oga=true"
  },
@@ -675,7 +1414,7 @@
   "borough": "Bronx",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$70,829 to $136,704",
+  "salary": "$70,829-$136,704",
   "salaryMin": 70829,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000162803010--2027-2028-math-teacher-high-school?oga=true"
  },
@@ -687,7 +1426,7 @@
   "borough": "Bronx",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$70,829 to $136,704",
+  "salary": "$70,829-$136,704",
   "salaryMin": 70829,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000162801182--2027-2028-physical-education-and-health-teacher-high-school?oga=true"
  },
@@ -699,7 +1438,7 @@
   "borough": "Bronx",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$70,829 to $136,704",
+  "salary": "$70,829-$136,704",
   "salaryMin": 70829,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000162801248--2027-2028-science-teacher-high-school?oga=true"
  },
@@ -711,9 +1450,10 @@
   "borough": "Bronx",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$70,829 to $136,704",
+  "salary": "$70,829-$136,704",
   "salaryMin": 70829,
-  "url": "https://jobs.smartrecruiters.com/KIPP/744000162799739--2027-2028-special-education-teacher-high-school?oga=true"
+  "url": "https://jobs.smartrecruiters.com/KIPP/744000162799739--2027-2028-special-education-teacher-high-school?oga=true",
+  "summary": "KIPP NYC Special Education Teachers work closely both as a team and with General Education Teachers to plan targeted, high-leverage interventions for their students."
  },
  {
   "id": "sr-KIPP-744000162174943",
@@ -725,7 +1465,8 @@
   "category": "Teaching",
   "salary": "$63,750",
   "salaryMin": 63750,
-  "url": "https://jobs.smartrecruiters.com/KIPP/744000162174943--2027-2028-teacher-fellow-?oga=true"
+  "url": "https://jobs.smartrecruiters.com/KIPP/744000162174943--2027-2028-teacher-fellow-?oga=true",
+  "summary": "The Teacher Fellow position is a one-year teacher residency designed for aspiring educators who are working toward becoming lead teachers at KIPP NYC."
  },
  {
   "id": "sr-KIPP-744000162802469",
@@ -735,9 +1476,64 @@
   "borough": "Bronx",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$70,829 to $136,704",
+  "salary": "$70,829-$136,704",
   "salaryMin": 70829,
   "url": "https://jobs.smartrecruiters.com/KIPP/744000162802469--2027-2028-world-languages-teacher-spanish-or-french-high-school?oga=true"
+ },
+ {
+  "id": "gh-schoolinthesquare-8959998002",
+  "title": "SY 26-27 Early Childhood/Elementary Wellness and Intervention Specialist (Social Work/Counseling)",
+  "org": "School in the Square",
+  "location": "108 Cooper Street New York, NY 10034",
+  "borough": "Citywide",
+  "type": "Full-time",
+  "category": "Student services",
+  "salary": "$65,500-$124,061",
+  "salaryMin": 65500,
+  "url": "https://job-boards.greenhouse.io/schoolinthesquare/jobs/8959998002"
+ },
+ {
+  "id": "gh-schoolinthesquare-8931729002",
+  "title": "SY 26-27 Middle School Math Teacher",
+  "org": "School in the Square",
+  "location": "120 Wadsworth Avenue, New York, NY 10033",
+  "borough": "Citywide",
+  "category": "Teaching",
+  "salary": "$66,000-$122,764",
+  "salaryMin": 66000,
+  "url": "https://job-boards.greenhouse.io/schoolinthesquare/jobs/8931729002"
+ },
+ {
+  "id": "gh-schoolinthesquare-8724247002",
+  "title": "SY 26-27 Middle School STEM Special Education Teacher",
+  "org": "School in the Square",
+  "location": "120 Wadsworth Avenue, New York, NY 10033",
+  "borough": "Citywide",
+  "category": "Teaching",
+  "salary": "$66,000-$122,764",
+  "salaryMin": 66000,
+  "url": "https://job-boards.greenhouse.io/schoolinthesquare/jobs/8724247002"
+ },
+ {
+  "id": "gh-schoolinthesquare-8751109002",
+  "title": "SY26-27 After School Part-Time Teacher / School Aide",
+  "org": "School in the Square",
+  "location": "108 Cooper Street New York, NY 10034",
+  "borough": "Citywide",
+  "type": "Part-time",
+  "category": "Teaching",
+  "salary": "$25 per hour",
+  "salaryMin": 52000,
+  "url": "https://job-boards.greenhouse.io/schoolinthesquare/jobs/8751109002"
+ },
+ {
+  "id": "gh-schoolinthesquare-6718526002",
+  "title": "We are always looking for great community members - please complete an application here even if we have not yet posted for your expertise.",
+  "org": "School in the Square",
+  "location": "All Locations",
+  "borough": "Citywide",
+  "category": "Network and central office",
+  "url": "https://job-boards.greenhouse.io/schoolinthesquare/jobs/6718526002"
  },
  {
   "id": "gh-successacademycharterschool-5433505008",
@@ -746,7 +1542,7 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$150,000 to $175,000",
+  "salary": "$150,000-$175,000",
   "salaryMin": 150000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5433505008"
  },
@@ -768,7 +1564,7 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$90,000 to $105,000",
+  "salary": "$90,000-$105,000",
   "salaryMin": 90000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5446754008"
  },
@@ -780,9 +1576,10 @@
   "borough": "Citywide",
   "workMode": "On-site",
   "category": "Network and central office",
-  "salary": "$68,000 to $72,000",
+  "salary": "$68,000-$72,000",
   "salaryMin": 68000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5469770008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5469770008",
+  "summary": "The Experiential Events Associate will join Success Academy's Creative Agency to provide critical event logistics and execution support, playing a key role on the experiential team."
  },
  {
   "id": "gh-successacademycharterschool-5475889008",
@@ -791,9 +1588,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$70,000 to $75,000",
+  "salary": "$70,000-$75,000",
   "salaryMin": 70000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5475889008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5475889008",
+  "summary": "As the fastest-growing, highest-performing charter school network in New York State, Success Academy has reimagined public education."
  },
  {
   "id": "gh-successacademycharterschool-5032527008",
@@ -824,9 +1622,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$110,000 to $120,000",
+  "salary": "$110,000-$120,000",
   "salaryMin": 110000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5378029008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5378029008",
+  "summary": "Success Academy is seeking a Salesforce Administrator/Business Analyst to join the Enrollment Team."
  },
  {
   "id": "gh-successacademycharterschool-5455769008",
@@ -835,7 +1634,7 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$115,000 to $125,000",
+  "salary": "$115,000-$125,000",
   "salaryMin": 115000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5455769008"
  },
@@ -870,7 +1669,8 @@
   "category": "Network and central office",
   "salary": "$70,000",
   "salaryMin": 70000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5067235008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5067235008",
+  "summary": "CAP Associates are high‑expectation instructors, coaches and operators responsible for ensuring scholars complete the college application and enrollment process with excellence."
  },
  {
   "id": "gh-successacademycharterschool-5480833008",
@@ -879,7 +1679,7 @@
   "location": "High School of the Liberal Arts - Brooklyn",
   "borough": "Brooklyn",
   "category": "Network and central office",
-  "salary": "$70,000 to $80,000",
+  "salary": "$70,000-$80,000",
   "salaryMin": 70000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5480833008"
  },
@@ -914,7 +1714,8 @@
   "category": "Instructional support",
   "salary": "$65,000",
   "salaryMin": 65000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5247835008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5247835008",
+  "summary": "Success Academy Charter Schools is seeking a Competitive Swim Coach to join our dynamic team."
  },
  {
   "id": "gh-successacademycharterschool-5470206008",
@@ -923,9 +1724,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$60,000 to $70,000",
+  "salary": "$60,000-$70,000",
   "salaryMin": 60000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5470206008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5470206008",
+  "summary": "The Experiential Events Coordinator will join the Success Academy's Creative Agency to provide event logistics and administrative support, playing a supporting role on the experiential team."
  },
  {
   "id": "gh-successacademycharterschool-5067094008",
@@ -958,7 +1760,8 @@
   "category": "Instructional support",
   "salary": "$65,000",
   "salaryMin": 65000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5209070008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5209070008",
+  "summary": "We are seeking a creative and results-driven Wellness & Movement Coach who excels at transforming small spaces into high-energy hubs of physical development."
  },
  {
   "id": "gh-successacademycharterschool-5473138008",
@@ -967,7 +1770,7 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5473138008"
  },
@@ -978,7 +1781,7 @@
   "location": "Bronx",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5452634008"
  },
@@ -989,7 +1792,7 @@
   "location": "Brooklyn; New York",
   "borough": "Brooklyn",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5452625008"
  },
@@ -1013,9 +1816,10 @@
   "borough": "Citywide",
   "type": "Temporary or seasonal",
   "category": "Network and central office",
-  "salary": "$80,000 to $100,000",
+  "salary": "$80,000-$100,000",
   "salaryMin": 80000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5409234008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5409234008",
+  "summary": "The Executive Search Associate is the documentation and knowledge-capture engine behind Success Academy's executive searches."
  },
  {
   "id": "gh-successacademycharterschool-5452635008",
@@ -1024,7 +1828,7 @@
   "location": "Bronx",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5452635008"
  },
@@ -1035,9 +1839,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$250,000 to $280,000",
+  "salary": "$250,000-$280,000",
   "salaryMin": 250000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5471396008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5471396008",
+  "summary": "Reporting directly to the CTO, the Head of Technology Project and Portfolio Management runs the operating rhythm of the Technology department and acts as the CTO’s proxy with executive stakeholders."
  },
  {
   "id": "gh-successacademycharterschool-5452636008",
@@ -1046,7 +1851,7 @@
   "location": "Bronx",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5452636008"
  },
@@ -1057,7 +1862,7 @@
   "location": "Bronx",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5249704008"
  },
@@ -1079,7 +1884,7 @@
   "location": "Bronx",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5473114008"
  },
@@ -1090,7 +1895,7 @@
   "location": "Bronx",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5452637008"
  },
@@ -1101,7 +1906,7 @@
   "location": "Bronx",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5452638008"
  },
@@ -1112,7 +1917,7 @@
   "location": "Bronx",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5452640008"
  },
@@ -1123,7 +1928,7 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$225,000 to $250,000",
+  "salary": "$225,000-$250,000",
   "salaryMin": 225000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5426118008"
  },
@@ -1134,9 +1939,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$200,000 to $275,000",
+  "salary": "$200,000-$275,000",
   "salaryMin": 200000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5383433008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5383433008",
+  "summary": "The role is designed to help senior leaders solve the organization's hardest, most ambiguous operating problems — and to build the organization's own muscle for doing this work."
  },
  {
   "id": "gh-successacademycharterschool-5437596008",
@@ -1145,7 +1951,7 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$205,000 to $225,000",
+  "salary": "$205,000-$225,000",
   "salaryMin": 205000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5437596008"
  },
@@ -1156,9 +1962,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Operations and facilities",
-  "salary": "$160,000 to $180,000",
+  "salary": "$160,000-$180,000",
   "salaryMin": 160000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5431338008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5431338008",
+  "summary": "We are seeking a Leader, Renovations & Facilities to join our Renovations & Facilities team."
  },
  {
   "id": "gh-successacademycharterschool-5462351008",
@@ -1167,9 +1974,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$130,000 to $155,000",
+  "salary": "$130,000-$155,000",
   "salaryMin": 130000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5462351008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5462351008",
+  "summary": "Success Academy Charter Schools is seeking a highly motivated Legal Counsel to join its collaborative legal team, with a focus on school advisory matters."
  },
  {
   "id": "gh-successacademycharterschool-5067108008",
@@ -1213,7 +2021,8 @@
   "category": "Operations and facilities",
   "salary": "$66,300",
   "salaryMin": 66300,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5068717008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5068717008",
+  "summary": "Operations Specialists at Success Academy understand that a great school takes excellent operations."
  },
  {
   "id": "gh-successacademycharterschool-5431337008",
@@ -1222,9 +2031,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Operations and facilities",
-  "salary": "$90,000 to $100,000",
+  "salary": "$90,000-$100,000",
   "salaryMin": 90000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5431337008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5431337008",
+  "summary": "We are seeking a Pre-Construction Manager (Internal title: Specialist, Renovations & Capital Projects) to join our Renovations & Facilities team."
  },
  {
   "id": "gh-successacademycharterschool-5465448008",
@@ -1244,9 +2054,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$90,000 to $100,000",
+  "salary": "$90,000-$100,000",
   "salaryMin": 90000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5462379008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5462379008",
+  "summary": "The Program Manager owns the annual faculty planning cycle and ongoing staffing analysis across K–12."
  },
  {
   "id": "gh-successacademycharterschool-5465040008",
@@ -1255,9 +2066,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$100,000 to $125,000",
+  "salary": "$100,000-$125,000",
   "salaryMin": 100000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5465040008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5465040008",
+  "summary": "We are seeking a Program Manager, Learning Platforms & Systems, to own and drive the planning and implementation of the technology and systems that enable Success Academy’s Learning Program."
  },
  {
   "id": "gh-successacademycharterschool-5462620008",
@@ -1266,9 +2078,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$90,000 to $100,000",
+  "salary": "$90,000-$100,000",
   "salaryMin": 90000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5462620008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5462620008",
+  "summary": "The Program Manager owns the planning, execution, and quality of the programs and processes the Network uses to support our high schools."
  },
  {
   "id": "gh-successacademycharterschool-5239405008",
@@ -1277,9 +2090,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$100,000 to $115,000",
+  "salary": "$100,000-$115,000",
   "salaryMin": 100000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5239405008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5239405008",
+  "summary": "As the fastest-growing, highest-performing charter school network in New York State, Success Academy has reimagined public education."
  },
  {
   "id": "gh-successacademycharterschool-5068772008",
@@ -1288,7 +2102,7 @@
   "location": "Bronx; Brooklyn; Manhattan; Queens",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5068772008"
  },
@@ -1310,7 +2124,7 @@
   "location": "Bronx",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5452641008"
  },
@@ -1321,9 +2135,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$155,000 to $180,000",
+  "salary": "$155,000-$180,000",
   "salaryMin": 155000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5208165008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5208165008",
+  "summary": "Strategy & Business Development (BD) helps author and orchestrate the enterprise strategy and provides the analytical capabilities required to drive it forward."
  },
  {
   "id": "gh-successacademycharterschool-5492253008",
@@ -1332,9 +2147,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$100,000 to $115,000",
+  "salary": "$100,000-$115,000",
   "salaryMin": 100000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5492253008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5492253008",
+  "summary": "The Senior Accountant is a hands-on role responsible for the accurate and timely execution and review of core general ledger functions."
  },
  {
   "id": "gh-successacademycharterschool-5436114008",
@@ -1343,7 +2159,7 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$200,000 to $250,000",
+  "salary": "$200,000-$250,000",
   "salaryMin": 200000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5436114008"
  },
@@ -1354,9 +2170,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$100,000 to $125,000",
+  "salary": "$100,000-$125,000",
   "salaryMin": 100000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5453905008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5453905008",
+  "summary": "The Senior Payroll Analyst leads the execution, audit, and continuous improvement of multi-state payroll operations for a complex, diverse workforce."
  },
  {
   "id": "gh-successacademycharterschool-5471481008",
@@ -1365,9 +2182,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$100,000 to $125,000",
+  "salary": "$100,000-$125,000",
   "salaryMin": 100000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5471481008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5471481008",
+  "summary": "The Senior Payroll Analyst leads the execution, audit, and continuous improvement of multi-state payroll operations for a complex, diverse workforce."
  },
  {
   "id": "gh-successacademycharterschool-5318194008",
@@ -1376,9 +2194,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Operations and facilities",
-  "salary": "$170,000 to $180,000",
+  "salary": "$170,000-$180,000",
   "salaryMin": 170000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5318194008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5318194008",
+  "summary": "Success Academy is growing rapidly and security is at the forefront of enabling that growth. We are seeking a Senior Security Engineer to join our Information Security & Privacy team."
  },
  {
   "id": "gh-successacademycharterschool-5360743008",
@@ -1387,9 +2206,10 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$115,000 to $130,000",
+  "salary": "$115,000-$130,000",
   "salaryMin": 115000,
-  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5360743008"
+  "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5360743008",
+  "summary": "Our AI team at Success Academy builds the tools that scholars, teachers, principals, and network leaders use every day."
  },
  {
   "id": "gh-successacademycharterschool-5478328008",
@@ -1398,7 +2218,7 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$85,000 to $95,000",
+  "salary": "$85,000-$95,000",
   "salaryMin": 85000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5478328008"
  },
@@ -1420,7 +2240,7 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$70,000 to $80,000",
+  "salary": "$70,000-$80,000",
   "salaryMin": 70000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5407173008"
  },
@@ -1442,7 +2262,7 @@
   "location": "Bronx",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5452643008"
  },
@@ -1453,7 +2273,7 @@
   "location": "Brooklyn",
   "borough": "Brooklyn",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5452608008"
  },
@@ -1464,7 +2284,7 @@
   "location": "Bronx",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5452644008"
  },
@@ -1475,7 +2295,7 @@
   "location": "Bronx",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5452651008"
  },
@@ -1486,7 +2306,7 @@
   "location": "Bronx",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5452652008"
  },
@@ -1497,7 +2317,7 @@
   "location": "Brooklyn",
   "borough": "Brooklyn",
   "category": "Teaching",
-  "salary": "$65,000 to $75,000",
+  "salary": "$65,000-$75,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5452605008"
  },
@@ -1508,7 +2328,7 @@
   "location": "New York",
   "borough": "Citywide",
   "category": "Operations and facilities",
-  "salary": "$65,000 to $71,000",
+  "salary": "$65,000-$71,000",
   "salaryMin": 65000,
   "url": "https://job-boards.greenhouse.io/successacademycharterschool/jobs/5455768008"
  },
@@ -1542,7 +2362,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Network and central office",
-  "salary": "$105,000 to $111,400",
+  "salary": "$105,000-$111,400",
   "salaryMin": 105000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000162348339-associate-director-of-operations?oga=true"
  },
@@ -1554,7 +2374,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Student services",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000161565454-college-counselor?oga=true"
  },
@@ -1566,7 +2386,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "School leadership",
-  "salary": "$87,000 to $130,000",
+  "salary": "$87,000-$130,000",
   "salaryMin": 87000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160272350-dean-of-curriculum-instruction?oga=true"
  },
@@ -1578,7 +2398,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$111,000 to $117,700",
+  "salary": "$111,000-$117,700",
   "salaryMin": 111000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000155609509-director-of-operations-fellow?oga=true"
  },
@@ -1590,7 +2410,7 @@
   "borough": "Citywide",
   "type": "Full-time",
   "category": "Network and central office",
-  "salary": "$116,800 to $146,000",
+  "salary": "$116,800-$146,000",
   "salaryMin": 116800,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000158818547-director-major-gifts?oga=true"
  },
@@ -1602,7 +2422,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160272979-elementary-special-education-teacher?oga=true"
  },
@@ -1614,7 +2434,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160274924-elementary-teacher?oga=true"
  },
@@ -1626,7 +2446,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Network and central office",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160272849-english-as-a-new-language-specialist?oga=true"
  },
@@ -1638,7 +2458,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160274729-english-as-a-new-language-teacher?oga=true"
  },
@@ -1662,7 +2482,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160274349-high-school-ela-teacher?oga=true"
  },
@@ -1674,7 +2494,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000159247399-high-school-history-teacher?oga=true"
  },
@@ -1686,7 +2506,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160275349-high-school-math-teacher?oga=true"
  },
@@ -1698,7 +2518,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160271647-high-school-science-teacher?oga=true"
  },
@@ -1710,7 +2530,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160274958-high-school-spanish-teacher?oga=true"
  },
@@ -1722,7 +2542,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160274629-high-school-special-education-teacher?oga=true"
  },
@@ -1746,7 +2566,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160274059-middle-school-ela-teacher?oga=true"
  },
@@ -1758,7 +2578,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160275039-middle-school-math-teacher?oga=true"
  },
@@ -1770,7 +2590,7 @@
   "borough": "Brooklyn",
   "type": "Part-time",
   "category": "Teaching",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160273119-middle-school-music-teacher-instrumental-band?oga=true"
  },
@@ -1782,7 +2602,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160273791-middle-school-science-teacher?oga=true"
  },
@@ -1794,7 +2614,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160272211-middle-school-special-education-teacher?oga=true"
  },
@@ -1806,7 +2626,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Operations and facilities",
-  "salary": "$21.90 to $28.67 per hour",
+  "salary": "$21.90-$28.67 per hour",
   "salaryMin": 45552,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160275399-office-manager?oga=true"
  },
@@ -1842,7 +2662,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Teaching",
-  "salary": "$72,000 to $115,000",
+  "salary": "$72,000-$115,000",
   "salaryMin": 72000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160272832-pre-k-12-teacher-pre-k-elementary-middle-high-school-teacher?oga=true"
  },
@@ -1854,7 +2674,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "School leadership",
-  "salary": "$113,000 to $119,900",
+  "salary": "$113,000-$119,900",
   "salaryMin": 113000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160273219-principal-fellow?oga=true"
  },
@@ -1866,7 +2686,7 @@
   "borough": "Citywide",
   "type": "Full-time",
   "category": "Network and central office",
-  "salary": "$117,200 to $142,000",
+  "salary": "$117,200-$142,000",
   "salaryMin": 117200,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000159171324-salesforce-senior-product-owner?oga=true"
  },
@@ -1878,7 +2698,7 @@
   "borough": "Citywide",
   "type": "Full-time",
   "category": "Network and central office",
-  "salary": "$117,200 to $142,000",
+  "salary": "$117,200-$142,000",
   "salaryMin": 117200,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000158819779-senior-product-manager-salesforce?oga=true"
  },
@@ -1890,7 +2710,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Student services",
-  "salary": "$77,000 to $120,000",
+  "salary": "$77,000-$120,000",
   "salaryMin": 77000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000160273105-special-education-coordinator?oga=true"
  },
@@ -1902,7 +2722,7 @@
   "borough": "Citywide",
   "type": "Full-time",
   "category": "Network and central office",
-  "salary": "$67,300 to $79,200",
+  "salary": "$67,300-$79,200",
   "salaryMin": 67300,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000158819239-staff-accountant?oga=true"
  },
@@ -1914,7 +2734,7 @@
   "borough": "Brooklyn",
   "type": "Full-time",
   "category": "Network and central office",
-  "salary": "$77,000 to $116,500",
+  "salary": "$77,000-$116,500",
   "salaryMin": 77000,
   "url": "https://jobs.smartrecruiters.com/UncommonSchools/744000156037209-student-talent-manager?oga=true"
  },
@@ -1925,20 +2745,9 @@
   "location": "Bronx, NY",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$76,000 to $104,000",
+  "salary": "$76,000-$104,000",
   "salaryMin": 76000,
   "url": "https://job-boards.greenhouse.io/unitedcharterschools/jobs/5467432008"
- },
- {
-  "id": "gh-unitedcharterschools-4776081008",
-  "title": "Assistant Principal- Advanced Math & Science II",
-  "org": "United Charter High Schools",
-  "location": "Bronx, NY",
-  "borough": "Bronx",
-  "category": "School leadership",
-  "salary": "$135,000 to $175,000",
-  "salaryMin": 135000,
-  "url": "https://job-boards.greenhouse.io/unitedcharterschools/jobs/4776081008"
  },
  {
   "id": "gh-unitedcharterschools-5442251008",
@@ -1947,7 +2756,7 @@
   "location": "New York, NY",
   "borough": "Citywide",
   "category": "Network and central office",
-  "salary": "$150,000 to $175,000",
+  "salary": "$150,000-$175,000",
   "salaryMin": 150000,
   "url": "https://job-boards.greenhouse.io/unitedcharterschools/jobs/5442251008"
  },
@@ -1976,7 +2785,7 @@
   "location": "Bronx, NY",
   "borough": "Bronx",
   "category": "Teaching",
-  "salary": "$68,000 to $127,000",
+  "salary": "$68,000-$127,000",
   "salaryMin": 68000,
   "url": "https://job-boards.greenhouse.io/unitedcharterschools/jobs/5480719008"
  },
@@ -1987,7 +2796,7 @@
   "location": "Brooklyn, NY",
   "borough": "Brooklyn",
   "category": "Teaching",
-  "salary": "$68,000 to $127,000",
+  "salary": "$68,000-$127,000",
   "salaryMin": 68000,
   "url": "https://job-boards.greenhouse.io/unitedcharterschools/jobs/5181682008"
  }
