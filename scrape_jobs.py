@@ -113,7 +113,10 @@ TALEMETRY = [
     ("YES Prep Public Schools", "https://careers.yesprep.org"),
 ]
 
-ASHBY = []
+ASHBY = [("Primer", "primer")]
+RECRUITEE = []   # (organization, company subdomain)
+BREEZY = []      # (organization, company subdomain)
+BAMBOOHR = []    # (organization, company subdomain)
 
 # Some networks list a school name instead of a city. These give the state for such jobs.
 DEFAULT_STATE = {
@@ -577,6 +580,63 @@ def fetch_ashby(org, board):
     return jobs
 
 
+def fetch_recruitee(org, company):
+    data = get_json(f"https://{company}.recruitee.com/api/offers/")
+    if data is None:
+        raise RuntimeError(f"board '{company}' not found")
+    jobs = []
+    for item in data.get("offers", []):
+        if item.get("status") not in (None, "published"):
+            continue
+        location = ", ".join(p for p in (item.get("city"), item.get("state_code") or item.get("country")) if p) \
+            or item.get("location") or ""
+        if not us_ok(location):
+            continue
+        body = clean_text((item.get("description") or "") + " " + (item.get("requirements") or ""))
+        salary = (None, None)
+        sal = item.get("salary") or {}
+        if sal.get("min") and sal.get("period") in (None, "year"):
+            lo, hi = float(sal["min"]), float(sal.get("max") or sal["min"])
+            salary = (f"${lo:,.0f}-${hi:,.0f}" if hi != lo else f"${lo:,.0f}", int(lo))
+        jobs.append(make_job(f"rc-{company}-{item.get('id')}", org, item.get("title", ""), location,
+                             item.get("careers_url", ""), body, None, salary, remote=bool(item.get("remote"))))
+    return jobs
+
+
+def fetch_breezy(org, company):
+    data = get_json(f"https://{company}.breezy.hr/json")
+    if data is None:
+        raise RuntimeError(f"board '{company}' not found")
+    jobs = []
+    for item in data:
+        loc = item.get("location") or {}
+        state = (loc.get("state") or {}).get("name") or (loc.get("state") or {}).get("id") or ""
+        location = ", ".join(p for p in (loc.get("city"), state) if p) or loc.get("name") or ""
+        if not us_ok(location):
+            continue
+        jobs.append(make_job(f"bz-{company}-{item.get('id')}", org, item.get("name", ""), location,
+                             item.get("url", ""), "", (item.get("type") or {}).get("name"), (None, None),
+                             remote=bool(loc.get("is_remote"))))
+    return jobs
+
+
+def fetch_bamboohr(org, company):
+    data = get_json(f"https://{company}.bamboohr.com/careers/list")
+    if data is None:
+        raise RuntimeError(f"board '{company}' not found")
+    jobs = []
+    for item in data.get("result", []):
+        loc = item.get("location") or item.get("atsLocation") or {}
+        location = ", ".join(p for p in (loc.get("city"), loc.get("state")) if p)
+        if not us_ok(location):
+            continue
+        remote = bool(item.get("isRemote")) or str(item.get("locationType")) == "1"
+        jobs.append(make_job(f"bb-{company}-{item.get('id')}", org, item.get("jobOpeningName", ""), location,
+                             f"https://{company}.bamboohr.com/careers/{item.get('id')}", "",
+                             item.get("employmentStatusLabel"), (None, None), remote=remote))
+    return jobs
+
+
 # ----------------------------------------------------------------------------- main
 def main():
     out_path = Path(sys.argv[1] if len(sys.argv) > 1 else "jobs.json")
@@ -593,7 +653,10 @@ def main():
                + [(fetch_workable, n, (c, only)) for n, c, only in WORKABLE]
                + [(fetch_workday, n, (h, t, st)) for n, h, t, st in WORKDAY]
                + [(fetch_talemetry, n, (u,)) for n, u in TALEMETRY]
-               + [(fetch_ashby, n, (c,)) for n, c in ASHBY])
+               + [(fetch_ashby, n, (c,)) for n, c in ASHBY]
+               + [(fetch_recruitee, n, (c,)) for n, c in RECRUITEE]
+               + [(fetch_breezy, n, (c,)) for n, c in BREEZY]
+               + [(fetch_bamboohr, n, (c,)) for n, c in BAMBOOHR])
 
     def run(source):
         fetcher, name, args = source
