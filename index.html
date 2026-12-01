@@ -417,11 +417,16 @@ function badge(name){
   const b=el("div","flogo mono",(name||"?").trim().charAt(0).toUpperCase());
   b.setAttribute("aria-hidden","true");return b;
 }
+/* Website of each employer. Employers without a hand-picked logo above get their site's icon,
+   fetched automatically; if that fails too, the card shows the letter badge. */
+const ORG_DOMAINS={"ACCEL Schools":"accelschools.com","Achievement First":"achievementfirst.org","Alpha Public Schools":"alphaschools.org","Amber Charter Schools":"ambercharter.org","American Institutes for Research":"air.org","BEAM (Bridge to Enter Advanced Mathematics)":"beammath.org","Blue Engine":"blueengine.org","Brilla Schools":"brillaschools.org","Brooke Charter Schools":"brookecharterschools.org","Camelback Ventures":"camelbackventures.org","Charter School Growth Fund":"chartergrowthfund.org","City Year":"cityyear.org","Classical Charter Schools":"classicalcharterschools.org","Code.org":"code.org","College Track":"collegetrack.org","Committee for Children":"cfchildren.org","Coney Island Prep":"coneyislandprep.org","Constellation Schools":"constellationschools.com","DC Prep":"dcprep.org","DREAM Charter Schools":"dreamcharterschool.org","Democracy Prep":"democracyprep.org","DonorsChoose":"donorschoose.org","EdReports":"edreports.org","Equitas Academy":"equitasacademy.org","Explore Schools":"exploreschools.org","Forte Preparatory Academy":"fortepreparatoryacademy.org","Freedom Preparatory Academy":"freedomprepacademy.org","Girls Who Code":"girlswhocode.com","Great Minds":"greatminds.org","Great Oaks Charter Schools":"greatoakscharter.org","Harlem Children's Zone":"hcz.org","Harlem Village Academies":"hva.org","Hebrew Public":"hebrewpublic.org","High Tech High":"hightechhigh.org","ILO Group":"ilogroup.com","KIPP":"kipp.org","KIPP SoCal Public Schools":"kippsocal.org","Khan Academy":"khanacademy.org","Kindle Education Public Charter School":"kindleeducation.org","Leading Educators":"leadingeducators.org","Manhattan Charter School":"manhattancharterschool.org","Mastery Charter Schools":"masterycharter.org","National Alliance for Public Charter Schools":"publiccharters.org","New Heights Academy":"newheightsacademycharter.org","Pharos Academy":"pharosacademycharter.org","Primer":"primer.org","Propel America":"propelamerica.org","Rocketship Public Schools":"rocketshipschools.org","SEO (Sponsors for Educational Opportunity)":"seo-usa.org","Saga Education":"sagaeducation.org","School in the Square":"schoolinthesquare.org","Springfield Prep":"springfieldprep.org","Success Academy":"successacademies.org","Surge Institute":"surgeinstitute.org","TNTP":"tntp.org","Teach For America":"teachforamerica.org","Teaching Lab":"teachinglab.org","The Anchor School":"theanchorschool.org","UP Education Network":"upeducationnetwork.org","Uncommon Schools":"uncommonschools.org","United Charter High Schools":"unitedcharterhs.org","Urban Teachers":"urbanteachers.org","ZERO TO THREE":"zerotothree.org","Zeta Charter Schools":"zetacharterschools.org","iMentor":"imentor.org"};
 function orgLogo(name){
-  const u=safeUrl(NETWORK_LOGOS[name]);
-  if(!u)return badge(name);
-  const img=el("img","flogo");img.alt=name+" logo";img.src=u;img.loading="lazy";
-  img.onerror=()=>img.replaceWith(badge(name));
+  const urls=[safeUrl(NETWORK_LOGOS[name]),ORG_DOMAINS[name]?"https://icon.horse/icon/"+ORG_DOMAINS[name]:""].filter(Boolean);
+  if(!urls.length)return badge(name);
+  let n=0;
+  const img=el("img","flogo");img.alt=name+" logo";img.loading="lazy";img.referrerPolicy="no-referrer";
+  img.onerror=()=>{n++;if(n<urls.length)img.src=urls[n];else img.replaceWith(badge(name))};
+  img.src=urls[0];
   return img;
 }
 
