@@ -637,6 +637,22 @@ def fetch_bamboohr(org, company):
     return jobs
 
 
+# Jobs for a later school year, and "future opportunities" placeholders, are not shown.
+FUTURE_YEAR_RE = re.compile(r"(?<!\d)(2027|2028|27\s*[-\u2013/]\s*(?:20)?28|28\s*[-\u2013/]\s*(?:20)?29)(?!\d)")
+PLACEHOLDER_RE = re.compile(
+    r"talent pool|talent community|talent network|future (?:opportunit|opening|hiring|role|position)|"
+    r"general (?:application|interest)|interest (?:form|list)|candidate pipeline|evergreen|resume (?:bank|drop)|"
+    r"join our|waitlist|expression of interest", re.I)
+
+
+CURRENT_YEAR_RE = re.compile(r"(?:20)?26\s*[-\u2013/]\s*(?:20)?27")
+
+
+def is_immediate(title):
+    text = CURRENT_YEAR_RE.sub(" ", title or "")  # "2026-2027" is this school year, so it stays
+    return not (FUTURE_YEAR_RE.search(text) or PLACEHOLDER_RE.search(text))
+
+
 # ----------------------------------------------------------------------------- main
 def main():
     out_path = Path(sys.argv[1] if len(sys.argv) > 1 else "jobs.json")
@@ -678,7 +694,7 @@ def main():
 
     seen, unique = set(), []
     for job in results:
-        if job["url"] and job["url"] not in seen:
+        if job["url"] and job["url"] not in seen and is_immediate(job["title"]):
             seen.add(job["url"])
             job.pop("summary", None)
             unique.append(job)
