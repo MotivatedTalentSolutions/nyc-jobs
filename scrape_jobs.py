@@ -137,7 +137,7 @@ DEFAULT_STATE = {
     "Brooke Charter Schools": "Massachusetts", "Springfield Prep": "Massachusetts", "DC Prep": "District of Columbia",
     "Alpha Public Schools": "California", "Zeta Charter Schools": "New York", "Coney Island Prep": "New York", "IDEA Public Schools": "Texas", "YES Prep Public Schools": "Texas", "Manhattan Charter School": "New York", "New Heights Academy": "New York", "Pharos Academy": "New York",
     "School in the Square": "New York", "Great Oaks Charter Schools": "New York", "DREAM Charter Schools": "New York",
-    "Explore Schools": "New York", "Harlem Children's Zone": "New York", "Classical Charter Schools": "New York",
+    "Explore Schools": "New York", "Amber Charter Schools": "New York", "Harlem Children's Zone": "New York", "Classical Charter Schools": "New York",
 }
 
 USER_AGENT = "MotivatED-JobBoard/1.0 (+https://www.motivatedtalentsolutions.com)"
@@ -253,21 +253,26 @@ STATES = {
 }
 # Places that only name a city or area map to a state here (most common education hubs)
 PLACE_HINTS = {
-    "New York": ["brooklyn", "bronx", "manhattan", "harlem", "queens", "staten island", "nyc", "new york city"],
+    "New York": ["brooklyn", "bronx", "manhattan", "harlem", "queens", "staten island", "nyc", "new york city", "albany & troy"],
     "District of Columbia": ["washington, dc", "washington dc", "washington d.c"],
     "California": ["los angeles", "oakland", "san francisco", "san jose", "sacramento", "san diego", "bay area"],
     "Illinois": ["chicago"], "Texas": ["houston", "dallas", "san antonio", "austin", "fort worth"],
     "Massachusetts": ["boston"], "Pennsylvania": ["philadelphia", "pittsburgh"], "Georgia": ["atlanta"],
     "Tennessee": ["nashville", "memphis"], "Louisiana": ["new orleans"], "Colorado": ["denver"],
-    "Minnesota": ["twin cities", "minneapolis", "st. paul"], "Arizona": ["phoenix"], "Maryland": ["baltimore"],
+    "Minnesota": ["twin cities", "minneapolis", "st. paul"], "Arizona": ["phoenix", "scottsdale"], "Maryland": ["baltimore"],
     "Michigan": ["detroit"], "Ohio": ["cleveland", "columbus", "cincinnati"], "Indiana": ["indianapolis"],
     "Missouri": ["st. louis", "saint louis", "kansas city"], "North Carolina": ["charlotte", "raleigh"],
     "Florida": ["miami", "orlando", "jacksonville", "tampa"], "Washington": ["seattle"], "Oregon": ["portland, or"],
     "Nevada": ["las vegas"], "Wisconsin": ["milwaukee"], "Rhode Island": ["providence"],
+    "Connecticut": ["new haven"],
+}
+# Regions that cover several states: a job here shows under every one of them
+REGION_HINTS = {
+    "northeast": ["Connecticut", "Maine", "Massachusetts", "New Hampshire", "New Jersey", "New York", "Pennsylvania", "Rhode Island", "Vermont"],
 }
 NOT_US = ["spain", "madrid", "barcelona", "canada", "toronto", "vancouver", "united kingdom", "london", "england",
           "ireland", "india", "mexico", "belgium", "germany", "france", "netherlands", "australia", "brazil",
-          "philippines", "nigeria", "kenya", "south africa", "singapore", "colombia", "argentina", "china", "japan"]
+          "melbourne", "sydney", "auckland", "wellington", "waikato", "geelong", "bairnsdale", "new south wales", "new zealand", "philippines", "nigeria", "kenya", "south africa", "singapore", "colombia", "argentina", "china", "japan"]
 _STATE_NAMES = sorted(STATES.values(), key=len, reverse=True)
 
 
@@ -288,6 +293,10 @@ def states_in(text):
             i = low.find(w)
             if i >= 0:
                 found.append((i, state))
+    for region, region_states in REGION_HINTS.items():
+        i = low.find(region)
+        if i >= 0:
+            found.extend((i, name) for name in region_states)
     out = []
     for _, name in sorted(found):
         if name not in out:
