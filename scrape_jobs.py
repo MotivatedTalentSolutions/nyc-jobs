@@ -2,17 +2,21 @@
 """
 Collect current NYC charter school job openings into jobs.json.
 
-Reads the public job feeds that Greenhouse and SmartRecruiters offer for each employer,
+Reads the public job feeds that Greenhouse, SmartRecruiters, Lever and Workable offer for each employer,
 keeps New York City jobs, pulls out the salary range, and writes one JSON file that the
 job search page reads. Uses only the Python standard library.
 
 Usage:  python scrape_jobs.py [output_file]      (default output: jobs.json)
 
-To add an employer, add one line to GREENHOUSE or SMARTRECRUITERS below.
+To add an employer, add one line to GREENHOUSE, SMARTRECRUITERS, LEVER or WORKABLE below.
   Greenhouse:      the token is the last part of the board address,
                    for example job-boards.greenhouse.io/ambercharterschools -> "ambercharterschools"
   SmartRecruiters: the company id is the last part of the careers address,
                    for example careers.smartrecruiters.com/UncommonSchools -> "UncommonSchools"
+  Lever:           the name is the last part of the board address,
+                   for example jobs.lever.co/classicalcharterschools -> "classicalcharterschools"
+  Workable:        the name is the last part of the board address,
+                   for example apply.workable.com/explore-schools-1 -> "explore-schools-1"
 """
 import html
 import json
@@ -31,7 +35,27 @@ GREENHOUSE = [
     ("Brilla Schools", "brillapubliccharterschools"),
     ("Amber Charter Schools", "ambercharterschools"),
     ("United Charter High Schools", "unitedcharterschools"),
+    ("Coney Island Prep", "coneyislandprep"),
+    ("Great Oaks Charter Schools", "gonyc"),
+    ("Hebrew Public", "hebrewpublic"),  # also has schools outside New York City; those are dropped
+    ("School in the Square", "schoolinthesquare"),
 ]
+
+# (name shown on the page, board name)
+LEVER = [
+    ("Classical Charter Schools", "classicalcharterschools"),
+]
+
+# (name shown on the page, board name, optional pattern: keep only jobs whose title or department match)
+WORKABLE = [
+    ("Explore Schools", "explore-schools-1", None),
+    # Harlem Children's Zone also runs non-school programs; keep only the Promise Academy charter school jobs
+    ("Harlem Children's Zone", "harlem-childrens-zone", r"promise academy|\bPA\b"),
+]
+
+# Networks whose jobs are all in New York City, so a vague location such as "All Locations" is kept
+ALL_NYC = {"Coney Island Prep", "Great Oaks Charter Schools", "School in the Square", "Classical Charter Schools",
+           "Explore Schools", "Harlem Children's Zone"}
 
 # (name shown on the page, company id)
 SMARTRECRUITERS = [
@@ -90,7 +114,7 @@ def _format(lo, hi, hourly):
     else:
         fmt = lambda n: f"${n:,.0f}"
         suffix = ""
-    text = fmt(lo) if hi is None or hi == lo else f"{fmt(lo)} to {fmt(hi)}"
+    text = fmt(lo) if hi is None or hi == lo else f"{fmt(lo)}-{fmt(hi)}"
     annual_low = lo * 2080 if hourly else lo
     return text + suffix, int(round(annual_low))
 
@@ -165,6 +189,14 @@ def is_nyc(location):
     return bool(re.search(r"\bnew york\b|\bnyc\b|, ny\b", low)) and not any(bad in low for bad in NOT_NYC)
 
 
+def nyc_ok(org, location):
+    """True for a New York City job. A network that only runs NYC schools also keeps vague locations."""
+    if is_nyc(location):
+        return True
+    low = (location or "").lower()
+    return org in ALL_NYC and not any(bad in low for bad in NOT_NYC)
+
+
 def pick_borough(location, title):
     found = boroughs_in(location) or boroughs_in(title)
     return found[0] if len(found) == 1 else "Citywide"
@@ -213,6 +245,27 @@ def pick_type(title, body, declared=None):
     return None
 
 
+SUMMARY_MARKER = re.compile(
+    r"(?:about the (?:role|opportunity|position|job)|position overview|role overview|job summary|"
+    r"the role|your impact|overview)\s*:?\s*", re.I)
+
+
+def make_summary(body):
+    """A short teaser taken from the start of the role description, or None."""
+    m = SUMMARY_MARKER.search(body or "")
+    if not m:
+        return None
+    chunk = body[m.end(): m.end() + 450]
+    out = ""
+    for sentence in re.split(r"(?<=[.!?])\s+", chunk):
+        if len(out) + len(sentence) + 1 > 200:
+            break
+        out = (out + " " + sentence).strip()
+    if len(out) < 40 or not out[0].isupper():
+        return None
+    return out
+
+
 def make_job(job_id, org, title, location, url, body, declared_type, salary):
     text, minimum = salary
     if not text:
@@ -229,6 +282,7 @@ def make_job(job_id, org, title, location, url, body, declared_type, salary):
         "salary": text,
         "salaryMin": minimum,
         "url": url,
+        "summary": make_summary(body),
     }
     return {k: v for k, v in job.items() if v not in (None, "")}
 
@@ -242,7 +296,7 @@ def fetch_greenhouse(org, token):
     jobs = []
     for item in data.get("jobs", []):
         location = (item.get("location") or {}).get("name", "")
-        if not is_nyc(location):
+        if not nyc_ok(org, location):
             continue
         body = clean_text(item.get("content"))
         salary = find_salary(body)
@@ -269,7 +323,7 @@ def fetch_smartrecruiters(org, company):
         for item in items:
             loc = item.get("location") or {}
             location = ", ".join(p for p in (loc.get("city"), (loc.get("region") or "").upper() or None) if p)
-            if not is_nyc(location):
+            if not nyc_ok(org, location):
                 continue
             time.sleep(PAUSE)
             detail = get_json(f"{base}/{item['id']}") or {}
@@ -286,6 +340,52 @@ def fetch_smartrecruiters(org, company):
     return jobs
 
 
+def fetch_lever(org, site):
+    data = get_json(f"https://api.lever.co/v0/postings/{site}?mode=json")
+    if data is None:
+        raise RuntimeError(f"board '{site}' not found")
+    jobs = []
+    for item in data:
+        cats = item.get("categories") or {}
+        location = cats.get("location") or ""
+        if not nyc_ok(org, location):
+            continue
+        body = clean_text(item.get("descriptionPlain") or item.get("description"))
+        extra = " ".join(clean_text(l.get("content")) for l in (item.get("lists") or []))
+        rng = item.get("salaryRange") or {}
+        salary = (None, None)
+        if rng.get("min") and rng.get("max"):
+            hourly = "hour" in str(rng.get("interval", "")).lower()
+            salary = (_format(float(rng["min"]), float(rng["max"]), hourly), float(rng["min"]))
+        if not salary[0]:
+            salary = find_salary(f"{body} {extra} {clean_text(item.get('additionalPlain'))}")
+        jobs.append(make_job(f"lv-{site}-{item['id']}", org, item.get("text", ""), location,
+                             item.get("hostedUrl", ""), body, cats.get("commitment"), salary))
+    return jobs
+
+
+def fetch_workable(org, account, only=None):
+    data = get_json(f"https://apply.workable.com/api/v1/widget/accounts/{account}?details=true")
+    if data is None:
+        raise RuntimeError(f"board '{account}' not found")
+    keep = re.compile(only, re.I) if only else None
+    jobs = []
+    for item in data.get("jobs", []):
+        title = item.get("title", "")
+        if keep and not keep.search(f"{title} {item.get('department') or ''}"):
+            continue
+        if "future hiring" in f"{title} {item.get('department') or ''}".lower():
+            continue  # placeholder postings, not real openings
+        location = ", ".join(p for p in (item.get("city"), item.get("state")) if p)
+        if not nyc_ok(org, location):
+            continue
+        body = clean_text(item.get("description"))
+        jobs.append(make_job(f"wk-{account}-{item.get('shortcode') or item.get('code')}", org, title, location,
+                             item.get("url") or item.get("shortlink", ""), body, item.get("employment_type"),
+                             (None, None)))
+    return jobs
+
+
 # ----------------------------------------------------------------------------- main
 def main():
     out_path = Path(sys.argv[1] if len(sys.argv) > 1 else "jobs.json")
@@ -297,10 +397,13 @@ def main():
             previous = []
 
     results, failed = [], []
-    sources = [(fetch_greenhouse, n, t) for n, t in GREENHOUSE] + [(fetch_smartrecruiters, n, c) for n, c in SMARTRECRUITERS]
-    for fetcher, name, key in sources:
+    sources = ([(fetch_greenhouse, n, (t,)) for n, t in GREENHOUSE]
+               + [(fetch_smartrecruiters, n, (c,)) for n, c in SMARTRECRUITERS]
+               + [(fetch_lever, n, (c,)) for n, c in LEVER]
+               + [(fetch_workable, n, (c, only)) for n, c, only in WORKABLE])
+    for fetcher, name, args in sources:
         try:
-            found = fetcher(name, key)
+            found = fetcher(name, *args)
             print(f"{name}: {len(found)} New York City jobs")
             results.extend(found)
         except Exception as err:  # keep going; keep this employer's older jobs
