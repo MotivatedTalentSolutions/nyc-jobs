@@ -665,7 +665,7 @@ def norm_type(raw):
     """Map the many ways employers spell employment type onto five standard labels."""
     t = (raw or "").lower()
     if not t.strip():
-        return None
+        return "Unspecified"
     if "non-contract" in t or "non contract" in t:
         return "Hourly (Non-Contract)"
     if "contract" in t:
@@ -676,7 +676,7 @@ def norm_type(raw):
         return "Part-Time"
     if re.search(r"temp|seasonal|intern\b", t):
         return "Temporary/Seasonal"
-    return None
+    return "Unspecified"
 
 
 PAST_YEAR_RE = re.compile(r"(?<!\d)(?:20)?(?:24\s*[-\u2013/]\s*(?:20)?25|25\s*[-\u2013/]\s*(?:20)?26)(?!\d)")

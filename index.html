@@ -367,11 +367,11 @@ const el = (tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.classNa
 const safeUrl = u => /^https?:\/\//i.test(u||"") ? u : "";
 const STATE_NAMES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
 const stateLabel=v=>STATE_NAMES[v]||v;
-const EMP_TYPES=["Contract","Hourly (Non-Contract)","Full-Time","Part-Time","Temporary/Seasonal"];
-function normType(raw){const x=String(raw||"").toLowerCase();if(!x.trim())return "";
+const EMP_TYPES=["Temporary/Seasonal","Hourly (Non-Contract)","Contract","Part-Time","Full-Time","Unspecified"];
+function normType(raw){const x=String(raw||"").toLowerCase();if(!x.trim())return "Unspecified";
   if(/non[- ]contract/.test(x))return "Hourly (Non-Contract)";if(/contract/.test(x))return "Contract";
   if(/full[- ]?time/.test(x))return "Full-Time";if(/part[- ]?time/.test(x))return "Part-Time";
-  if(/temp|seasonal|intern\b/.test(x))return "Temporary/Seasonal";return ""}
+  if(/temp|seasonal|intern\b/.test(x))return "Temporary/Seasonal";return "Unspecified"}
 const jobStates=j=>Array.isArray(j.states)?j.states:(j.states?[j.states]:[]);
 
 function buildLogo(){
@@ -403,8 +403,8 @@ function buildFilters(){
     }else if(k!=="workMode"){
       let values=[...new Set(state.jobs.flatMap(j=>k==="states"?jobStates(j):[j[k]]).filter(Boolean))];
       if(k==="states"){
-        const tail=["Remote","Multiple or unspecified"];
-        values=values.filter(v=>!tail.includes(v)).sort((a,b)=>stateLabel(a).localeCompare(stateLabel(b))).concat(tail.filter(v=>values.includes(v)));
+        const hide=["Remote","Multiple or unspecified"];
+        values=values.filter(v=>!hide.includes(v)).sort((a,b)=>stateLabel(a).localeCompare(stateLabel(b)));
       }else values.sort((a,b)=>a.localeCompare(b));
       values.forEach(v=>{const o=el("option",null,k==="states"?stateLabel(v):v);o.value=v;sel.append(o)});
       sel.hidden=values.length===0;
