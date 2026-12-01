@@ -47,6 +47,7 @@ GREENHOUSE = [
     ("Harlem Village Academies", "harlemvillageacademies"),
     ("Zeta Charter Schools", "zetacharterschools"),
     ("College Track", "collegetrack"),
+    ("Forte Preparatory Academy", "fortepreparatoryacademy"),
     ("EdReports", "edreports"),
     ("Saga Education", "sagaeducation"),
     ("National Alliance for Public Charter Schools", "nationalallianceforpubliccharterschools"),
@@ -85,6 +86,8 @@ SMARTRECRUITERS = [
     ("KIPP", "KIPP"),  # KIPP's national account, covering many regions
     ("UP Education Network", "upeducation"),
     ("Urban Teachers", "urbanteachers"),
+    ("Kindle Education Public Charter School", "kindleeducationpubliccharterschool"),
+    ("The Anchor School", "theanchorschool"),
 ]
 
 # (name shown on the page, board name)
@@ -124,8 +127,8 @@ TALEMETRY = [
 ]
 
 ASHBY = [("Primer", "primer")]
-RECRUITEE = []   # (organization, company subdomain)
-BREEZY = [("Committee for Children", "committee-for-children")]      # (organization, company subdomain)
+RECRUITEE = [("Camelback Ventures", "camelbackventures")]   # (organization, company subdomain)
+BREEZY = [("Committee for Children", "committee-for-children"), ("Fort Worth STEAM Academy", "fort-worth-steam-academy"), ("ILO Group", "ilo-group"), ("Propel America", "propelamerica"), ("Surge Institute", "surge-institute")]      # (organization, company subdomain)
 BAMBOOHR = []    # (organization, company subdomain)
 
 # Some networks list a school name instead of a city. These give the state for such jobs.
