@@ -20,6 +20,7 @@ To add an employer, add one line to GREENHOUSE, SMARTRECRUITERS, LEVER or WORKAB
 """
 import html
 import json
+from html import unescape as html_unescape
 import re
 import sys
 import time
@@ -99,13 +100,26 @@ WORKABLE = [
 ]
 
 # (name shown on the page, board name)
+# Workday: (organization, host, tenant, site)
+WORKDAY = [
+    ("City Year", "cityyear.wd5.myworkdayjobs.com", "cityyear", "CityYear"),
+    ("Teach For America", "teachforamerica.wd1.myworkdayjobs.com", "teachforamerica", "TFA_Careers"),
+    ("TNTP", "tntp.wd5.myworkdayjobs.com", "tntp", "TNTP"),
+]
+
+# Talemetry/Jobvite career sites that list jobs in plain web pages: (organization, site address)
+TALEMETRY = [
+    ("IDEA Public Schools", "https://careers.ideapublicschools.org"),
+    ("YES Prep Public Schools", "https://careers.yesprep.org"),
+]
+
 ASHBY = []
 
 # Some networks list a school name instead of a city. These give the state for such jobs.
 DEFAULT_STATE = {
     "ACCEL Schools": "Ohio", "Constellation Schools": "Ohio", "Harlem Village Academies": "New York",
     "Brooke Charter Schools": "Massachusetts", "Springfield Prep": "Massachusetts", "DC Prep": "District of Columbia",
-    "Alpha Public Schools": "California", "Zeta Charter Schools": "New York", "Coney Island Prep": "New York", "Manhattan Charter School": "New York", "New Heights Academy": "New York", "Pharos Academy": "New York",
+    "Alpha Public Schools": "California", "Zeta Charter Schools": "New York", "Coney Island Prep": "New York", "IDEA Public Schools": "Texas", "YES Prep Public Schools": "Texas", "Manhattan Charter School": "New York", "New Heights Academy": "New York", "Pharos Academy": "New York",
     "School in the Square": "New York", "Great Oaks Charter Schools": "New York", "DREAM Charter Schools": "New York",
     "Explore Schools": "New York", "Harlem Children's Zone": "New York", "Classical Charter Schools": "New York",
 }
@@ -469,6 +483,76 @@ def fetch_workable(org, account, only=None):
     return jobs
 
 
+def fetch_workday(org, host, tenant, site):
+    base = f"https://{host}/wday/cxs/{tenant}/{site}"
+    jobs, offset, total = [], 0, None
+    while total is None or offset < total:
+        body = json.dumps({"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""}).encode()
+        req = urllib.request.Request(base + "/jobs", data=body, headers={
+            "User-Agent": USER_AGENT, "Accept": "application/json", "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            page = json.loads(resp.read().decode("utf-8"))
+        total = page.get("total", 0) if total is None else total
+        items = page.get("jobPostings", [])
+        if not items:
+            break
+        for item in items:
+            path = item.get("externalPath", "")
+            location = item.get("locationsText", "")
+            if not path or not us_ok(location):
+                continue
+            info = {}
+            try:
+                info = (get_json(base + path) or {}).get("jobPostingInfo", {})
+            except Exception:
+                pass  # the list alone is enough to show the job
+            time.sleep(PAUSE)
+            text = clean_text(info.get("jobDescription"))
+            place = info.get("location") or location
+            if re.search(r"^\d+ locations?$", place or "", re.I):
+                place = info.get("location") or ""
+            remote = "remote" in str(info.get("remoteType", "")).lower() or "remote" in (location or "").lower()
+            jobs.append(make_job(f"wd-{tenant}-{path.rsplit('_', 1)[-1]}", org, item.get("title", ""), place,
+                                 f"https://{host}/{site}{path}", text, info.get("timeType"), (None, None), remote=remote))
+        offset += len(items)
+        time.sleep(PAUSE)
+    return jobs
+
+
+def fetch_talemetry(org, site):
+    """Read a Talemetry career site (used by IDEA and YES Prep) from its public search pages."""
+    jobs, page, total = [], 1, None
+    while page <= 80:
+        req = urllib.request.Request(f"{site}/search/jobs?page={page}", headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            html = resp.read().decode("utf-8", "replace")
+        if total is None:
+            m = re.search(r"of\s+(\d+)\s+result", html)
+            total = int(m.group(1)) if m else 0
+        chunks = html.split("jobs-section__item")[1:]
+        if not chunks:
+            break
+        for chunk in chunks:
+            link = re.search(r'<a[^>]+href="([^"]*/jobs/\d+[^"]*)"[^>]*>(.*?)</a>', chunk, re.S)
+            if not link:
+                continue
+            url = html_unescape(link.group(1))
+            title = html_unescape(re.sub(r"<[^>]+>", "", link.group(2))).strip()
+            text = html_unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", chunk.split("</a>", 1)[-1]))).strip()
+            city = re.search(r"City:\s*(.*?)(?:\s+(?:School Year|Date Posted|Campus|Location|Employment)\b|$)", text)
+            loc = re.search(r"Location:\s*(.*?)(?:\s+(?:City|School Year|Date Posted|Campus)\b|$)", text)
+            location = (city.group(1) if city else loc.group(1) if loc else "").replace(", United States", "").strip()
+            if not us_ok(location):
+                continue
+            job_id = re.search(r"/jobs/(\d+)", url).group(1)
+            jobs.append(make_job(f"tm-{org}-{job_id}", org, title, location, url, "", None, (None, None)))
+        if total and len(jobs) >= total:
+            break
+        page += 1
+        time.sleep(PAUSE)
+    return jobs
+
+
 def fetch_ashby(org, board):
     data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true")
     if data is None:
@@ -507,6 +591,8 @@ def main():
                + [(fetch_smartrecruiters, n, (c,)) for n, c in SMARTRECRUITERS]
                + [(fetch_lever, n, (c,)) for n, c in LEVER]
                + [(fetch_workable, n, (c, only)) for n, c, only in WORKABLE]
+               + [(fetch_workday, n, (h, t, st)) for n, h, t, st in WORKDAY]
+               + [(fetch_talemetry, n, (u,)) for n, u in TALEMETRY]
                + [(fetch_ashby, n, (c,)) for n, c in ASHBY])
 
     def run(source):
