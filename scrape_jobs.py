@@ -689,7 +689,7 @@ EXCLUDED_ORGS = {"ACCEL Schools"}
 
 # Postings that only collect resumes or applications, not a real open role
 NONJOB_RE = re.compile(
-    r"stay connected|network support roles|^\W*teach kindergarten|^\W*teach(?:ing)? in (?:miami|nyc|new york)|future\b.{0,40}opportunit|candidate pool|general pool|"
+    r"stay connected|network support roles|^\W*teach kindergarten|^\W*teach(?:ing)? in (?:miami|nyc|new york)|^\W*teach at success academy|future\b.{0,40}opportunit|candidate pool|general pool|"
     r"(?:build|create|building|creating) an? [\w\- ]{0,20}pool|submit your profile|no current openings|"
     r"always looking for|complete an application|^\W*application for\b|\bapplication\s*$|^\W*career opportunities\W*$",
     re.I)
@@ -758,8 +758,8 @@ def main():
             job["type"] = norm_type(job.get("type"))
             if PER_DIEM_RE.search(job["title"]):
                 job["type"] = "Contract"
-            elif job["type"] == "Unspecified" and FULLTIME_ROLE_RE.search(job["title"]):
-                job["type"] = "Full-Time"
+            elif job["type"] == "Unspecified":
+                job["type"] = "Full-Time"   # no type posted: treated as full-time
             unique.append(job)
 
     if not unique:

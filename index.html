@@ -407,7 +407,7 @@ function buildFilters(){
   KEYS.forEach(k=>{
     const sel=document.querySelector(`[data-key="${k}"]`);
     if(k==="type"){
-      EMP_TYPES.forEach(v=>{const o=el("option",null,v);o.value=v;sel.append(o)});
+      EMP_TYPES.filter(v=>state.jobs.some(j=>j.type===v)).forEach(v=>{const o=el("option",null,v);o.value=v;sel.append(o)});
     }else if(k!=="workMode"){
       let values=[...new Set(state.jobs.flatMap(j=>k==="states"?jobStates(j):[j[k]]).filter(Boolean))];
       if(k==="states"){
