@@ -661,6 +661,24 @@ PLACEHOLDER_RE = re.compile(
 CURRENT_YEAR_RE = re.compile(r"(?:20)?26\s*[-\u2013/]\s*(?:20)?27")
 
 
+def norm_type(raw):
+    """Map the many ways employers spell employment type onto five standard labels."""
+    t = (raw or "").lower()
+    if not t.strip():
+        return None
+    if "non-contract" in t or "non contract" in t:
+        return "Hourly (Non-Contract)"
+    if "contract" in t:
+        return "Contract"
+    if re.search(r"full[- ]?time", t):
+        return "Full-Time"
+    if re.search(r"part[- ]?time", t):
+        return "Part-Time"
+    if re.search(r"temp|seasonal|intern\b", t):
+        return "Temporary/Seasonal"
+    return None
+
+
 PAST_YEAR_RE = re.compile(r"(?<!\d)(?:20)?(?:24\s*[-\u2013/]\s*(?:20)?25|25\s*[-\u2013/]\s*(?:20)?26)(?!\d)")
 
 def is_immediate(title):
@@ -712,6 +730,7 @@ def main():
         if job["url"] and job["url"] not in seen and is_immediate(job["title"]):
             seen.add(job["url"])
             job.pop("summary", None)
+            job["type"] = norm_type(job.get("type"))
             unique.append(job)
 
     if not unique:

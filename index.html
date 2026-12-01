@@ -367,6 +367,11 @@ const el = (tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.classNa
 const safeUrl = u => /^https?:\/\//i.test(u||"") ? u : "";
 const STATE_NAMES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
 const stateLabel=v=>STATE_NAMES[v]||v;
+const EMP_TYPES=["Contract","Hourly (Non-Contract)","Full-Time","Part-Time","Temporary/Seasonal"];
+function normType(raw){const x=String(raw||"").toLowerCase();if(!x.trim())return "";
+  if(/non[- ]contract/.test(x))return "Hourly (Non-Contract)";if(/contract/.test(x))return "Contract";
+  if(/full[- ]?time/.test(x))return "Full-Time";if(/part[- ]?time/.test(x))return "Part-Time";
+  if(/temp|seasonal|intern\b/.test(x))return "Temporary/Seasonal";return ""}
 const jobStates=j=>Array.isArray(j.states)?j.states:(j.states?[j.states]:[]);
 
 function buildLogo(){
@@ -385,7 +390,7 @@ async function load(){
   }else{
     showNotice("This is a saved list of openings from November 30, 2026. Salaries and new jobs appear once the live feed is connected.");
   }
-  state.jobs=jobs.filter(j=>j&&j.title&&safeUrl(j.url));
+  state.jobs=jobs.filter(j=>j&&j.title&&safeUrl(j.url)).map(j=>Object.assign({},j,{type:normType(j.type)}));
   renderFeatured();buildFilters();render();buildDirectory();
 }
 function showNotice(t){const n=$("#notice");n.textContent=t;n.hidden=false}
@@ -393,7 +398,9 @@ function showNotice(t){const n=$("#notice");n.textContent=t;n.hidden=false}
 function buildFilters(){
   KEYS.forEach(k=>{
     const sel=document.querySelector(`[data-key="${k}"]`);
-    if(k!=="workMode"){
+    if(k==="type"){
+      EMP_TYPES.forEach(v=>{const o=el("option",null,v);o.value=v;sel.append(o)});
+    }else if(k!=="workMode"){
       let values=[...new Set(state.jobs.flatMap(j=>k==="states"?jobStates(j):[j[k]]).filter(Boolean))];
       if(k==="states"){
         const tail=["Remote","Multiple or unspecified"];
@@ -429,7 +436,7 @@ function renderFeatured(){
     li.append(lg,el("h3",null,j.title));
     const foot=el("div","foot"),meta=el("div","meta");
     if(j.location)meta.append(el("b",null,j.location));
-    const line=[j.type,j.salary].filter(Boolean).join(" | ");
+    const line=[normType(j.type),j.salary].filter(Boolean).join(" | ");
     if(line)meta.append(el("span",null,line));
     const a=el("a","pill",j.button||"Learn more");
     a.href=safeUrl(j.url);a.target="_blank";a.rel="noopener";
