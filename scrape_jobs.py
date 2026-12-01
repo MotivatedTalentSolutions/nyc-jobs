@@ -46,6 +46,14 @@ GREENHOUSE = [
     ("School in the Square", "schoolinthesquare"),
     ("Harlem Village Academies", "harlemvillageacademies"),
     ("Zeta Charter Schools", "zetacharterschools"),
+    ("College Track", "collegetrack"),
+    ("EdReports", "edreports"),
+    ("Saga Education", "sagaeducation"),
+    ("National Alliance for Public Charter Schools", "nationalallianceforpubliccharterschools"),
+    ("Charter School Growth Fund", "charterschoolgrowthfund"),
+    ("American Institutes for Research", "americaninstitutesforresearch"),
+    ("Teach For All", "teachforall"),
+    ("ZERO TO THREE", "zerotothree"),
     ("Manhattan Charter School", "manhattancharterschool"),
     ("New Heights Academy", "newheights"),
     ("Pharos Academy", "pharosacademy"),
@@ -76,6 +84,7 @@ SMARTRECRUITERS = [
     ("Uncommon Schools", "UncommonSchools"),
     ("KIPP", "KIPP"),  # KIPP's national account, covering many regions
     ("UP Education Network", "upeducation"),
+    ("Urban Teachers", "urbanteachers"),
 ]
 
 # (name shown on the page, board name)
@@ -90,6 +99,7 @@ LEVER = [
     ("Freedom Preparatory Academy", "freedomprep"),
     ("Girls Who Code", "girlswhocode"),
     ("iMentor", "imentor"),
+    ("Blue Engine", "blueengine"),
 ]
 
 # (name shown on the page, board name, optional pattern: keep only jobs whose title or department match)
@@ -115,7 +125,7 @@ TALEMETRY = [
 
 ASHBY = [("Primer", "primer")]
 RECRUITEE = []   # (organization, company subdomain)
-BREEZY = []      # (organization, company subdomain)
+BREEZY = [("Committee for Children", "committee-for-children")]      # (organization, company subdomain)
 BAMBOOHR = []    # (organization, company subdomain)
 
 # Some networks list a school name instead of a city. These give the state for such jobs.
