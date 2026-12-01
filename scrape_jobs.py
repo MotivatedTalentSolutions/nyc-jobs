@@ -64,10 +64,6 @@ GREENHOUSE = [
     ("Alpha Public Schools", "alphapublicschools"),
     ("Constellation Schools", "constellationschools"),
     ("Springfield Prep", "springfieldprep"),
-    ("ACCEL Schools", "accelschools"),
-    ("ACCEL Schools", "toledopreparatoryacademy"),
-    ("ACCEL Schools", "northeastohiocollegepreparatoryschool"),
-    ("ACCEL Schools", "clevelandcollegepreparatoryschool"),
     # Education nonprofits
     ("SEO (Sponsors for Educational Opportunity)", "sponsorsforeducationalopportunity"),
     ("Leading Educators", "leadingeducators"),
@@ -133,7 +129,7 @@ BAMBOOHR = []    # (organization, company subdomain)
 
 # Some networks list a school name instead of a city. These give the state for such jobs.
 DEFAULT_STATE = {
-    "ACCEL Schools": "Ohio", "Constellation Schools": "Ohio", "Harlem Village Academies": "New York",
+    "Constellation Schools": "Ohio", "Harlem Village Academies": "New York",
     "Brooke Charter Schools": "Massachusetts", "Springfield Prep": "Massachusetts", "DC Prep": "District of Columbia",
     "Alpha Public Schools": "California", "Zeta Charter Schools": "New York", "Coney Island Prep": "New York", "IDEA Public Schools": "Texas", "YES Prep Public Schools": "Texas", "Manhattan Charter School": "New York", "New Heights Academy": "New York", "Pharos Academy": "New York",
     "School in the Square": "New York", "Great Oaks Charter Schools": "New York", "DREAM Charter Schools": "New York",
@@ -688,11 +684,25 @@ def norm_type(raw):
     return "Unspecified"
 
 
+# Employers left off the board on purpose
+EXCLUDED_ORGS = {"ACCEL Schools"}
+
+# Postings that only collect resumes or applications, not a real open role
+NONJOB_RE = re.compile(
+    r"stay connected|network support roles|future\b.{0,40}opportunit|candidate pool|general pool|"
+    r"(?:build|create|building|creating) an? [\w\- ]{0,20}pool|submit your profile|no current openings|"
+    r"always looking for|complete an application|^\W*application for\b|\bapplication\s*$|^\W*career opportunities\W*$",
+    re.I)
+
+# Titles that mean a full-time role when the employer did not say
+FULLTIME_ROLE_RE = re.compile(r"\b(?:teachers?|coach(?:es)?|chairs?|directors?|specialists?|managers?|assistants?)\b", re.I)
+
+
 PAST_YEAR_RE = re.compile(r"(?<!\d)(?:20)?(?:24\s*[-\u2013/]\s*(?:20)?25|25\s*[-\u2013/]\s*(?:20)?26)(?!\d)")
 
 def is_immediate(title):
     text = CURRENT_YEAR_RE.sub(" ", title or "")  # "2026-2027" is this school year, so it stays
-    return not (FUTURE_YEAR_RE.search(text) or PAST_YEAR_RE.search(text) or PLACEHOLDER_RE.search(text))
+    return not (FUTURE_YEAR_RE.search(text) or PAST_YEAR_RE.search(text) or PLACEHOLDER_RE.search(text) or NONJOB_RE.search(title or ""))
 
 
 # ----------------------------------------------------------------------------- main
@@ -736,10 +746,12 @@ def main():
 
     seen, unique = set(), []
     for job in results:
-        if job["url"] and job["url"] not in seen and is_immediate(job["title"]):
+        if job["url"] and job["url"] not in seen and job["org"] not in EXCLUDED_ORGS and is_immediate(job["title"]):
             seen.add(job["url"])
             job.pop("summary", None)
             job["type"] = norm_type(job.get("type"))
+            if job["type"] == "Unspecified" and FULLTIME_ROLE_RE.search(job["title"]):
+                job["type"] = "Full-Time"
             unique.append(job)
 
     if not unique:
