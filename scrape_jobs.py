@@ -25,28 +25,70 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+# Each line is one employer. The name is what the page shows as the company.
 # (name shown on the page, board token)
 GREENHOUSE = [
+    # New York City charter networks
     ("Success Academy", "successacademycharterschool"),
     ("Democracy Prep", "democracypreppublicschools"),
     ("Achievement First", "achievementfirstnetworksupportcareers"),
-    ("Achievement First", "achievementfirst"),  # the teaching and school jobs; Connecticut and Rhode Island are dropped
-    ("Harlem Village Academies", "harlemvillageacademies"),
+    ("Achievement First", "achievementfirst"),
     ("Brilla Schools", "brillapubliccharterschools"),
     ("Amber Charter Schools", "ambercharterschools"),
     ("United Charter High Schools", "unitedcharterschools"),
     ("Coney Island Prep", "coneyislandprep"),
     ("Great Oaks Charter Schools", "gonyc"),
-    ("Hebrew Public", "hebrewpublic"),  # also has schools outside New York City; those are dropped
+    ("Hebrew Public", "hebrewpublic"),
     ("School in the Square", "schoolinthesquare"),
+    ("Harlem Village Academies", "harlemvillageacademies"),
+    ("Zeta Charter Schools", "zetacharterschools"),
+    ("Manhattan Charter School", "manhattancharterschool"),
+    ("New Heights Academy", "newheights"),
+    ("Pharos Academy", "pharosacademy"),
+    # Charter networks in other states
+    ("Brooke Charter Schools", "brookecharterschools"),
+    ("DC Prep", "dcprep"),
+    ("Alpha Public Schools", "alphapublicschools"),
+    ("Constellation Schools", "constellationschools"),
+    ("Springfield Prep", "springfieldprep"),
+    ("ACCEL Schools", "accelschools"),
+    ("ACCEL Schools", "toledopreparatoryacademy"),
+    ("ACCEL Schools", "northeastohiocollegepreparatoryschool"),
+    ("ACCEL Schools", "clevelandcollegepreparatoryschool"),
+    # Education nonprofits
+    ("SEO (Sponsors for Educational Opportunity)", "sponsorsforeducationalopportunity"),
+    ("Leading Educators", "leadingeducators"),
+    ("BEAM (Bridge to Enter Advanced Mathematics)", "beam"),
+    ("DonorsChoose", "donorschoose"),
+    ("Khan Academy", "khanacademy"),
+    ("Code.org", "codeorg"),
+    ("Teaching Lab", "teachinglab"),
+    ("Great Minds", "greatminds"),
+    ("Relay Graduate School of Education", "relaygraduateschoolofeducation"),
+]
+
+# (name shown on the page, company id)
+SMARTRECRUITERS = [
+    ("Uncommon Schools", "UncommonSchools"),
+    ("KIPP", "KIPP"),  # KIPP's national account, covering many regions
+    ("UP Education Network", "upeducation"),
 ]
 
 # (name shown on the page, board name)
 LEVER = [
     ("Classical Charter Schools", "classicalcharterschools"),
     ("DREAM Charter Schools", "wearedream"),
+    ("Rocketship Public Schools", "rocketship"),
+    ("Equitas Academy", "equitasacademy"),
+    ("Mastery Charter Schools", "masterycharter"),
+    ("High Tech High", "hightechhigh"),
+    ("KIPP SoCal Public Schools", "kippsocal"),
+    ("Freedom Preparatory Academy", "freedomprep"),
+    ("Girls Who Code", "girlswhocode"),
+    ("iMentor", "imentor"),
 ]
 
 # (name shown on the page, board name, optional pattern: keep only jobs whose title or department match)
@@ -56,15 +98,17 @@ WORKABLE = [
     ("Harlem Children's Zone", "harlem-childrens-zone", r"promise academy|\bPA\b"),
 ]
 
-# Networks whose jobs are all in New York City, so a vague location such as "All Locations" is kept
-ALL_NYC = {"DREAM Charter Schools", "Harlem Village Academies", "Coney Island Prep", "Great Oaks Charter Schools", "School in the Square", "Classical Charter Schools",
-           "Explore Schools", "Harlem Children's Zone"}
+# (name shown on the page, board name)
+ASHBY = []
 
-# (name shown on the page, company id)
-SMARTRECRUITERS = [
-    ("Uncommon Schools", "UncommonSchools"),
-    ("KIPP", "KIPP"),  # KIPP's national account; only New York City jobs are kept
-]
+# Some networks list a school name instead of a city. These give the state for such jobs.
+DEFAULT_STATE = {
+    "ACCEL Schools": "Ohio", "Constellation Schools": "Ohio", "Harlem Village Academies": "New York",
+    "Brooke Charter Schools": "Massachusetts", "Springfield Prep": "Massachusetts", "DC Prep": "District of Columbia",
+    "Alpha Public Schools": "California", "Zeta Charter Schools": "New York", "Coney Island Prep": "New York", "Manhattan Charter School": "New York", "New Heights Academy": "New York", "Pharos Academy": "New York",
+    "School in the Square": "New York", "Great Oaks Charter Schools": "New York", "DREAM Charter Schools": "New York",
+    "Explore Schools": "New York", "Harlem Children's Zone": "New York", "Classical Charter Schools": "New York",
+}
 
 USER_AGENT = "MotivatED-JobBoard/1.0 (+https://www.motivatedtalentsolutions.com)"
 PAUSE = 0.15  # seconds between requests, to be polite to the employers' servers
@@ -165,62 +209,83 @@ def salary_from_ranges(ranges):
 
 
 # ----------------------------------------------------------------------------- classify
-BOROUGH_HINTS = {
-    "Bronx": ["bronx", "kingsbridge", "mott haven", "university heights", "fordham", "hunts point"],
-    "Brooklyn": ["brooklyn", "bushwick", "crown heights", "east new york", "brownsville",
-                 "bed-stuy", "bedford", "flatbush", "williamsburg", "sunset park"],
-    "Manhattan": ["manhattan", "harlem", "inwood", "washington heights", "lower east side"],
-    "Queens": ["queens", "jamaica", "rockaway", "astoria", "st. albans", "flushing", "long island city"],
-    "Staten Island": ["staten island"],
+STATES = {
+    "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado",
+    "CT": "Connecticut", "DE": "Delaware", "DC": "District of Columbia", "FL": "Florida", "GA": "Georgia",
+    "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas",
+    "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts",
+    "MI": "Michigan", "MN": "Minnesota", "MS": "Mississippi", "MO": "Missouri", "MT": "Montana",
+    "NE": "Nebraska", "NV": "Nevada", "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico",
+    "NY": "New York", "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma",
+    "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota",
+    "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia", "WA": "Washington",
+    "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming",
 }
-NOT_NYC = ["rochester", "buffalo", "albany", "troy", "mount vernon", "newark", "camden", "boston",
-           "hartford", "new haven", "bridgeport", "providence", "cranston", "connecticut", "rhode island",
-           "massachusetts", "new jersey", ", ct", ", ri", ", nj", ", ma", "washington, dc"]
+# Places that only name a city or area map to a state here (most common education hubs)
+PLACE_HINTS = {
+    "New York": ["brooklyn", "bronx", "manhattan", "harlem", "queens", "staten island", "nyc", "new york city"],
+    "District of Columbia": ["washington, dc", "washington dc", "washington d.c"],
+    "California": ["los angeles", "oakland", "san francisco", "san jose", "sacramento", "san diego", "bay area"],
+    "Illinois": ["chicago"], "Texas": ["houston", "dallas", "san antonio", "austin", "fort worth"],
+    "Massachusetts": ["boston"], "Pennsylvania": ["philadelphia", "pittsburgh"], "Georgia": ["atlanta"],
+    "Tennessee": ["nashville", "memphis"], "Louisiana": ["new orleans"], "Colorado": ["denver"],
+    "Minnesota": ["twin cities", "minneapolis", "st. paul"], "Arizona": ["phoenix"], "Maryland": ["baltimore"],
+    "Michigan": ["detroit"], "Ohio": ["cleveland", "columbus", "cincinnati"], "Indiana": ["indianapolis"],
+    "Missouri": ["st. louis", "saint louis", "kansas city"], "North Carolina": ["charlotte", "raleigh"],
+    "Florida": ["miami", "orlando", "jacksonville", "tampa"], "Washington": ["seattle"], "Oregon": ["portland, or"],
+    "Nevada": ["las vegas"], "Wisconsin": ["milwaukee"], "Rhode Island": ["providence"],
+}
+NOT_US = ["spain", "madrid", "barcelona", "canada", "toronto", "vancouver", "united kingdom", "london", "england",
+          "ireland", "india", "mexico", "belgium", "germany", "france", "netherlands", "australia", "brazil",
+          "philippines", "nigeria", "kenya", "south africa", "singapore", "colombia", "argentina", "china", "japan"]
+_STATE_NAMES = sorted(STATES.values(), key=len, reverse=True)
 
 
-def boroughs_in(text):
-    low = (text or "").lower()
-    return [b for b, words in BOROUGH_HINTS.items() if any(w in low for w in words)]
+def states_in(text):
+    """Return the US states named in a location, in order of appearance (no duplicates)."""
+    raw = re.sub(r"Washington Heights", "", text or "", flags=re.I)
+    low = raw.lower()
+    found = []
+    for name in _STATE_NAMES:
+        for m in re.finditer(r"\b" + re.escape(name.lower()) + r"\b", low):
+            # 'Washington' alone is more often the city or DC; 'New York' inside a state list still counts
+            found.append((m.start(), name))
+    for m in re.finditer(r"(?:,|\s)\s*([A-Z]{2})\b(?!\.)", raw):
+        if m.group(1) in STATES:
+            found.append((m.start(1), STATES[m.group(1)]))
+    for state, words in PLACE_HINTS.items():
+        for w in words:
+            i = low.find(w)
+            if i >= 0:
+                found.append((i, state))
+    out = []
+    for _, name in sorted(found):
+        if name not in out:
+            out.append(name)
+    if "District of Columbia" in out and "Washington" in out and "washington, dc" in low.replace(".", ""):
+        out.remove("Washington")
+    return out
 
 
-def is_nyc(location):
+def us_ok(location):
+    """Keep US jobs and jobs with no clear place; drop jobs that name another country."""
     low = (location or "").lower()
-    if any(bad in low for bad in NOT_NYC) and not boroughs_in(low):
-        return False
-    if boroughs_in(low):
+    if states_in(location):
         return True
-    return bool(re.search(r"\bnew york\b|\bnyc\b|, ny\b", low)) and not any(bad in low for bad in NOT_NYC)
-
-
-def nyc_ok(org, location):
-    """True for a New York City job. A network that only runs NYC schools also keeps vague locations."""
-    if is_nyc(location):
-        return True
-    low = (location or "").lower()
-    return org in ALL_NYC and not any(bad in low for bad in NOT_NYC)
-
-
-def tidy_location(org, location):
-    """Give a vague location (for example just 'High School') a real place name."""
-    if is_nyc(location):
-        return location
-    area = "Harlem, NY" if org == "Harlem Village Academies" else "New York, NY"
-    return f"{area} ({location})" if location and location.lower() != "all locations" else area
-
-
-def pick_borough(location, title):
-    found = boroughs_in(location) or boroughs_in(title)
-    return found[0] if len(found) == 1 else "Citywide"
+    return not any(re.search(r"\b" + re.escape(w) + r"\b", low) for w in NOT_US)
 
 
 CATEGORY_RULES = [
-    ("School leadership", r"principal|\bdean\b|head of school|superintendent|executive director|regional director|school leader"),
-    ("Instructional support", r"coach|curriculum|instructional|tutor|interventionist|academic (?:lead|manager|director)"),
-    ("Student services", r"counselor|social work|psycholog|school nurse|\bnurse\b|special populations|student (?:support|services)|"
-                         r"multilingual|special education coordinator|college (?:counsel|and career)|enrollment|family engagement"),
-    ("Teaching", r"teacher|teaching|instructor|educator|paraprofessional|\baide\b|resident|fellow|substitute|\bsetss\b"),
-    ("Operations and facilities", r"school operations|operations (?:manager|coordinator|associate|specialist|administrator)|"
-                                  r"office manager|custodian|facilities|hvac|building|security|front desk|operations specialist"),
+    ("School leadership", r"principal|\bdean\b|head of school|superintendent|executive director|regional director|school leader|chief"),
+    ("Teaching", r"teacher|teaching|instructor|educator|paraprofessional|\baide\b|resident|fellow|substitute|\bsetss\b|faculty|lecturer"),
+    ("Instructional support", r"coach|curriculum|instructional|tutor|interventionist|academic (?:lead|manager|director)|learning (?:specialist|designer)|content"),
+    ("Student and family services", r"counselor|social work|psycholog|school nurse|\bnurse\b|special populations|student (?:support|services|success)|"
+                                    r"multilingual|special education|college (?:counsel|and career|access)|enrollment|family|community engagement|advis[eo]r|mentor|case manag"),
+    ("Operations and facilities", r"operations|office manager|custodian|facilities|hvac|building|security|front desk|logistics|procurement|administrative|executive assistant"),
+    ("Development and communications", r"development|fundrais|donor|advancement|communications|marketing|brand|social media|grants|philanthrop|partnership"),
+    ("Technology and data", r"engineer|developer|software|\bdata\b|analyst|analytics|\bit\b|technolog|product (?:manager|designer)|designer|\bux\b"),
+    ("Talent and HR", r"recruit|talent|human resources|\bhr\b|people (?:operations|partner|ops)|payroll|benefits"),
+    ("Finance and legal", r"finance|financial|accountant|accounting|controller|budget|legal|counsel\b|compliance|audit|treasur"),
 ]
 
 
@@ -229,18 +294,22 @@ def pick_category(title):
     for name, pattern in CATEGORY_RULES:
         if re.search(pattern, low):
             return name
-    return "Network and central office"
+    return "Program and administration"
 
 
-def pick_work_mode(text):
-    low = (text or "").lower()
-    if "hybrid" in low:
+def pick_work_mode(location, title, body, flag_remote=None):
+    """Return exactly one of 'Remote', 'Hybrid' or 'On-site'."""
+    head = f"{location or ''} {title or ''}".lower()
+    text = (body or "")[:2500].lower()
+    if re.search(r"\bhybrid\b", head):
         return "Hybrid"
-    if re.search(r"\bremote\b", low):
+    if flag_remote or re.search(r"\bremote\b|work from home|virtual\b", head):
         return "Remote"
-    if re.search(r"in-person|on-site|onsite", low):
-        return "On-site"
-    return None
+    if re.search(r"\bhybrid\b", text):
+        return "Hybrid"
+    if re.search(r"(?:fully|100%|completely|this is a|position is|role is|opportunity is)\s+(?:a\s+)?remote|remote[- ](?:position|role|opportunity|work)", text):
+        return "Remote"
+    return "On-site"
 
 
 def pick_type(title, body, declared=None):
@@ -277,24 +346,25 @@ def make_summary(body):
     return out
 
 
-def make_job(job_id, org, title, location, url, body, declared_type, salary):
-    location = tidy_location(org, location)
+def make_job(job_id, org, title, location, url, body, declared_type, salary, remote=None):
     text, minimum = salary
     if not text:
         text, minimum = find_salary(body)
+    states = states_in(location)
+    if not states and org in DEFAULT_STATE and not remote and "remote" not in (location or "").lower():
+        states = [DEFAULT_STATE[org]]
     job = {
         "id": job_id,
         "title": title.strip(),
         "org": org,
-        "location": location or "New York, NY",
-        "borough": pick_borough(location, title),
-        "workMode": pick_work_mode(f"{location} {title} {body[:1500]}"),
+        "location": (location or "").strip() or ("Remote" if remote else "United States"),
+        "states": states or (["Remote"] if remote or re.search(r"\bremote\b", (location or "").lower()) else ["Multiple or unspecified"]),
+        "workMode": pick_work_mode(location, title, body, remote),
         "type": pick_type(title, body, declared_type),
         "category": pick_category(title),
         "salary": text,
         "salaryMin": minimum,
         "url": url,
-        "summary": make_summary(body),
     }
     return {k: v for k, v in job.items() if v not in (None, "")}
 
@@ -308,7 +378,7 @@ def fetch_greenhouse(org, token):
     jobs = []
     for item in data.get("jobs", []):
         location = (item.get("location") or {}).get("name", "")
-        if not nyc_ok(org, location):
+        if not us_ok(location):
             continue
         body = clean_text(item.get("content"))
         salary = find_salary(body)
@@ -335,7 +405,7 @@ def fetch_smartrecruiters(org, company):
         for item in items:
             loc = item.get("location") or {}
             location = ", ".join(p for p in (loc.get("city"), (loc.get("region") or "").upper() or None) if p)
-            if not nyc_ok(org, location):
+            if not us_ok(location):
                 continue
             time.sleep(PAUSE)
             detail = get_json(f"{base}/{item['id']}") or {}
@@ -360,7 +430,7 @@ def fetch_lever(org, site):
     for item in data:
         cats = item.get("categories") or {}
         location = cats.get("location") or ""
-        if not nyc_ok(org, location):
+        if not us_ok(location):
             continue
         body = clean_text(item.get("descriptionPlain") or item.get("description"))
         extra = " ".join(clean_text(l.get("content")) for l in (item.get("lists") or []))
@@ -372,7 +442,8 @@ def fetch_lever(org, site):
         if not salary[0]:
             salary = find_salary(f"{body} {extra} {clean_text(item.get('additionalPlain'))}")
         jobs.append(make_job(f"lv-{site}-{item['id']}", org, item.get("text", ""), location,
-                             item.get("hostedUrl", ""), body, cats.get("commitment"), salary))
+                             item.get("hostedUrl", ""), body, cats.get("commitment"), salary,
+                             remote=(item.get("workplaceType") == "remote")))
     return jobs
 
 
@@ -389,12 +460,36 @@ def fetch_workable(org, account, only=None):
         if "future hiring" in f"{title} {item.get('department') or ''}".lower():
             continue  # placeholder postings, not real openings
         location = ", ".join(p for p in (item.get("city"), item.get("state")) if p)
-        if not nyc_ok(org, location):
+        if not us_ok(location):
             continue
         body = clean_text(item.get("description"))
         jobs.append(make_job(f"wk-{account}-{item.get('shortcode') or item.get('code')}", org, title, location,
                              item.get("url") or item.get("shortlink", ""), body, item.get("employment_type"),
-                             (None, None)))
+                             (None, None), remote=bool(item.get("telecommuting"))))
+    return jobs
+
+
+def fetch_ashby(org, board):
+    data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true")
+    if data is None:
+        raise RuntimeError(f"board '{board}' not found")
+    jobs = []
+    for item in data.get("jobs", []):
+        if item.get("isListed") is False:
+            continue
+        location = item.get("location") or ""
+        extra = " ".join((a.get("location") or "") for a in (item.get("secondaryLocations") or []))
+        if not us_ok(f"{location} {extra}"):
+            continue
+        body = clean_text(item.get("descriptionPlain") or item.get("descriptionHtml"))
+        comp = item.get("compensation") or {}
+        salary = find_salary(comp.get("compensationTierSummary") or comp.get("scrapeableCompensationSalarySummary") or "")
+        if not salary[0]:
+            salary = find_salary(body)
+        jobs.append(make_job(f"ab-{board}-{item.get('id')}", org, item.get("title", ""), location,
+                             item.get("jobUrl") or item.get("applyUrl", ""), body,
+                             (item.get("employmentType") or "").replace("FullTime", "Full-time").replace("PartTime", "Part-time") or None,
+                             salary, remote=bool(item.get("isRemote"))))
     return jobs
 
 
@@ -408,25 +503,35 @@ def main():
         except (OSError, json.JSONDecodeError):
             previous = []
 
-    results, failed = [], []
     sources = ([(fetch_greenhouse, n, (t,)) for n, t in GREENHOUSE]
                + [(fetch_smartrecruiters, n, (c,)) for n, c in SMARTRECRUITERS]
                + [(fetch_lever, n, (c,)) for n, c in LEVER]
-               + [(fetch_workable, n, (c, only)) for n, c, only in WORKABLE])
-    for fetcher, name, args in sources:
+               + [(fetch_workable, n, (c, only)) for n, c, only in WORKABLE]
+               + [(fetch_ashby, n, (c,)) for n, c in ASHBY])
+
+    def run(source):
+        fetcher, name, args = source
         try:
-            found = fetcher(name, *args)
-            print(f"{name}: {len(found)} New York City jobs")
-            results.extend(found)
+            return name, fetcher(name, *args), None
         except Exception as err:  # keep going; keep this employer's older jobs
-            print(f"WARNING {name}: {err}", file=sys.stderr)
-            failed.append(name)
-            results.extend(j for j in previous if j.get("org") == name)
+            return name, None, err
+
+    results, failed = [], []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for name, found, err in pool.map(run, sources):
+            if err is None:
+                print(f"{name}: {len(found)} jobs")
+                results.extend(found)
+            else:
+                print(f"WARNING {name}: {err}", file=sys.stderr)
+                failed.append(name)
+                results.extend(j for j in previous if j.get("org") == name)
 
     seen, unique = set(), []
     for job in results:
         if job["url"] and job["url"] not in seen:
             seen.add(job["url"])
+            job.pop("summary", None)
             unique.append(job)
 
     if not unique:
@@ -434,7 +539,7 @@ def main():
         sys.exit(1)
 
     unique.sort(key=lambda j: (j["org"], j["title"]))
-    out_path.write_text(json.dumps(unique, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(unique, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
     with_salary = sum(1 for j in unique if j.get("salary"))
     print(f"Wrote {len(unique)} jobs ({with_salary} with a salary) to {out_path}")
     if failed:
