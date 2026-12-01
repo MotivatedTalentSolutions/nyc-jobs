@@ -32,6 +32,8 @@ GREENHOUSE = [
     ("Success Academy", "successacademycharterschool"),
     ("Democracy Prep", "democracypreppublicschools"),
     ("Achievement First", "achievementfirstnetworksupportcareers"),
+    ("Achievement First", "achievementfirst"),  # the teaching and school jobs; Connecticut and Rhode Island are dropped
+    ("Harlem Village Academies", "harlemvillageacademies"),
     ("Brilla Schools", "brillapubliccharterschools"),
     ("Amber Charter Schools", "ambercharterschools"),
     ("United Charter High Schools", "unitedcharterschools"),
@@ -44,6 +46,7 @@ GREENHOUSE = [
 # (name shown on the page, board name)
 LEVER = [
     ("Classical Charter Schools", "classicalcharterschools"),
+    ("DREAM Charter Schools", "wearedream"),
 ]
 
 # (name shown on the page, board name, optional pattern: keep only jobs whose title or department match)
@@ -54,7 +57,7 @@ WORKABLE = [
 ]
 
 # Networks whose jobs are all in New York City, so a vague location such as "All Locations" is kept
-ALL_NYC = {"Coney Island Prep", "Great Oaks Charter Schools", "School in the Square", "Classical Charter Schools",
+ALL_NYC = {"DREAM Charter Schools", "Harlem Village Academies", "Coney Island Prep", "Great Oaks Charter Schools", "School in the Square", "Classical Charter Schools",
            "Explore Schools", "Harlem Children's Zone"}
 
 # (name shown on the page, company id)
@@ -197,6 +200,14 @@ def nyc_ok(org, location):
     return org in ALL_NYC and not any(bad in low for bad in NOT_NYC)
 
 
+def tidy_location(org, location):
+    """Give a vague location (for example just 'High School') a real place name."""
+    if is_nyc(location):
+        return location
+    area = "Harlem, NY" if org == "Harlem Village Academies" else "New York, NY"
+    return f"{area} ({location})" if location and location.lower() != "all locations" else area
+
+
 def pick_borough(location, title):
     found = boroughs_in(location) or boroughs_in(title)
     return found[0] if len(found) == 1 else "Citywide"
@@ -267,6 +278,7 @@ def make_summary(body):
 
 
 def make_job(job_id, org, title, location, url, body, declared_type, salary):
+    location = tidy_location(org, location)
     text, minimum = salary
     if not text:
         text, minimum = find_salary(body)
