@@ -342,7 +342,7 @@ def pick_work_mode(location, title, body, flag_remote=None):
     text = (body or "")[:2500].lower()
     if re.search(r"\bhybrid\b", head):
         return "Hybrid"
-    if flag_remote or re.search(r"\bremote\b|work from home|virtual\b", head):
+    if flag_remote or re.search(r"\bremote\b|\banywhere\b|work from home|virtual\b", head):
         return "Remote"
     if re.search(r"\bhybrid\b", text):
         return "Hybrid"
@@ -390,14 +390,14 @@ def make_job(job_id, org, title, location, url, body, declared_type, salary, rem
     if not text:
         text, minimum = find_salary(body)
     states = states_in(location)
-    if not states and org in DEFAULT_STATE and not remote and "remote" not in (location or "").lower():
+    if not states and org in DEFAULT_STATE and not remote and not re.search(r"\b(?:remote|anywhere)\b", (location or "").lower()):
         states = [DEFAULT_STATE[org]]
     job = {
         "id": job_id,
         "title": title.strip(),
         "org": org,
         "location": (location or "").strip() or ("Remote" if remote else "United States"),
-        "states": states or (["Remote"] if remote or re.search(r"\bremote\b", (location or "").lower()) else ["Multiple or unspecified"]),
+        "states": states or (["Remote"] if remote or re.search(r"\b(?:remote|anywhere)\b", (location or "").lower()) else ["Multiple or unspecified"]),
         "workMode": pick_work_mode(location, title, body, remote),
         "type": pick_type(title, body, declared_type),
         "category": pick_category(title),
