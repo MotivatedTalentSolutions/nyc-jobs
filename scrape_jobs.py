@@ -661,9 +661,11 @@ PLACEHOLDER_RE = re.compile(
 CURRENT_YEAR_RE = re.compile(r"(?:20)?26\s*[-\u2013/]\s*(?:20)?27")
 
 
+PAST_YEAR_RE = re.compile(r"(?<!\d)(?:20)?(?:24\s*[-\u2013/]\s*(?:20)?25|25\s*[-\u2013/]\s*(?:20)?26)(?!\d)")
+
 def is_immediate(title):
     text = CURRENT_YEAR_RE.sub(" ", title or "")  # "2026-2027" is this school year, so it stays
-    return not (FUTURE_YEAR_RE.search(text) or PLACEHOLDER_RE.search(text))
+    return not (FUTURE_YEAR_RE.search(text) or PAST_YEAR_RE.search(text) or PLACEHOLDER_RE.search(text))
 
 
 # ----------------------------------------------------------------------------- main
