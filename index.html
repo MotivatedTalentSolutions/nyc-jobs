@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Education Job Board | MotivatED Talent Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Styled after the Opportunities page on motivatedtalentsolutions.com.
+   Palette: yellow, black, white, and gray only. */
+:root{--yellow:#F8CA00;--black:#000;--gray:#f0f0f0;--teal:#005F7F;--gray-line:#d9d9d9;--muted:#5f5f5f}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:400 15px/1.6 "Work Sans",system-ui,sans-serif;background:#fff;color:#111}
+h1,h2,h3{font-family:Barlow,system-ui,sans-serif;font-weight:700;line-height:1.12;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid #000;outline-offset:2px}
+.wide{max-width:1512px;margin:0 auto;padding:0 38px}
+.narrow{max-width:1140px;margin:0 auto;padding:0 24px}
+
+/* ---- site header (delete this block if your website already supplies it) ---- */
+.site-header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.site-header .wide{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:64px}
+.logo{display:inline-flex;align-items:center;justify-self:start}
+.logo img{height:46px;width:auto;display:block}
+.site-nav{display:flex;gap:34px}
+.site-nav a{font-size:13px;letter-spacing:.03em;text-decoration:none;padding:6px 0}
+.site-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.site-nav a[aria-current=page]{font-weight:700}
+.pill{display:inline-block;border-radius:999px;border:1px solid #000;padding:12px 34px;font:700 15px/1.2 Barlow,sans-serif;text-decoration:none;text-align:center;cursor:pointer;background:#fff;color:#000}
+.pill:hover{background:#000;color:#fff}
+.pill.yellow{background:var(--yellow);border-color:var(--yellow);padding:11px 38px;justify-self:end}
+.pill.yellow:hover{background:#000;border-color:#000;color:#fff}
+.pill.black{background:#000;color:#fff}
+.pill.black:hover{background:var(--yellow);border-color:var(--yellow);color:#000}
+
+.notice{background:var(--gray);padding:10px 24px;font-size:.88rem;text-align:center}
+
+/* ---- title + intro ---- */
+.intro{text-align:center;padding:48px 0 40px}
+.intro h1{font-size:clamp(2.4rem,5vw,3.6rem)}
+.intro hr{width:64px;border:0;border-top:1px solid #000;margin:28px auto}
+.intro p{font:500 1.05rem/1.75 Barlow,sans-serif;max-width:800px;margin:0 auto;padding:0 24px}
+.intro .ed{color:var(--yellow)}
+
+/* ---- filters ---- */
+.filterbar{background:var(--yellow);border-radius:22px;padding:18px 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.filterbar .search{grid-column:1 / -1;display:flex;gap:12px}
+.filterbar input[type=search]{flex:1;min-width:0}
+input[type=search],select{font:inherit;color:#111;background:#fff;border:1px solid transparent;border-radius:999px;padding:11px 18px;width:100%}
+select{appearance:none;-webkit-appearance:none;padding-right:38px;
+ background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='black' stroke-width='2'/></svg>") no-repeat right 16px center}
+input[type=search]:focus,select:focus{border-color:#000}
+.filterbar .reset{color:#000}
+.filterbar .search .pill{flex:none}
+.rowbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 18px}
+.rowbar p{margin:0;font-weight:600}
+.reset{background:none;border:0;text-decoration:underline;text-underline-offset:3px;font:600 .95rem "Work Sans",sans-serif;padding:6px 4px;cursor:pointer}
+
+/* ---- section headings ---- */
+.sec-head{margin:0 0 18px}
+.sec-head h2{font-size:clamp(1.7rem,3vw,2.3rem)}
+.sec-head p{margin:6px 0 0;color:var(--muted)}
+.featured{margin:26px 0 8px}
+.listhead{margin-top:6px}
+
+/* ---- job cards (all gray) ---- */
+ul.jobs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.job{background:var(--gray);color:#000;border-radius:18px;padding:16px 22px 14px;display:flex;flex-direction:column;position:relative}
+.job h3{font-size:1.2rem;margin-bottom:8px;line-height:1.2}
+.job .desc{font-size:.98rem;line-height:1.55;margin:0 0 14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.job .grow{flex:1;min-height:0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.meta b{display:block;font-size:.93rem;line-height:1.35}
+.meta span{display:block;font-size:.9rem;margin-top:1px}
+.job .pill{flex:none;min-width:120px;padding:8px 22px;font-size:14px}
+.fjob{background:var(--teal);color:#fff}
+.fjob h3{padding-right:62px;min-height:48px}
+.fjob .pill{background:#fff;border-color:#fff;color:#000}
+.fjob .pill:hover{background:var(--yellow);border-color:var(--yellow)}
+.fjob a:focus-visible{outline-color:#fff}
+.flogo{position:absolute;top:14px;right:16px;height:48px;width:auto;min-width:48px;max-width:112px;border-radius:12px;object-fit:contain;background:#fff;display:block}
+.job h3{padding-right:128px;min-height:48px}
+.job:not(.fjob) .flogo{padding:4px}
+.flogo.mono{width:48px;display:flex;align-items:center;justify-content:center;font:700 1.35rem Barlow,sans-serif;color:#000;background:var(--yellow)}
+.empty{grid-column:1/-1;padding:40px 0;color:var(--muted)}
+.empty strong{display:block;color:#000;font:700 1.4rem Barlow,sans-serif;margin-bottom:4px}
+.more{display:block;margin:26px auto 0}
+
+/* ---- network directory ---- */
+.dir{background:var(--gray);margin-top:70px;padding:64px 0 72px}
+.dir h2{text-align:center;font-size:clamp(1.8rem,3.2vw,2.5rem)}
+.dir hr{width:64px;border:0;border-top:1px solid #000;margin:24px auto}
+.dir .sub{text-align:center;margin:0 auto 34px;max-width:60ch;font:500 1.02rem/1.7 Barlow,sans-serif}
+.dir ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.dir li{background:#fff;border-radius:22px;padding:22px 24px}
+.dir a{font:700 1.15rem Barlow,sans-serif;text-decoration:none;display:block}
+.dir a:hover{text-decoration:underline;text-underline-offset:4px}
+.dir li span{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
+
+/* ---- site call-to-action + footer (delete if your website already supplies them) ---- */
+.cta{background:#000;color:#fff;padding:70px 0}
+.cta .narrow{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.cta h2{font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.15}
+.cta p{margin:6px 0 24px;max-width:46ch}
+.cta .actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.cta .actions b{font:700 .95rem Barlow,sans-serif}
+.cta .pill.line{background:transparent;color:var(--yellow);border-color:var(--yellow)}
+.cta .pill.line:hover{background:var(--yellow);color:#000}
+.cta .pill:focus-visible{outline-color:#fff}
+.site-footer{padding:40px 0 30px}
+.site-footer .cols{display:flex;gap:70px;flex-wrap:wrap}
+.site-footer h3{font-size:1.05rem;text-transform:uppercase;margin-bottom:16px}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{padding:5px 0;font-size:.95rem}
+.site-footer a{text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+.site-footer .contact a{font-weight:600}
+.site-footer .contact .tel{text-decoration:underline}
+.li-dot{display:inline-flex;width:38px;height:38px;border-radius:50%;background:var(--yellow);align-items:center;justify-content:center;font:700 1rem Barlow,sans-serif}
+.site-footer .copy{margin-top:30px;padding-top:18px;border-top:1px solid var(--gray-line);font-size:.85rem}
+
+@media (max-width:1100px){.filterbar{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+ .wide{padding:0 18px}
+ .site-header .wide{grid-template-columns:auto 1fr;grid-template-areas:"logo cta" "nav nav";padding-bottom:8px}
+ .logo{grid-area:logo}.pill.yellow{grid-area:cta;padding:10px 24px}
+ .site-nav{grid-area:nav;gap:22px;overflow-x:auto;justify-content:flex-start}
+ ul.jobs{grid-template-columns:1fr}
+ .cta .narrow{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+ .filterbar{grid-template-columns:1fr}
+ .filterbar .search{flex-direction:column}
+ .job{padding:18px 20px 16px}
+ .foot{flex-direction:column;align-items:stretch}
+}
+/* When shown inside an iframe on the website, hide this page's own header and footer */
+html.embedded .site-header,html.embedded .site-footer{display:none}
+</style>
+<script>try{if(window.self!==window.top)document.documentElement.classList.add("embedded")}catch(e){document.documentElement.classList.add("embedded")}</script>
+</head>
+<body>
+
+<!-- SITE HEADER: delete this block if the page is placed inside a website that already has this header -->
+<header class="site-header">
+ <div class="wide">
+  <a class="logo" id="brand" href="https://www.motivatedtalentsolutions.com/" aria-label="MotivatED Talent Solutions home"></a>
+  <nav class="site-nav" aria-label="Main">
+   <a href="https://www.motivatedtalentsolutions.com/">Home</a>
+   <a href="https://www.motivatedtalentsolutions.com/services">Services</a>
+   <a href="https://www.motivatedtalentsolutions.com/resources">Resources</a>
+   <a href="https://www.motivatedtalentsolutions.com/opportunities" aria-current="page">Opportunities</a>
+   <a href="https://www.motivatedtalentsolutions.com/contact">Contact</a>
+  </nav>
+  <a class="pill yellow" href="https://calendly.com/motivatedtalentsolutions/30min">Let's talk</a>
+ </div>
+</header>
+
+<div id="notice" class="notice" hidden></div>
+
+<main>
+ <section class="intro">
+  <h1>Education Job Board</h1>
+  <hr>
+  <p>At <b>Motivat<span class="ed">ED</span> Talent Solutions,</b> we believe the right role can change a career, and the right person can change a school. Start with the searches we are recruiting for right now, then browse open roles at charter schools and nonprofit education organizations across the country. Check back often, because new jobs are added regularly.</p>
+ </section>
+
+ <div class="wide">
+  <form class="filterbar" id="filters" role="search" aria-label="Search and filter jobs">
+   <div class="search">
+    <input type="search" id="q" placeholder="Search by job title, company, or keyword" aria-label="Search jobs" autocomplete="off">
+    <button class="pill black" type="submit">Search jobs</button>
+   </div>
+   <select id="f-org" data-key="org" aria-label="Company"><option value="">All companies</option></select>
+   <select id="f-category" data-key="category" aria-label="Job type"><option value="">All job types</option></select>
+   <select id="f-states" data-key="states" aria-label="State"><option value="">All states</option></select>
+   <select id="f-minsalary" aria-label="Minimum salary">
+    <option value="0">Any salary</option>
+    <option value="50000">$50,000 or more</option>
+    <option value="70000">$70,000 or more</option>
+    <option value="90000">$90,000 or more</option>
+    <option value="120000">$120,000 or more</option>
+   </select>
+   <select id="f-workMode" data-key="workMode" aria-label="Work setting"><option value="">Any work setting</option><option>On-site</option><option>Hybrid</option><option>Remote</option></select>
+   <select id="f-type" data-key="type" aria-label="Employment type"><option value="">Any employment type</option></select>
+   <select id="sort" aria-label="Sort jobs">
+    <option value="salary">Sort: Salary, high to low</option>
+    <option value="title" selected>Sort: Job title, A to Z</option>
+    <option value="org">Sort: Company</option>
+   </select>
+  </form>
+
+ <section class="featured" id="featured" aria-labelledby="feath" hidden>
+  <div class="sec-head"><h2 id="feath">Featured Jobs</h2><p>Roles MotivatED is recruiting for right now.</p></div>
+  <ul class="jobs" id="featList"></ul>
+ </section>
+
+
+  <div class="rowbar">
+   <p id="count" aria-live="polite">Loading jobs</p>
+   <button class="reset" id="reset" type="button">Clear all filters</button>
+  </div>
+
+  <ul class="jobs" id="list"></ul>
+  <button class="pill black more" id="more" type="button" hidden>Show more jobs</button>
+ </div>
+</main>
+
+<section class="dir" aria-labelledby="dirh">
+ <div class="narrow">
+  <h2 id="dirh">Browse more education job boards</h2>
+  <hr>
+  <p class="sub">Companies often post more roles than appear above. These links go straight to their own listings and to larger education job boards.</p>
+  <ul id="dirList"></ul>
+ </div>
+</section>
+
+<!-- SITE CALL-TO-ACTION: delete if your website already supplies it -->
+<section class="cta" aria-labelledby="ctah">
+ <div class="narrow">
+  <h2 id="ctah">We help build teams that transform communities</h2>
+  <div>
+   <p>We'll help you find the talent you need, so you can focus on making an impact.</p>
+   <div class="actions">
+    <a class="pill" href="mailto:info@motivatedtalentsolutions.com">Write us</a>
+    <b>Or</b>
+    <a class="pill line" href="https://calendly.com/motivatedtalentsolutions/30min">Schedule a call</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- SITE FOOTER: delete this block if the page is placed inside a website that already has this footer -->
+<footer class="site-footer">
+ <div class="narrow">
+  <div class="cols">
+   <div class="contact">
+    <h3>Contact us</h3>
+    <ul>
+     <li><a class="tel" href="tel:+14077341789">(407) 734-1789</a></li>
+     <li><a href="mailto:info@motivatedtalentsolutions.com">info@motivatedtalentsolutions.com</a></li>
+    </ul>
+   </div>
+   <div>
+    <h3>Useful links</h3>
+    <ul>
+     <li><a href="https://www.motivatedtalentsolutions.com/">Home</a></li>
+     <li><a href="https://www.motivatedtalentsolutions.com/services">Services</a></li>
+     <li><a href="https://www.motivatedtalentsolutions.com/resources">Resources</a></li>
+     <li><a href="https://www.motivatedtalentsolutions.com/opportunities">Opportunities</a></li>
+     <li><a href="https://www.motivatedtalentsolutions.com/contact">Contact</a></li>
+    </ul>
+   </div>
+   <div>
+    <h3>Follow us</h3>
+    <a class="li-dot" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="MotivatED on LinkedIn">in</a>
+   </div>
+  </div>
+  <div class="copy">&copy; 2026 All Rights Reserved | MotivatED Talent Solutions</div>
+ </div>
+</footer>
+
+<script>
+/* ================= CONFIG ================= */
+// Live feed: after you set up the scraper (see the README), paste the web address of jobs.json here.
+// Leave blank to show the saved list below.
+const JOBS_FEED_URL = "https://raw.githubusercontent.com/MotivatedTalentSolutions/nyc-jobs/main/jobs.json";
+// Your logo, as served by your current website. If you move the site, upload the logo to your new
+// host and update this address.
+const LOGO_URL = "https://irp.cdn-website.com/7fe8674c/dms3rep/multi/opt/horizontal_tagline_on_white_by_zenbusiness-320w.png";
+const LOGO_FALLBACK = "https://irp.cdn-website.com/7fe8674c/dms3rep/multi/opt/horizontal_tagline_on_white_by_zenbusiness-160w.png";
+const PAGE_SIZE = 12;
+
+/* Show the one-sentence description on the regular (automatic) job cards? true or false. */
+const SHOW_DESCRIPTIONS = false;
+
+/* School logos for the regular job cards, matched by the network name. To add or fix one, put the
+   web address of the logo image after the network's name. If a logo is missing or fails to load,
+   the card shows a yellow badge with the network's first letter instead. */
+const NETWORK_LOGOS = {
+ "Democracy Prep":"https://recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/000/008/755/original/DPPS_Crest_Logo_white_bg.png",
+ "Success Academy":"https://s8-recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/400/509/600/original/Network_Logo_Orange_Large_2x.png",
+ "Achievement First":"https://www.achievementfirst.org/wp-content/themes/taco-theme/_/img/header-logo-achievementfirst.png",
+ "Brilla Schools":"https://s7-recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/400/265/300/original/2024-Brilla-BrilliantChoice-Logo_(1).png",
+ "Amber Charter Schools":"https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_2/v1706105366/ambercharterorg/rks6ps1adoldctoimz9h/amber_logo_22_final-011.png",
+ "Coney Island Prep":"https://recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/000/009/657/original/CIP_Allin_Cntrd.jpg",
+ "Hebrew Public":"https://s2-recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/400/094/600/original/hebrew-public-logo-136.jpg",
+ "School in the Square":"https://s2-recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/400/457/100/original/SITS-H4C.png",
+ "Explore Schools":"https://images.squarespace-cdn.com/content/v1/68b710f92036017a4291c6bd/61c96363-b1bd-4cca-ad0f-659cfad2441e/ES+Logo+Lockup+Main+color+transp.png",
+ "Classical Charter Schools":"https://classicalcharterschools.org/wp-content/uploads/2019/12/logo.svg",
+ "DREAM Charter Schools":"https://lever-client-logos.s3.amazonaws.com/e9f5db3a-4958-4fbf-b601-5350bc63afa9-1563914367180.png",
+ "Uncommon Schools":"https://uncommonschools.org/wp-content/themes/uncommon-theme/dist/images/Main_Logo-2.png"
+ /* No logo yet for KIPP, Great Oaks, United Charter High Schools, Harlem Children's Zone, Harlem Village Academies: they show the letter badge. */
+};
+
+/* Logo shown on a featured card when the job has no logo of its own (the square MotivatED logo). */
+const DEFAULT_LOGO = "data:image/png;base64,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";
+
+/* ================= FEATURED JOBS (edit these by hand) =================
+   These are the roles you are recruiting for. They always appear at the top of the page and are
+   never touched by the automatic updater.
+   - To add a job: copy one whole {...}, line, paste it in the list, and change the text.
+   - To remove a job: delete its whole {...}, line.
+   - To hide the section: make the list empty, like  const FEATURED_JOBS = [];
+   Fields:  title,  location,  type,  salary,
+            url (the page the button opens),
+            logo (optional: web address of the school's logo image; leave it out to use the MotivatED logo),
+            button (button text, optional; default "Learn more") */
+const FEATURED_JOBS = [
+ {title:"Operations Director (K-12 Public Charter School)",location:"New York City, NY",type:"Full-time",salary:"$105,000-$150,000",url:"https://www.motivatedtalentsolutions.com/operations-director"},
+ {title:"5th Grade Math Teacher (SY 26-27)",location:"Brooklyn, NY",type:"Full-time",salary:"$62,710-$93,636",url:"https://www.motivatedtalentsolutions.com/math-teacher"},
+ {title:"Elementary Science Teacher (SY 26-27)",location:"Brooklyn, NY",type:"Full-time",salary:"$62,710-$93,636",url:"https://www.motivatedtalentsolutions.com/science-teacher"},
+ {title:"Upper Elementary Special Education Teacher (SY 26-27)",location:"Brooklyn, NY",type:"Full-time",salary:"$62,710-$93,636",url:"https://www.motivatedtalentsolutions.com/special-education-teacher"}
+];
+
+/* Job fields: id, title, org (company), location, states (list of state codes), workMode (optional), type (optional),
+   category, salary (text, optional), salaryMin (number for sorting/filtering, optional),
+   url (employer application page), summary (optional) */
+const JOBS = [
+ {id:1,title:"Chief Operating Officer",org:"Democracy Prep",location:"New York, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"Program and administration",url:"https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7527616"},
+ {id:2,title:"Deputy Superintendent (PK-8)",org:"Democracy Prep",location:"New York, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"School leadership",url:"https://job-boards.greenhouse.io/democracypreppublicschools/jobs/8023798"},
+ {id:3,title:"Middle School Principal (2026-27)",org:"Democracy Prep",location:"New York, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"School leadership",url:"https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7872292"},
+ {id:4,title:"Network Director of Operations, High School",org:"Democracy Prep",location:"New York, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"Program and administration",url:"https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7813454"},
+ {id:5,title:"Director of Academic Data and Analysis",org:"Democracy Prep",location:"New York, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"Program and administration",url:"https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7727130"},
+ {id:6,title:"Elementary Special Education Teacher (2026-27)",org:"Democracy Prep",location:"New York, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"Teaching",url:"https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7889752"},
+ {id:7,title:"Experienced Teacher",org:"Success Academy",location:"Bronx, Brooklyn, Manhattan, and Queens",states:["New York"],workMode:"On-site",type:"Full-time",category:"Teaching",url:"https://job-boards.greenhouse.io/successacademycharterschool/jobs/5380951008"},
+ {id:8,title:"Teacher, New K-12 Campus (all experience levels)",org:"Success Academy",location:"Bronx, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"Teaching",url:"https://job-boards.greenhouse.io/successacademycharterschool/jobs/5039304008"},
+ {id:9,title:"Regional Executive Director, NYC",org:"Achievement First",location:"Brooklyn and Queens, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"School leadership",url:"https://job-boards.greenhouse.io/achievementfirstnetworksupportcareers/jobs/5498022004"},
+ {id:10,title:"Manager, Grants (New York)",org:"Achievement First",location:"New York, NY",states:["New York"],workMode:"Hybrid",type:"Full-time",category:"Program and administration",salary:"$99,175",salaryMin:99175,url:"https://job-boards.greenhouse.io/achievementfirstnetworksupportcareers/jobs/5838957004"},
+ {id:11,title:"High School Placement Counselor (2026-27)",org:"Brilla Schools",location:"Bronx, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"Student and family services",url:"https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5190770007"},
+ {id:12,title:"Middle School Instructional Coach, STEM (2026-27)",org:"Brilla Schools",location:"Bronx, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"Instructional support",url:"https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5043801007"},
+ {id:13,title:"Elementary School Assistant Principal of STEM (2026-27)",org:"Brilla Schools",location:"Bronx, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"School leadership",url:"https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5045291007"},
+ {id:14,title:"Middle School Flex Teacher (2026-27)",org:"Brilla Schools",location:"Bronx, NY",states:["New York"],workMode:"On-site",type:"Part-time",category:"Teaching",url:"https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5042882007"},
+ {id:15,title:"Instructional Coach",org:"Amber Charter Schools",location:"Amber Charter School Kingsbridge, Bronx",states:["New York"],workMode:"On-site",type:"Full-time",category:"Instructional support",url:"https://job-boards.greenhouse.io/ambercharterschools/jobs/7999555003"},
+ {id:16,title:"Special Populations Manager",org:"Amber Charter Schools",location:"Amber Charter School Kingsbridge, Bronx",states:["New York"],workMode:"On-site",type:"Full-time",category:"Student and family services",url:"https://job-boards.greenhouse.io/ambercharterschools/jobs/8034879003"},
+ {id:17,title:"SETSS Teacher",org:"Amber Charter Schools",location:"Amber Charter School East Harlem, Manhattan",states:["New York"],workMode:"On-site",type:"Full-time",category:"Teaching",url:"https://job-boards.greenhouse.io/ambercharterschools/jobs/8196601003"},
+ {id:18,title:"Teacher Assistant",org:"Amber Charter Schools",location:"Amber Charter School East Harlem, Manhattan",states:["New York"],workMode:"On-site",category:"Teaching",url:"https://job-boards.greenhouse.io/ambercharterschools/jobs/8200967003"},
+ {id:19,title:"6th Grade Math Teacher",org:"Amber Charter Schools",location:"Amber Charter School Middle School, NYC",states:["New York"],workMode:"On-site",type:"Full-time",category:"Teaching",url:"https://job-boards.greenhouse.io/ambercharterschools/jobs/8008370003"},
+ {id:20,title:"Academic Tutor",org:"Amber Charter Schools",location:"New York, NY",states:["New York"],workMode:"On-site",category:"Instructional support",url:"https://job-boards.greenhouse.io/ambercharterschools/jobs/8193811003"},
+ {id:21,title:"Data and Assessment Associate",org:"Amber Charter Schools",location:"School Services Team, NYC",states:["New York"],workMode:"On-site",type:"Full-time",category:"Program and administration",url:"https://job-boards.greenhouse.io/ambercharterschools/jobs/8219890003"}
+];
+
+// Each network's own job board
+const NETWORKS = [
+ {name:"Top School Jobs",note:"Education jobs nationwide",url:"https://www.topschooljobs.org/"},
+ {name:"Idealist: Education jobs",note:"Nonprofit education roles",url:"https://www.idealist.org/en/jobs?q=education"},
+ {name:"EdSurge Jobs",note:"Education technology and K-12",url:"https://www.edsurge.com/jobs"},
+ {name:"Chalkbeat Jobs",note:"Education jobs across the country",url:"https://jobs.chalkbeat.org/"},
+ {name:"NYC Charter School Center job board",note:"Openings from many schools in New York City",url:"https://nyccharterschools.jobboard.io/"},
+ {name:"KIPP",note:"Schools in 20+ states",url:"https://www.kipp.org/careers/"},
+ {name:"IDEA Public Schools",note:"Texas",url:"https://ideapublicschools.org/careers/"},
+ {name:"YES Prep",note:"Houston",url:"https://www.yesprep.org/careers"},
+ {name:"Ascend Public Charter Schools",note:"Brooklyn",url:"https://www.ascendlearning.org/careers"},
+ {name:"Teach For America",note:"National",url:"https://www.teachforamerica.org/careers"},
+ {name:"TNTP",note:"National",url:"https://tntp.org/careers/"},
+ {name:"City Year",note:"National",url:"https://www.cityyear.org/careers/"}
+];
+
+/* ================= APP ================= */
+const $ = s => document.querySelector(s);
+const KEYS = ["org","category","states","workMode","type"];
+const state = {jobs:[],f:{org:"",category:"",states:"",workMode:"",type:""},q:"",minsalary:0,sort:"title",shown:PAGE_SIZE};
+const el = (tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const safeUrl = u => /^https?:\/\//i.test(u||"") ? u : "";
+const STATE_NAMES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+const stateLabel=v=>STATE_NAMES[v]||v;
+const jobStates=j=>Array.isArray(j.states)?j.states:(j.states?[j.states]:[]);
+
+function buildLogo(){
+  const a=$("#brand"),img=el("img");
+  img.alt="MotivatED Talent Solutions";img.src=LOGO_URL;
+  img.onerror=()=>{img.onerror=null;img.src=LOGO_FALLBACK};
+  a.append(img);
+}
+
+async function load(){
+  buildLogo();
+  let jobs=JOBS;
+  if(JOBS_FEED_URL){
+    try{const r=await fetch(JOBS_FEED_URL,{cache:"no-cache"});if(!r.ok)throw 0;jobs=await r.json()}
+    catch(e){showNotice("The live job feed could not be loaded, so a saved list is showing. Confirm each job on the employer's site.")}
+  }else{
+    showNotice("This is a saved list of openings from November 30, 2026. Salaries and new jobs appear once the live feed is connected.");
+  }
+  state.jobs=jobs.filter(j=>j&&j.title&&safeUrl(j.url));
+  renderFeatured();buildFilters();render();buildDirectory();
+}
+function showNotice(t){const n=$("#notice");n.textContent=t;n.hidden=false}
+
+function buildFilters(){
+  KEYS.forEach(k=>{
+    const sel=document.querySelector(`[data-key="${k}"]`);
+    if(k!=="workMode"){
+      let values=[...new Set(state.jobs.flatMap(j=>k==="states"?jobStates(j):[j[k]]).filter(Boolean))];
+      if(k==="states"){
+        const tail=["Remote","Multiple or unspecified"];
+        values=values.filter(v=>!tail.includes(v)).sort((a,b)=>stateLabel(a).localeCompare(stateLabel(b))).concat(tail.filter(v=>values.includes(v)));
+      }else values.sort((a,b)=>a.localeCompare(b));
+      values.forEach(v=>{const o=el("option",null,k==="states"?stateLabel(v):v);o.value=v;sel.append(o)});
+      sel.hidden=values.length===0;
+    }
+    sel.addEventListener("change",()=>{state.f[k]=sel.value;state.shown=PAGE_SIZE;render()});
+  });
+}
+
+function badge(name){
+  const b=el("div","flogo mono",(name||"?").trim().charAt(0).toUpperCase());
+  b.setAttribute("aria-hidden","true");return b;
+}
+function orgLogo(name){
+  const u=safeUrl(NETWORK_LOGOS[name]);
+  if(!u)return badge(name);
+  const img=el("img","flogo");img.alt=name+" logo";img.src=u;img.loading="lazy";
+  img.onerror=()=>img.replaceWith(badge(name));
+  return img;
+}
+
+function renderFeatured(){
+  const items=FEATURED_JOBS.filter(j=>j&&j.title&&safeUrl(j.url));
+  $("#featured").hidden=!items.length;
+  const ul=$("#featList");ul.textContent="";
+  items.forEach(j=>{
+    const li=el("li","job fjob");
+    const lg=el("img","flogo");lg.alt=j.logo?"":"MotivatED Talent Solutions";lg.src=j.logo||DEFAULT_LOGO;
+    lg.onerror=()=>{lg.onerror=null;lg.src=DEFAULT_LOGO};
+    li.append(lg,el("h3",null,j.title));
+    const foot=el("div","foot"),meta=el("div","meta");
+    if(j.location)meta.append(el("b",null,j.location));
+    const line=[j.type,j.salary].filter(Boolean).join(" | ");
+    if(line)meta.append(el("span",null,line));
+    const a=el("a","pill",j.button||"Learn more");
+    a.href=safeUrl(j.url);a.target="_blank";a.rel="noopener";
+    a.setAttribute("aria-label",`${j.button||"Learn more"} about ${j.title} (opens in a new tab)`);
+    foot.append(meta,a);li.append(foot);ul.append(li);
+  });
+}
+
+function buildDirectory(){
+  const ul=$("#dirList");ul.textContent="";
+  NETWORKS.forEach(n=>{
+    const li=el("li"),a=el("a",null,n.name);
+    a.href=n.url;a.target="_blank";a.rel="noopener noreferrer";
+    li.append(a,el("span",null,n.note));ul.append(li);
+  });
+}
+
+function matches(j){
+  for(const k of KEYS){
+    if(!state.f[k])continue;
+    if(k==="states"){if(!jobStates(j).includes(state.f[k]))return false}
+    else if(j[k]!==state.f[k])return false}
+  if(state.minsalary&&!(j.salaryMin>=state.minsalary))return false;
+  if(state.q){const hay=[j.title,j.org,j.location,j.category,jobStates(j).map(stateLabel).join(" ")].join(" ").toLowerCase();
+    if(!state.q.toLowerCase().split(/\s+/).every(w=>hay.includes(w)))return false}
+  return true;
+}
+
+function render(){
+  const out=state.jobs.filter(matches);
+  const sortKey=t=>t.replace(/^\s*[\[\(][^\]\)]*[\]\)]\s*/,"").replace(/^\s*20\d\d(\s*-\s*(20)?\d\d)?\s*[-:]?\s*/,"").replace(/^[^A-Za-z0-9]+/,"");
+  if(state.sort==="title")out.sort((a,b)=>sortKey(a.title).localeCompare(sortKey(b.title),undefined,{sensitivity:"base"})||a.org.localeCompare(b.org));
+  else if(state.sort==="org")out.sort((a,b)=>a.org.localeCompare(b.org)||a.title.localeCompare(b.title));
+  else if(state.sort==="salary")out.sort((a,b)=>(b.salaryMin||0)-(a.salaryMin||0));
+  $("#count").textContent=`${out.length} job${out.length===1?"":"s"}`;
+  const list=$("#list");list.textContent="";
+  if(!out.length){
+    const li=el("li","empty");li.append(el("strong",null,"No jobs match these filters"),el("span",null,"Remove a filter or try a broader keyword."));
+    list.append(li);
+  }
+  out.slice(0,state.shown).forEach(j=>{
+    const li=el("li","job");
+    li.append(orgLogo(j.org),el("h3",null,j.title));
+        const foot=el("div","foot"),meta=el("div","meta");
+    meta.append(el("b",null,[j.org,j.location].filter(Boolean).join(" • ")));
+    meta.append(el("span",null,[j.type,j.workMode,j.salary||"Salary not listed"].filter(Boolean).join(" | ")));
+    const a=el("a","pill","Apply now");
+    a.href=safeUrl(j.url);a.target="_blank";a.rel="noopener noreferrer nofollow";
+    a.setAttribute("aria-label",`Apply for ${j.title} at ${j.org} (opens the employer's site in a new tab)`);
+    foot.append(meta,a);li.append(foot);list.append(li);
+  });
+  $("#more").hidden=out.length<=state.shown;
+}
+
+$("#filters").addEventListener("submit",e=>{e.preventDefault();state.q=$("#q").value.trim();state.shown=PAGE_SIZE;render()});
+$("#q").addEventListener("input",e=>{state.q=e.target.value.trim();state.shown=PAGE_SIZE;render()});
+$("#f-minsalary").addEventListener("change",e=>{state.minsalary=+e.target.value;state.shown=PAGE_SIZE;render()});
+$("#sort").addEventListener("change",e=>{state.sort=e.target.value;render()});
+$("#more").addEventListener("click",()=>{state.shown+=PAGE_SIZE;render()});
+$("#reset").addEventListener("click",()=>{
+  KEYS.forEach(k=>{state.f[k]="";document.querySelector(`[data-key="${k}"]`).value=""});
+  state.q="";state.minsalary=0;state.sort="title";
+  $("#q").value="";$("#f-minsalary").value="0";$("#sort").value="title";state.shown=PAGE_SIZE;render();
+});
+load();
+</script>
+<script>
+/* Tell the parent website how tall this page is so the frame can resize (only when embedded) */
+(function(){if(window.self===window.top)return;var l=0;function send(){var h=document.documentElement.scrollHeight;if(h!==l){l=h;try{parent.postMessage({type:"mts-job-board-height",height:h},"*")}catch(e){}}}
+window.addEventListener("load",send);setInterval(send,600)})();
+</script>
+</body>
+</html>
