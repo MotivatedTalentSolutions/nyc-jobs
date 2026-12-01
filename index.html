@@ -187,8 +187,9 @@ html.embedded .site-header,html.embedded .site-footer,html.embedded .cta{display
    <select id="f-workMode" data-key="workMode" aria-label="Work setting"><option value="">Any work setting</option><option>On-site</option><option>Hybrid</option><option>Remote</option></select>
    <select id="f-type" data-key="type" aria-label="Employment type"><option value="">Any employment type</option></select>
    <select id="sort" aria-label="Sort jobs">
+    <option value="random" selected>Sort: Random mix of companies</option>
     <option value="salary">Sort: Salary, high to low</option>
-    <option value="title" selected>Sort: Job title, A to Z</option>
+    <option value="title">Sort: Job title, A to Z</option>
     <option value="org">Sort: Company</option>
    </select>
   </form>
@@ -362,7 +363,7 @@ const NETWORKS = [
 /* ================= APP ================= */
 const $ = s => document.querySelector(s);
 const KEYS = ["org","category","states","workMode","type"];
-const state = {jobs:[],f:{org:"",category:"",states:"",workMode:"",type:""},q:"",minsalary:0,sort:"title",shown:PAGE_SIZE};
+const state = {jobs:[],f:{org:"",category:"",states:"",workMode:"",type:""},q:"",minsalary:0,sort:"random",shown:PAGE_SIZE};
 const el = (tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const safeUrl = u => /^https?:\/\//i.test(u||"") ? u : "";
 const STATE_NAMES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
@@ -391,6 +392,13 @@ async function load(){
     showNotice("This is a saved list of openings from November 30, 2026. Salaries and new jobs appear once the live feed is connected.");
   }
   state.jobs=jobs.filter(j=>j&&j.title&&safeUrl(j.url)).map(j=>Object.assign({},j,{type:normType(j.type)}));
+  /* Random mix: shuffle each company's jobs, then deal them out one company at a time, so no single
+     company fills the top of the board. The order is new on every page load. */
+  const byOrg={};state.jobs.forEach(j=>(byOrg[j.org]=byOrg[j.org]||[]).push(j));
+  Object.values(byOrg).forEach(list=>{
+    for(let i=list.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[list[i],list[k]]=[list[k],list[i]]}
+    const ok=Math.random();list.forEach((j,i)=>{j._rank=i;j._ok=ok});
+  });
   renderFeatured();buildFilters();render();buildDirectory();
 }
 function showNotice(t){const n=$("#notice");n.textContent=t;n.hidden=false}
@@ -473,7 +481,8 @@ function matches(j){
 function render(){
   const out=state.jobs.filter(matches);
   const sortKey=t=>t.replace(/^\s*[\[\(][^\]\)]*[\]\)]\s*/,"").replace(/^\s*20\d\d(\s*-\s*(20)?\d\d)?\s*[-:]?\s*/,"").replace(/^[^A-Za-z0-9]+/,"");
-  if(state.sort==="title")out.sort((a,b)=>sortKey(a.title).localeCompare(sortKey(b.title),undefined,{sensitivity:"base"})||a.org.localeCompare(b.org));
+  if(state.sort==="random")out.sort((a,b)=>(a._rank-b._rank)||(a._ok-b._ok));
+  else if(state.sort==="title")out.sort((a,b)=>sortKey(a.title).localeCompare(sortKey(b.title),undefined,{sensitivity:"base"})||a.org.localeCompare(b.org));
   else if(state.sort==="org")out.sort((a,b)=>a.org.localeCompare(b.org)||a.title.localeCompare(b.title));
   else if(state.sort==="salary")out.sort((a,b)=>(b.salaryMin||0)-(a.salaryMin||0));
   $("#count").textContent=`${out.length} job${out.length===1?"":"s"}`;
@@ -503,8 +512,8 @@ $("#sort").addEventListener("change",e=>{state.sort=e.target.value;render()});
 $("#more").addEventListener("click",()=>{state.shown+=PAGE_SIZE;render()});
 $("#reset").addEventListener("click",()=>{
   KEYS.forEach(k=>{state.f[k]="";document.querySelector(`[data-key="${k}"]`).value=""});
-  state.q="";state.minsalary=0;state.sort="title";
-  $("#q").value="";$("#f-minsalary").value="0";$("#sort").value="title";state.shown=PAGE_SIZE;render();
+  state.q="";state.minsalary=0;state.sort="random";
+  $("#q").value="";$("#f-minsalary").value="0";$("#sort").value="random";state.shown=PAGE_SIZE;render();
 });
 load();
 </script>
