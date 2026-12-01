@@ -689,13 +689,19 @@ EXCLUDED_ORGS = {"ACCEL Schools"}
 
 # Postings that only collect resumes or applications, not a real open role
 NONJOB_RE = re.compile(
-    r"stay connected|network support roles|future\b.{0,40}opportunit|candidate pool|general pool|"
+    r"stay connected|network support roles|^\W*teach kindergarten|future\b.{0,40}opportunit|candidate pool|general pool|"
     r"(?:build|create|building|creating) an? [\w\- ]{0,20}pool|submit your profile|no current openings|"
     r"always looking for|complete an application|^\W*application for\b|\bapplication\s*$|^\W*career opportunities\W*$",
     re.I)
 
 # Titles that mean a full-time role when the employer did not say
-FULLTIME_ROLE_RE = re.compile(r"\b(?:teachers?|coach(?:es)?|chairs?|directors?|specialists?|managers?|assistants?)\b", re.I)
+FULLTIME_ROLE_RE = re.compile(
+    r"\b(?:teachers?|coach(?:es)?|chairs?|directors?|specialists?|managers?|assistants?|principals?|instructors?|"
+    r"associates?|architects?|deans?|vice presidents?|social workers?|paraprofessionals?|paras?|analysts?|"
+    r"engineers?|chief)\b", re.I)
+
+# Per diem work is contract work
+PER_DIEM_RE = re.compile(r"\bper[- ]?diem\b", re.I)
 
 
 PAST_YEAR_RE = re.compile(r"(?<!\d)(?:20)?(?:24\s*[-\u2013/]\s*(?:20)?25|25\s*[-\u2013/]\s*(?:20)?26)(?!\d)")
@@ -750,7 +756,9 @@ def main():
             seen.add(job["url"])
             job.pop("summary", None)
             job["type"] = norm_type(job.get("type"))
-            if job["type"] == "Unspecified" and FULLTIME_ROLE_RE.search(job["title"]):
+            if PER_DIEM_RE.search(job["title"]):
+                job["type"] = "Contract"
+            elif job["type"] == "Unspecified" and FULLTIME_ROLE_RE.search(job["title"]):
                 job["type"] = "Full-Time"
             unique.append(job)
 
