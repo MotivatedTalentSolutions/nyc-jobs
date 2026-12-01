@@ -689,7 +689,7 @@ EXCLUDED_ORGS = {"ACCEL Schools"}
 
 # Postings that only collect resumes or applications, not a real open role
 NONJOB_RE = re.compile(
-    r"stay connected|network support roles|^\W*teach kindergarten|future\b.{0,40}opportunit|candidate pool|general pool|"
+    r"stay connected|network support roles|^\W*teach kindergarten|^\W*teach(?:ing)? in (?:miami|nyc|new york)|future\b.{0,40}opportunit|candidate pool|general pool|"
     r"(?:build|create|building|creating) an? [\w\- ]{0,20}pool|submit your profile|no current openings|"
     r"always looking for|complete an application|^\W*application for\b|\bapplication\s*$|^\W*career opportunities\W*$",
     re.I)
