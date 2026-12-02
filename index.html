@@ -148,7 +148,7 @@ if(location.ancestorOrigins&&location.ancestorOrigins.length)o=location.ancestor
 else if(document.referrer)o=document.referrer;
 if(!o)return;var h=new URL(o).hostname.toLowerCase();
 if(h==="motivatedtalentsolutions.com"||/\.motivatedtalentsolutions\.com$/.test(h)||h==="motivatedtalentsolutions.github.io"||h==="localhost")return;
-document.documentElement.innerHTML="";document.documentElement.style.cssText="background:#fff"}catch(e){}})();
+window.stop();document.documentElement.innerHTML="<body style=\"background:#fff\"></body>"}catch(e){}})();
 </script>
 <script>try{if(window.self!==window.top)document.documentElement.classList.add("embedded")}catch(e){document.documentElement.classList.add("embedded")}</script>
 </head>
