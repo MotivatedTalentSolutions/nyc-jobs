@@ -321,29 +321,7 @@ const FEATURED_JOBS = [
 /* Job fields: id, title, org (company), location, states (list of state codes), workMode (optional), type (optional),
    category, salary (text, optional), salaryMin (number for sorting/filtering, optional),
    url (employer application page), summary (optional) */
-const JOBS = [
- {id:1,title:"Chief Operating Officer",org:"Democracy Prep",location:"New York, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"Program and administration",url:"https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7527616"},
- {id:2,title:"Deputy Superintendent (PK-8)",org:"Democracy Prep",location:"New York, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"School leadership",url:"https://job-boards.greenhouse.io/democracypreppublicschools/jobs/8023798"},
- {id:3,title:"Middle School Principal (2026-27)",org:"Democracy Prep",location:"New York, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"School leadership",url:"https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7872292"},
- {id:4,title:"Network Director of Operations, High School",org:"Democracy Prep",location:"New York, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"Program and administration",url:"https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7813454"},
- {id:5,title:"Director of Academic Data and Analysis",org:"Democracy Prep",location:"New York, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"Program and administration",url:"https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7727130"},
- {id:6,title:"Elementary Special Education Teacher (2026-27)",org:"Democracy Prep",location:"New York, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"Teaching",url:"https://job-boards.greenhouse.io/democracypreppublicschools/jobs/7889752"},
- {id:7,title:"Experienced Teacher",org:"Success Academy",location:"Bronx, Brooklyn, Manhattan, and Queens",states:["New York"],workMode:"On-site",type:"Full-time",category:"Teaching",url:"https://job-boards.greenhouse.io/successacademycharterschool/jobs/5380951008"},
- {id:8,title:"Teacher, New K-12 Campus (all experience levels)",org:"Success Academy",location:"Bronx, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"Teaching",url:"https://job-boards.greenhouse.io/successacademycharterschool/jobs/5039304008"},
- {id:9,title:"Regional Executive Director, NYC",org:"Achievement First",location:"Brooklyn and Queens, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"School leadership",url:"https://job-boards.greenhouse.io/achievementfirstnetworksupportcareers/jobs/5498022004"},
- {id:10,title:"Manager, Grants (New York)",org:"Achievement First",location:"New York, NY",states:["New York"],workMode:"Hybrid",type:"Full-time",category:"Program and administration",salary:"$99,175",salaryMin:99175,url:"https://job-boards.greenhouse.io/achievementfirstnetworksupportcareers/jobs/5838957004"},
- {id:11,title:"High School Placement Counselor (2026-27)",org:"Brilla Schools",location:"Bronx, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"Student and family services",url:"https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5190770007"},
- {id:12,title:"Middle School Instructional Coach, STEM (2026-27)",org:"Brilla Schools",location:"Bronx, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"Instructional support",url:"https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5043801007"},
- {id:13,title:"Elementary School Assistant Principal of STEM (2026-27)",org:"Brilla Schools",location:"Bronx, NY",states:["New York"],workMode:"On-site",type:"Full-time",category:"School leadership",url:"https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5045291007"},
- {id:14,title:"Middle School Flex Teacher (2026-27)",org:"Brilla Schools",location:"Bronx, NY",states:["New York"],workMode:"On-site",type:"Part-time",category:"Teaching",url:"https://job-boards.greenhouse.io/brillapubliccharterschools/jobs/5042882007"},
- {id:15,title:"Instructional Coach",org:"Amber Charter Schools",location:"Amber Charter School Kingsbridge, Bronx",states:["New York"],workMode:"On-site",type:"Full-time",category:"Instructional support",url:"https://job-boards.greenhouse.io/ambercharterschools/jobs/7999555003"},
- {id:16,title:"Special Populations Manager",org:"Amber Charter Schools",location:"Amber Charter School Kingsbridge, Bronx",states:["New York"],workMode:"On-site",type:"Full-time",category:"Student and family services",url:"https://job-boards.greenhouse.io/ambercharterschools/jobs/8034879003"},
- {id:17,title:"SETSS Teacher",org:"Amber Charter Schools",location:"Amber Charter School East Harlem, Manhattan",states:["New York"],workMode:"On-site",type:"Full-time",category:"Teaching",url:"https://job-boards.greenhouse.io/ambercharterschools/jobs/8196601003"},
- {id:18,title:"Teacher Assistant",org:"Amber Charter Schools",location:"Amber Charter School East Harlem, Manhattan",states:["New York"],workMode:"On-site",category:"Teaching",url:"https://job-boards.greenhouse.io/ambercharterschools/jobs/8200967003"},
- {id:19,title:"6th Grade Math Teacher",org:"Amber Charter Schools",location:"Amber Charter School Middle School, NYC",states:["New York"],workMode:"On-site",type:"Full-time",category:"Teaching",url:"https://job-boards.greenhouse.io/ambercharterschools/jobs/8008370003"},
- {id:20,title:"Academic Tutor",org:"Amber Charter Schools",location:"New York, NY",states:["New York"],workMode:"On-site",category:"Instructional support",url:"https://job-boards.greenhouse.io/ambercharterschools/jobs/8193811003"},
- {id:21,title:"Data and Assessment Associate",org:"Amber Charter Schools",location:"School Services Team, NYC",states:["New York"],workMode:"On-site",type:"Full-time",category:"Program and administration",url:"https://job-boards.greenhouse.io/ambercharterschools/jobs/8219890003"}
-];
+const JOBS = [];
 
 // Each network's own job board
 const NETWORKS = [
@@ -388,9 +366,9 @@ async function load(){
   let jobs=JOBS;
   if(JOBS_FEED_URL){
     try{const r=await fetch(JOBS_FEED_URL,{cache:"no-cache"});if(!r.ok)throw 0;jobs=await r.json()}
-    catch(e){showNotice("The live job feed could not be loaded, so a saved list is showing. Confirm each job on the employer's site.")}
+    catch(e){showNotice("The job list could not be loaded right now. Please refresh the page or check back soon.")}
   }else{
-    showNotice("This is a saved list of openings from November 30, 2026. Salaries and new jobs appear once the live feed is connected.");
+    showNotice("The job list is not connected yet.");
   }
   state.jobs=jobs.filter(j=>j&&j.title&&safeUrl(j.url)).map(j=>Object.assign({},j,{type:normType(j.type)}));
   /* Random mix: shuffle each company's jobs, then deal them out one company at a time, so no single
