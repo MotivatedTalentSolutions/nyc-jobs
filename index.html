@@ -519,7 +519,7 @@ load();
 </script>
 <script>
 /* Tell the parent website how tall this page is so the frame can resize (only when embedded) */
-(function(){if(window.self===window.top)return;var l=0;function send(){var h=document.documentElement.scrollHeight;if(h!==l){l=h;try{parent.postMessage({type:"mts-job-board-height",height:h},"*")}catch(e){}}}
+(function(){if(window.self===window.top)return;var l=0;function send(){var h=Math.ceil(document.body.getBoundingClientRect().height);if(h!==l){l=h;try{parent.postMessage({type:"mts-job-board-height",height:h},"*")}catch(e){}}}
 window.addEventListener("load",send);setInterval(send,600)})();
 </script>
 </body>
