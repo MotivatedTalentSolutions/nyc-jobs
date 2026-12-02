@@ -141,6 +141,14 @@ ul.jobs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 /* When shown inside an iframe on the website, hide this page's own header and footer */
 html.embedded .site-header,html.embedded .site-footer,html.embedded .cta,html.embedded .intro{display:none}
 </style>
+<script>/* Only display on the MotivatED site, its editor/preview, or when opened directly */
+(function(){try{if(window.self===window.top)return;var o="";
+if(location.ancestorOrigins&&location.ancestorOrigins.length)o=location.ancestorOrigins[location.ancestorOrigins.length-1];
+else if(document.referrer)o=document.referrer;
+if(!o)return;var h=new URL(o).hostname.toLowerCase();
+if(/(^|\.)(motivatedtalentsolutions\.com|motivatedtalentsolutions\.github\.io|zenbusiness\.com|dudaone\.com|duda\.co|multiscreensite\.com|cdn-website\.com|localhost)$/.test(h))return;
+window.stop();document.documentElement.innerHTML="<body style=\"background:#fff\"></body>"}catch(e){}})();
+</script>
 <script>try{if(window.self!==window.top)document.documentElement.classList.add("embedded")}catch(e){document.documentElement.classList.add("embedded")}</script>
 </head>
 <body>
