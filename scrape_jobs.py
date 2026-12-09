@@ -129,6 +129,9 @@ WORKDAY = [
 # AppliTrack job pages (a common school-HR system): (organization, account name)
 APPLITRACK = [("Uplift Education", "uplifteducation")]
 
+# Taleo Business Edition career pages: (organization, search results address)
+TALEO_TBE = [("Bridgespan", "https://phh.tbe.taleo.net/phh01/ats/careers/v2/searchResults?org=THEBRIDG12&cws=40")]
+
 # JazzHR career pages (<name>.applytojob.com): (organization, account name)
 JAZZHR = [("Instruction Partners", "instructionpartners"),
           ("Education Resource Strategies", "educationresourcestrategies")]
@@ -300,7 +303,7 @@ REGION_HINTS = {
 }
 NOT_US = ["spain", "madrid", "barcelona", "canada", "toronto", "vancouver", "united kingdom", "london", "england",
           "ireland", "india", "mexico", "belgium", "germany", "france", "netherlands", "australia", "brazil",
-          "melbourne", "sydney", "auckland", "wellington", "waikato", "geelong", "bairnsdale", "new south wales", "new zealand", "philippines", "nigeria", "kenya", "south africa", "singapore", "colombia", "argentina", "china", "japan"]
+          "melbourne", "sydney", "auckland", "wellington", "waikato", "geelong", "bairnsdale", "new south wales", "new zealand", "philippines", "nigeria", "kenya", "south africa", "singapore", "colombia", "argentina", "china", "japan", "mumbai", "delhi", "bangalore", "bengaluru", "hyderabad", "chennai", "dhaka", "lagos", "nairobi", "johannesburg", "manila", "jakarta"]
 _STATE_NAMES = sorted(STATES.values(), key=len, reverse=True)
 
 
@@ -769,6 +772,33 @@ def fetch_onegoal(org):
     return jobs
 
 
+def fetch_taleo_tbe(org, url):
+    """Read a Taleo Business Edition career page, which lists every opening in the page itself."""
+    req = urllib.request.Request(url, headers=BROWSER_HEADERS)
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        html = resp.read().decode("utf-8", "replace")
+    base = url.split("/searchResults")[0]
+    org_code = re.search(r"org=([^&]+)", url).group(1)
+    jobs, seen = [], set()
+    pattern = r'head-title"?[^>]*>\s*<a[^>]+href="([^"]*rid=(\d+)[^"]*)"[^>]*>(.*?)</a>\s*</h\d>\s*<div[^>]*>(.*?)</div>'
+    for m in re.finditer(pattern, html, re.S):
+        link, rid, title, place = m.groups()
+        if rid in seen:
+            continue
+        seen.add(rid)
+        title = html_unescape(re.sub(r"<[^>]+>", "", title)).strip()
+        place = re.sub(r"\s+", " ", html_unescape(re.sub(r"<[^>]+>", " ", place))).strip()
+        if not title or not us_ok(place):
+            continue
+        if re.search(r"hybrid or remote within US|remote", place, re.I) and not states_in(place):
+            place = "Remote"
+        jobs.append(make_job(f"tbe-{org_code}-{rid}", org, title, place, html_unescape(link), "", None, (None, None),
+                             remote=True if place == "Remote" else None))
+    if not jobs:
+        raise RuntimeError("no jobs found on Taleo page")
+    return jobs
+
+
 def fetch_ashby(org, board):
     data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true")
     if data is None:
@@ -953,6 +983,7 @@ def main():
                + [(fetch_applitrack, n, (a,)) for n, a in APPLITRACK]
                + [(fetch_jazzhr, n, (a,)) for n, a in JAZZHR]
                + [(fetch_onegoal, "OneGoal", ())]
+               + [(fetch_taleo_tbe, n, (u,)) for n, u in TALEO_TBE]
                + [(fetch_ashby, n, (c,)) for n, c in ASHBY]
                + [(fetch_recruitee, n, (c,)) for n, c in RECRUITEE]
                + [(fetch_breezy, n, (c,)) for n, c in BREEZY]
