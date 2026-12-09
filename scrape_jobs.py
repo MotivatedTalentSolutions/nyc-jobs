@@ -134,6 +134,9 @@ TALEMETRY = [
 JOBVITE = [("IDEA Public Schools", "ideapublicschools-english", "jobs"),
            ("Aspire Public Schools", "aspirepublicschools", "jobs/alljobs")]
 
+# EdJoin employer portals (California school jobs): (organization, edjoin district id)
+EDJOIN = [("Alliance College-Ready Public Schools", 2878), ("Green Dot Public Schools", 2704), ("Summit Public Schools", 9725)]
+
 ASHBY = [("Primer", "primer"), ("Playlab", "Playlab")]
 RECRUITEE = [("Camelback Ventures", "camelbackventures")]   # (organization, company subdomain)
 BREEZY = [("Committee for Children", "committee-for-children"), ("Edops", "edops"), ("Fort Worth STEAM Academy", "fort-worth-steam-academy"), ("ILO Group", "ilo-group"), ("Propel America", "propelamerica"), ("Surge Institute", "surge-institute")]      # (organization, company subdomain)
@@ -618,6 +621,49 @@ def fetch_jobvite(org, slug, page="jobs"):
     return jobs
 
 
+def fetch_edjoin(org, district_id):
+    """Read an employer's EdJoin job portal through the same JSON list the portal page uses."""
+    jobs, page = [], 1
+    while page <= 20:
+        url = f"https://www.edjoin.org/Home/LoadJobsPortalList?rows=100&page={page}&catID=0&districtID={district_id}"
+        req = urllib.request.Request(url, headers={**BROWSER_HEADERS, "X-Requested-With": "XMLHttpRequest", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8", "replace"))
+        for d in data.get("data") or []:
+            title = (d.get("positionTitle") or "").strip()
+            if not title:
+                continue
+            nums = []
+            for key in ("PayRangeFrom", "PayRangeTo", "SingleRate"):
+                m = re.sub(r"[^\d.]", "", str(d.get(key) or ""))
+                nums.append(float(m) if m else None)
+            lo, hi, single = nums
+            lo = lo or single
+            hi = hi or None
+            period = (d.get("PayRangeDropdown") or d.get("SingleRateDropdown") or "").lower()
+            salary = (None, None)
+            if lo:
+                mult = {"annually": 1, "monthly": 12, "bi-weekly": 26, "biweekly": 26, "weekly": 52}.get(period)
+                if "hour" in period:
+                    salary = _format(lo, hi, True)
+                elif mult:
+                    # Some employers pick the wrong pay period; a yearly-sized number is treated as yearly.
+                    if lo * mult > 400000 and 20000 <= lo <= 400000:
+                        mult = 1
+                    if lo * mult <= 400000:
+                        salary = _format(lo * mult, hi * mult if hi else None, False)
+            city = (d.get("city") or "").strip()
+            location = f"{city}, California" if city else "California"
+            kind = (d.get("FullTimePartTime") or "").strip() or None
+            jobs.append(make_job(f"ej-{d['postingID']}", org, title, location,
+                                 f"https://www.edjoin.org/Home/JobPosting/{d['postingID']}", d.get("JobSummary") or "", kind, salary))
+        if page >= int(data.get("totalPages") or 1):
+            break
+        page += 1
+        time.sleep(PAUSE)
+    return jobs
+
+
 def fetch_ashby(org, board):
     data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true")
     if data is None:
@@ -759,7 +805,7 @@ EXCLUDED_ORGS = {"ACCEL Schools"}
 
 # Postings that only collect resumes or applications, not a real open role
 NONJOB_RE = re.compile(
-    r"stay connected|network support roles|^\W*teach kindergarten|^\W*teach(?:ing)? in (?:miami|nyc|new york)|^\W*teach at success academy|future\b.{0,40}opportunit|candidate pool|general pool|"
+    r"stay connected|network support roles|^\W*teach kindergarten|^\W*teach(?:ing)? in (?:miami|nyc|new york)|^\W*teach at success academy|future\b.{0,40}opportunit|candidate pool|general pool|resume collection|"
     r"(?:build|create|building|creating) an? [\w\- ]{0,20}pool|submit your profile|no current openings|"
     r"always looking for|complete an application|^\W*application for\b|\bapplication\s*$|^\W*career opportunities\W*$",
     re.I)
@@ -798,6 +844,7 @@ def main():
                + [(fetch_workday, n, (h, t, st)) for n, h, t, st in WORKDAY]
                + [(fetch_talemetry, n, (u,)) for n, u in TALEMETRY]
                + [(fetch_jobvite, n, (u, pg)) for n, u, pg in JOBVITE]
+               + [(fetch_edjoin, n, (i,)) for n, i in EDJOIN]
                + [(fetch_ashby, n, (c,)) for n, c in ASHBY]
                + [(fetch_recruitee, n, (c,)) for n, c in RECRUITEE]
                + [(fetch_breezy, n, (c,)) for n, c in BREEZY]
