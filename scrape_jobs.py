@@ -473,7 +473,7 @@ def fetch_lever(org, site):
         salary = (None, None)
         if rng.get("min") and rng.get("max"):
             hourly = "hour" in str(rng.get("interval", "")).lower()
-            salary = (_format(float(rng["min"]), float(rng["max"]), hourly), float(rng["min"]))
+            salary = _format(float(rng["min"]), float(rng["max"]), hourly)
         if not salary[0]:
             salary = find_salary(f"{body} {extra} {clean_text(item.get('additionalPlain'))}")
         jobs.append(make_job(f"lv-{site}-{item['id']}", org, item.get("text", ""), location,

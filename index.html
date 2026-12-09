@@ -379,7 +379,10 @@ async function load(){
   }else{
     showNotice("The job list is not connected yet.");
   }
-  state.jobs=jobs.filter(j=>j&&j.title&&safeUrl(j.url)).map(j=>Object.assign({},j,{type:normType(j.type)}));
+  state.jobs=jobs.filter(j=>j&&j.title&&safeUrl(j.url)).map(j=>{const c=Object.assign({},j,{type:normType(j.type)});
+    /* Safety net: if a feed ever sends salary as a [text, annualMin] pair, use the text and the annual number. */
+    if(Array.isArray(c.salary)){if(typeof c.salary[1]==="number")c.salaryMin=c.salary[1];c.salary=String(c.salary[0]||"")||undefined}
+    return c});
   /* Random mix: shuffle each company's jobs, then deal them out one company at a time, so no single
      company fills the top of the board. The order is new on every page load. */
   const byOrg={};state.jobs.forEach(j=>(byOrg[j.org]=byOrg[j.org]||[]).push(j));
