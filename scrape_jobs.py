@@ -32,6 +32,7 @@ from pathlib import Path
 # Each line is one employer. The name is what the page shows as the company.
 # (name shown on the page, board token)
 GREENHOUSE = [
+    ("Bold Charter School", "boldcharterschool"),
     # Education nonprofits that hire remotely (found through K12 Jobs Blast, December 2026)
     ("CodePath", "codepath"),
     ("Transcend", "transcendeducation"),
@@ -129,8 +130,9 @@ TALEMETRY = [
     ("YES Prep Public Schools", "https://careers.yesprep.org"),
 ]
 
-# Jobvite career sites: (organization, company slug in jobs.jobvite.com/<slug>/jobs)
-JOBVITE = [("IDEA Public Schools", "ideapublicschools-english")]
+# Jobvite career sites: (organization, company slug, list page under jobs.jobvite.com/<slug>/)
+JOBVITE = [("IDEA Public Schools", "ideapublicschools-english", "jobs"),
+           ("Aspire Public Schools", "aspirepublicschools", "jobs/alljobs")]
 
 ASHBY = [("Primer", "primer"), ("Playlab", "Playlab")]
 RECRUITEE = [("Camelback Ventures", "camelbackventures")]   # (organization, company subdomain)
@@ -140,6 +142,7 @@ PINPOINT = [("CommonLit", "commonlit")]   # (organization, company subdomain)
 
 # Some networks list a school name instead of a city. These give the state for such jobs.
 DEFAULT_STATE = {
+    "Bold Charter School": "New York", "Aspire Public Schools": "California",
     "Constellation Schools": "Ohio", "Harlem Village Academies": "New York",
     "Brooke Charter Schools": "Massachusetts", "Springfield Prep": "Massachusetts", "DC Prep": "District of Columbia",
     "Alpha Public Schools": "California", "Zeta Charter Schools": "New York", "Coney Island Prep": "New York", "IDEA Public Schools": "Texas", "YES Prep Public Schools": "Texas", "Manhattan Charter School": "New York", "New Heights Academy": "New York", "Pharos Academy": "New York",
@@ -594,9 +597,9 @@ def fetch_talemetry(org, site):
     return jobs
 
 
-def fetch_jobvite(org, slug):
+def fetch_jobvite(org, slug, page="jobs"):
     """Read a Jobvite career page (jobs.jobvite.com/<slug>/jobs), which lists every opening in one table."""
-    req = urllib.request.Request(f"https://jobs.jobvite.com/{slug}/jobs", headers=BROWSER_HEADERS)
+    req = urllib.request.Request(f"https://jobs.jobvite.com/{slug}/{page}", headers=BROWSER_HEADERS)
     with urllib.request.urlopen(req, timeout=30) as resp:
         html = resp.read().decode("utf-8", "replace")
     jobs, seen = [], set()
@@ -794,7 +797,7 @@ def main():
                + [(fetch_workable, n, (c, only)) for n, c, only in WORKABLE]
                + [(fetch_workday, n, (h, t, st)) for n, h, t, st in WORKDAY]
                + [(fetch_talemetry, n, (u,)) for n, u in TALEMETRY]
-               + [(fetch_jobvite, n, (u,)) for n, u in JOBVITE]
+               + [(fetch_jobvite, n, (u, pg)) for n, u, pg in JOBVITE]
                + [(fetch_ashby, n, (c,)) for n, c in ASHBY]
                + [(fetch_recruitee, n, (c,)) for n, c in RECRUITEE]
                + [(fetch_breezy, n, (c,)) for n, c in BREEZY]
