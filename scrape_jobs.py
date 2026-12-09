@@ -123,7 +123,15 @@ WORKDAY = [
     ("City Year", "cityyear.wd5.myworkdayjobs.com", "cityyear", "CityYear"),
     ("Teach For America", "teachforamerica.wd1.myworkdayjobs.com", "teachforamerica", "TFA_Careers"),
     ("TNTP", "tntp.wd5.myworkdayjobs.com", "tntp", "TNTP"),
+    ("Impact Public Schools", "impactps.wd501.myworkdayjobs.com", "impactps", "Impact_Public_Schools_External_Careers"),
 ]
+
+# AppliTrack job pages (a common school-HR system): (organization, account name)
+APPLITRACK = [("Uplift Education", "uplifteducation")]
+
+# JazzHR career pages (<name>.applytojob.com): (organization, account name)
+JAZZHR = [("Instruction Partners", "instructionpartners"),
+          ("Education Resource Strategies", "educationresourcestrategies")]
 
 # Talemetry/Jobvite career sites that list jobs in plain web pages: (organization, site address)
 TALEMETRY = [
@@ -145,6 +153,7 @@ PINPOINT = [("CommonLit", "commonlit")]   # (organization, company subdomain)
 
 # Some networks list a school name instead of a city. These give the state for such jobs.
 DEFAULT_STATE = {
+    "Uplift Education": "Texas", "Impact Public Schools": "Washington",
     "Bold Charter School": "New York", "Aspire Public Schools": "California",
     "Constellation Schools": "Ohio", "Harlem Village Academies": "New York",
     "Brooke Charter Schools": "Massachusetts", "Springfield Prep": "Massachusetts", "DC Prep": "District of Columbia",
@@ -664,6 +673,61 @@ def fetch_edjoin(org, district_id):
     return jobs
 
 
+def fetch_applitrack(org, account):
+    """Read an AppliTrack job page. The list comes as a small script of document.write() calls."""
+    req = urllib.request.Request(f"https://www.applitrack.com/{account}/onlineapp/jobpostings/Output.asp?all=1", headers=BROWSER_HEADERS)
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        raw = resp.read().decode("utf-8", "replace")
+    html = "".join(m.replace("\\'", "'").replace('\\"', '"').replace("\\\\", "\\")
+                   for m in re.findall(r"document\.write\('((?:[^'\\]|\\.)*)'\)", raw))
+    jobs = []
+    for chunk in re.split(r"class=[\"']?postingsList", html)[1:]:
+        chunk = re.sub(r"<script.*?</script>", " ", chunk, flags=re.S | re.I)
+        title = re.search(r"class=[\"']?title[\"']?[^>]*>(.*?)</", chunk, re.S)
+        job_id = re.search(r"JobID:\s*(\d+)", re.sub(r"<[^>]+>", " ", chunk))
+        if not title or not job_id:
+            continue
+        text = html_unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", chunk))).strip()
+        title = html_unescape(re.sub(r"<[^>]+>", "", title.group(1))).strip()
+        kind = re.search(r"Position Type:\s*(.*?)\s*Date Posted:", text)
+        loc = re.search(r"Location:\s*(.*?)\s*(?:Date Available:|Additional Information:|$)", text)
+        body = text.split("Additional Information:", 1)[-1]
+        body = re.sub(r"^\s*Show/Hide\s*", "", body)
+        jid = job_id.group(1)
+        url = (f"https://www.applitrack.com/{account}/onlineapp/default.aspx?AppliTrackJobId={jid}"
+               "&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1")
+        jobs.append(make_job(f"at-{account}-{jid}", org, title, loc.group(1).strip() if loc else "", url,
+                             body[:6000], None, find_salary(body)))
+    if not jobs:
+        raise RuntimeError("no postings found on AppliTrack page")
+    return jobs
+
+
+def fetch_jazzhr(org, account):
+    """Read a JazzHR career page (<account>.applytojob.com/apply)."""
+    req = urllib.request.Request(f"https://{account}.applytojob.com/apply", headers=BROWSER_HEADERS)
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        html = resp.read().decode("utf-8", "replace")
+    jobs, seen = [], set()
+    for chunk in html.split("list-group-item-heading")[1:]:
+        link = re.search(r'<a[^>]+href="([^"]*/apply/([A-Za-z0-9]+)[^"]*)"[^>]*>(.*?)</a>', chunk, re.S)
+        if not link or link.group(2) in seen:
+            continue
+        seen.add(link.group(2))
+        url, job_id, title = html_unescape(link.group(1)), link.group(2), html_unescape(re.sub(r"<[^>]+>", "", link.group(3))).strip()
+        rest = html_unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", chunk.split("</h4>", 1)[-1][:700]))).strip()
+        location = rest
+        location = re.sub(r"\s+(Full Time|Part Time|Contract|Temporary|Internship|Employee|Remote).*$", "", location).strip() or rest[:60]
+        if "remote" in rest.lower() and "remote" not in location.lower():
+            location = f"{location} (Remote)".strip()
+        if not url.startswith("http"):
+            url = f"https://{account}.applytojob.com{url}"
+        jobs.append(make_job(f"jz-{account}-{job_id}", org, title, location, url, "", None, (None, None), remote="remote" in rest.lower()))
+    if not jobs:
+        raise RuntimeError("no jobs found on JazzHR page")
+    return jobs
+
+
 def fetch_ashby(org, board):
     data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true")
     if data is None:
@@ -845,6 +909,8 @@ def main():
                + [(fetch_talemetry, n, (u,)) for n, u in TALEMETRY]
                + [(fetch_jobvite, n, (u, pg)) for n, u, pg in JOBVITE]
                + [(fetch_edjoin, n, (i,)) for n, i in EDJOIN]
+               + [(fetch_applitrack, n, (a,)) for n, a in APPLITRACK]
+               + [(fetch_jazzhr, n, (a,)) for n, a in JAZZHR]
                + [(fetch_ashby, n, (c,)) for n, c in ASHBY]
                + [(fetch_recruitee, n, (c,)) for n, c in RECRUITEE]
                + [(fetch_breezy, n, (c,)) for n, c in BREEZY]
