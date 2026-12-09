@@ -740,6 +740,35 @@ def fetch_jazzhr(org, account):
     return jobs
 
 
+def fetch_onegoal(org):
+    """Read OneGoal's open positions page; each link is 'Title - Place' and leads to the full posting."""
+    req = urllib.request.Request("https://www.onegoal.org/join-us/careers/open_positions/", headers=BROWSER_HEADERS)
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        html = resp.read().decode("utf-8", "replace")
+    jobs, seen = [], set()
+    for m in re.finditer(r'<a[^>]+href="(https://www\.onegoal\.org/position/([^/"]+)/?)"[^>]*>(.*?)</a>', html, re.S):
+        url, slug, label = m.groups()
+        if slug in seen:
+            continue
+        seen.add(slug)
+        label = re.sub(r"\s+", " ", html_unescape(re.sub(r"<[^>]+>", "", label))).strip()
+        title, _, place = label.partition(" \u2013 ")
+        title, place = title.strip(), place.strip()
+        body = ""
+        try:
+            req = urllib.request.Request(url, headers=BROWSER_HEADERS)
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                body = clean_text(resp.read().decode("utf-8", "replace"))
+        except Exception:
+            pass  # the list alone is enough to show the job
+        time.sleep(PAUSE)
+        jobs.append(make_job(f"og-{slug}", org, title or label, place, url, body, None, find_salary(body),
+                             remote=True if place.lower() == "national" else None))
+    if not jobs:
+        raise RuntimeError("no positions found on OneGoal page")
+    return jobs
+
+
 def fetch_ashby(org, board):
     data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true")
     if data is None:
@@ -923,6 +952,7 @@ def main():
                + [(fetch_edjoin, n, (i,)) for n, i in EDJOIN]
                + [(fetch_applitrack, n, (a,)) for n, a in APPLITRACK]
                + [(fetch_jazzhr, n, (a,)) for n, a in JAZZHR]
+               + [(fetch_onegoal, "OneGoal", ())]
                + [(fetch_ashby, n, (c,)) for n, c in ASHBY]
                + [(fetch_recruitee, n, (c,)) for n, c in RECRUITEE]
                + [(fetch_breezy, n, (c,)) for n, c in BREEZY]
