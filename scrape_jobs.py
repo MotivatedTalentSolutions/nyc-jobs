@@ -2,7 +2,7 @@
 """
 Collect current NYC charter school job openings into jobs.json.
 
-Reads the public job feeds that Greenhouse, SmartRecruiters, Lever and Workable offer for each employer,
+Reads the public job feeds that Greenhouse, SmartRecruiters, Lever, Workable, Ashby, Breezy and Pinpoint offer for each employer,
 keeps New York City jobs, pulls out the salary range, and writes one JSON file that the
 job search page reads. Uses only the Python standard library.
 
@@ -32,6 +32,13 @@ from pathlib import Path
 # Each line is one employer. The name is what the page shows as the company.
 # (name shown on the page, board token)
 GREENHOUSE = [
+    # Education nonprofits that hire remotely (found through K12 Jobs Blast, December 2026)
+    ("CodePath", "codepath"),
+    ("Transcend", "transcendeducation"),
+    ("Equitable Facilities Fund", "eqfund"),          # Pahara Institute posts on the same board
+    ("The AI Education Project", "aiedu"),
+    ("Kokua Education", "careersatkokua"),
+    ("Bezos Academy", "day1academies"),
     # New York City charter networks
     ("Success Academy", "successacademycharterschool"),
     ("Democracy Prep", "democracypreppublicschools"),
@@ -104,6 +111,7 @@ LEVER = [
 # (name shown on the page, board name, optional pattern: keep only jobs whose title or department match)
 WORKABLE = [
     ("Explore Schools", "explore-schools-1", None),
+    ("UnboundEd", "unbounded", None),
     # Harlem Children's Zone also runs non-school programs; keep only the Promise Academy charter school jobs
     ("Harlem Children's Zone", "harlem-childrens-zone", r"promise academy|\bPA\b"),
 ]
@@ -122,10 +130,11 @@ TALEMETRY = [
     ("YES Prep Public Schools", "https://careers.yesprep.org"),
 ]
 
-ASHBY = [("Primer", "primer")]
+ASHBY = [("Primer", "primer"), ("Playlab", "Playlab")]
 RECRUITEE = [("Camelback Ventures", "camelbackventures")]   # (organization, company subdomain)
-BREEZY = [("Committee for Children", "committee-for-children"), ("Fort Worth STEAM Academy", "fort-worth-steam-academy"), ("ILO Group", "ilo-group"), ("Propel America", "propelamerica"), ("Surge Institute", "surge-institute")]      # (organization, company subdomain)
+BREEZY = [("Committee for Children", "committee-for-children"), ("Edops", "edops"), ("Fort Worth STEAM Academy", "fort-worth-steam-academy"), ("ILO Group", "ilo-group"), ("Propel America", "propelamerica"), ("Surge Institute", "surge-institute")]      # (organization, company subdomain)
 BAMBOOHR = []    # (organization, company subdomain)
+PINPOINT = [("CommonLit", "commonlit")]   # (organization, company subdomain)
 
 # Some networks list a school name instead of a city. These give the state for such jobs.
 DEFAULT_STATE = {
@@ -473,7 +482,7 @@ def fetch_lever(org, site):
         salary = (None, None)
         if rng.get("min") and rng.get("max"):
             hourly = "hour" in str(rng.get("interval", "")).lower()
-            salary = _format(float(rng["min"]), float(rng["max"]), hourly)
+            salary = (_format(float(rng["min"]), float(rng["max"]), hourly), float(rng["min"]))
         if not salary[0]:
             salary = find_salary(f"{body} {extra} {clean_text(item.get('additionalPlain'))}")
         jobs.append(make_job(f"lv-{site}-{item['id']}", org, item.get("text", ""), location,
@@ -638,6 +647,32 @@ def fetch_breezy(org, company):
     return jobs
 
 
+def fetch_pinpoint(org, company):
+    """Pinpoint career sites publish every open job as one JSON list at /postings.json."""
+    data = get_json(f"https://{company}.pinpointhq.com/postings.json")
+    if data is None:
+        raise RuntimeError(f"board '{company}' not found")
+    jobs = []
+    for item in data.get("data", []):
+        loc = item.get("location") or {}
+        remote = str(item.get("workplace_type") or "").lower() == "remote"
+        location = ", ".join(p for p in (loc.get("city"), loc.get("province")) if p) or loc.get("name") or ""
+        if remote:
+            location = "Remote"
+        if not us_ok(location):
+            continue
+        salary = (None, None)
+        lo, hi = item.get("compensation_minimum"), item.get("compensation_maximum")
+        if lo and str(item.get("compensation_frequency") or "").lower() in ("year", "yearly", "annual"):
+            salary = _format(float(lo), float(hi) if hi and float(hi) > float(lo) else None, False)
+        elif lo and str(item.get("compensation_frequency") or "").lower() in ("hour", "hourly"):
+            salary = _format(float(lo), float(hi) if hi and float(hi) > float(lo) else None, True)
+        body = clean_text(item.get("description"))
+        jobs.append(make_job(f"pp-{company}-{item.get('id')}", org, item.get("title", ""), location,
+                             item.get("url", ""), body, item.get("employment_type_text"), salary, remote=remote))
+    return jobs
+
+
 def fetch_bamboohr(org, company):
     data = get_json(f"https://{company}.bamboohr.com/careers/list")
     if data is None:
@@ -730,7 +765,8 @@ def main():
                + [(fetch_ashby, n, (c,)) for n, c in ASHBY]
                + [(fetch_recruitee, n, (c,)) for n, c in RECRUITEE]
                + [(fetch_breezy, n, (c,)) for n, c in BREEZY]
-               + [(fetch_bamboohr, n, (c,)) for n, c in BAMBOOHR])
+               + [(fetch_bamboohr, n, (c,)) for n, c in BAMBOOHR]
+               + [(fetch_pinpoint, n, (c,)) for n, c in PINPOINT])
 
     def run(source):
         fetcher, name, args = source
