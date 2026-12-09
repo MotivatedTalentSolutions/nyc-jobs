@@ -546,8 +546,15 @@ def fetch_workday(org, host, tenant, site):
         body = json.dumps({"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""}).encode()
         req = urllib.request.Request(base + "/jobs", data=body, headers={
             "User-Agent": USER_AGENT, "Accept": "application/json", "Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            page = json.loads(resp.read().decode("utf-8"))
+        for wait in (0, 10, 25, 50, 90):  # Workday answers 429 when it is busy; wait and try again
+            time.sleep(wait)
+            try:
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    page = json.loads(resp.read().decode("utf-8"))
+                break
+            except urllib.error.HTTPError as err:
+                if err.code != 429 or wait == 90:
+                    raise
         total = page.get("total", 0) if total is None else total
         items = page.get("jobPostings", [])
         if not items:
@@ -709,20 +716,25 @@ def fetch_jazzhr(org, account):
     with urllib.request.urlopen(req, timeout=30) as resp:
         html = resp.read().decode("utf-8", "replace")
     jobs, seen = [], set()
-    for chunk in html.split("list-group-item-heading")[1:]:
-        link = re.search(r'<a[^>]+href="([^"]*/apply/([A-Za-z0-9]+)[^"]*)"[^>]*>(.*?)</a>', chunk, re.S)
-        if not link or link.group(2) in seen:
+    pattern = r"""<h\d[^>]*list-group-item-heading[^>]*>\s*<a[^>]+href=["']([^"']*/apply/([A-Za-z0-9]+)[^"']*)["'][^>]*>(.*?)</a>\s*</h\d>\s*<ul[^>]*>(.*?)</ul>"""
+    for m in re.finditer(pattern, html, re.S):
+        url, job_id, title, info = m.groups()
+        if job_id in seen:
             continue
-        seen.add(link.group(2))
-        url, job_id, title = html_unescape(link.group(1)), link.group(2), html_unescape(re.sub(r"<[^>]+>", "", link.group(3))).strip()
-        rest = html_unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", chunk.split("</h4>", 1)[-1][:700]))).strip()
-        location = rest
-        location = re.sub(r"\s+(Full Time|Part Time|Contract|Temporary|Internship|Employee|Remote).*$", "", location).strip() or rest[:60]
-        if "remote" in rest.lower() and "remote" not in location.lower():
-            location = f"{location} (Remote)".strip()
-        if not url.startswith("http"):
+        seen.add(job_id)
+        title = html_unescape(re.sub(r"<[^>]+>", "", title)).strip()
+        items = [html_unescape(re.sub(r"<[^>]+>", "", li)).strip() for li in re.findall(r"<li[^>]*>(.*?)</li>", info, re.S)]
+        items = [re.sub(r"\s+", " ", i) for i in items if i.strip()]
+        location = items[0] if items else ""
+        rest = " ".join(items).lower()
+        kind = next((i for i in items[1:] if re.search(r"full.?time|part.?time|contract|temporary|intern", i, re.I)), None)
+        remote = "remote" in rest or "remote" in title.lower()
+        if not title or not us_ok(location):
+            continue
+        url = html_unescape(url)
+        if url.startswith("/"):
             url = f"https://{account}.applytojob.com{url}"
-        jobs.append(make_job(f"jz-{account}-{job_id}", org, title, location, url, "", None, (None, None), remote="remote" in rest.lower()))
+        jobs.append(make_job(f"jz-{account}-{job_id}", org, title, location, url, "", kind, (None, None), remote=remote))
     if not jobs:
         raise RuntimeError("no jobs found on JazzHR page")
     return jobs
