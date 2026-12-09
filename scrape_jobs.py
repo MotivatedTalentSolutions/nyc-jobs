@@ -126,9 +126,11 @@ WORKDAY = [
 
 # Talemetry/Jobvite career sites that list jobs in plain web pages: (organization, site address)
 TALEMETRY = [
-    ("IDEA Public Schools", "https://careers.ideapublicschools.org"),
     ("YES Prep Public Schools", "https://careers.yesprep.org"),
 ]
+
+# Jobvite career sites: (organization, company slug in jobs.jobvite.com/<slug>/jobs)
+JOBVITE = [("IDEA Public Schools", "ideapublicschools-english")]
 
 ASHBY = [("Primer", "primer"), ("Playlab", "Playlab")]
 RECRUITEE = [("Camelback Ventures", "camelbackventures")]   # (organization, company subdomain)
@@ -328,7 +330,8 @@ def us_ok(location):
 CATEGORY_RULES = [
     ("School leadership", r"principal|\bdean\b|head of school|superintendent|executive director|regional director|school leader|chief"),
     ("Teaching", r"teacher|teaching|instructor|educator|paraprofessional|\baide\b|resident|fellow|substitute|\bsetss\b|faculty|lecturer"),
-    ("Instructional support", r"coach|curriculum|instructional|tutor|interventionist|academic (?:lead|manager|director)|learning (?:specialist|designer)|content"),
+    ("Instructional support", r"coach|curriculum|instructional|tutor|interventionist|academic (?:lead|manager|director)|learning (?:specialist|designer)|content|"
+                              r"(?:professional|staff|teacher|educator|leadership|talent) development|learning and development"),
     ("Student and family services", r"counselor|social work|psycholog|school nurse|\bnurse\b|special populations|student (?:support|services|success)|"
                                     r"multilingual|special education|college (?:counsel|and career|access)|enrollment|family|community engagement|advis[eo]r|mentor|case manag"),
     ("Operations and facilities", r"operations|office manager|custodian|facilities|hvac|building|security|front desk|logistics|procurement|administrative|executive assistant"),
@@ -341,6 +344,8 @@ CATEGORY_RULES = [
 
 def pick_category(title):
     low = title.lower()
+    # "Professional Development" means training, not fundraising.
+    low = re.sub(r"(?:professional|staff|teacher|educator|leadership|talent|workforce|economic) development", "instructional training", low)
     for name, pattern in CATEGORY_RULES:
         if re.search(pattern, low):
             return name
@@ -589,6 +594,27 @@ def fetch_talemetry(org, site):
     return jobs
 
 
+def fetch_jobvite(org, slug):
+    """Read a Jobvite career page (jobs.jobvite.com/<slug>/jobs), which lists every opening in one table."""
+    req = urllib.request.Request(f"https://jobs.jobvite.com/{slug}/jobs", headers=BROWSER_HEADERS)
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        html = resp.read().decode("utf-8", "replace")
+    jobs, seen = [], set()
+    for m in re.finditer(r'jv-job-list-name[^>]*>\s*<a[^>]+href="([^"]+/job/([A-Za-z0-9]+))[^"]*"[^>]*>(.*?)</a>.*?jv-job-list-location[^>]*>(.*?)</td>', html, re.S):
+        path, job_id, title, location = m.groups()
+        if job_id in seen:
+            continue
+        seen.add(job_id)
+        title = html_unescape(re.sub(r"<[^>]+>", "", title)).strip()
+        location = html_unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", location))).strip()
+        if not title or not us_ok(location):
+            continue
+        jobs.append(make_job(f"jv-{slug}-{job_id}", org, title, location, f"https://jobs.jobvite.com{path}", "", None, (None, None)))
+    if not jobs:
+        raise RuntimeError("no jobs found on Jobvite page (blocked or layout changed)")
+    return jobs
+
+
 def fetch_ashby(org, board):
     data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true")
     if data is None:
@@ -768,6 +794,7 @@ def main():
                + [(fetch_workable, n, (c, only)) for n, c, only in WORKABLE]
                + [(fetch_workday, n, (h, t, st)) for n, h, t, st in WORKDAY]
                + [(fetch_talemetry, n, (u,)) for n, u in TALEMETRY]
+               + [(fetch_jobvite, n, (u,)) for n, u in JOBVITE]
                + [(fetch_ashby, n, (c,)) for n, c in ASHBY]
                + [(fetch_recruitee, n, (c,)) for n, c in RECRUITEE]
                + [(fetch_breezy, n, (c,)) for n, c in BREEZY]
