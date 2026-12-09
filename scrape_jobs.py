@@ -146,6 +146,12 @@ DEFAULT_STATE = {
 }
 
 USER_AGENT = "MotivatED-JobBoard/1.0 (+https://www.motivatedtalentsolutions.com)"
+# Some career sites (IDEA, YES Prep) refuse requests that do not look like a normal web browser.
+BROWSER_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+}
 PAUSE = 0.15  # seconds between requests, to be polite to the employers' servers
 
 
@@ -553,7 +559,7 @@ def fetch_talemetry(org, site):
     """Read a Talemetry career site (used by IDEA and YES Prep) from its public search pages."""
     jobs, page, total = [], 1, None
     while page <= 80:
-        req = urllib.request.Request(f"{site}/search/jobs?page={page}", headers={"User-Agent": USER_AGENT})
+        req = urllib.request.Request(f"{site}/search/jobs?page={page}", headers=BROWSER_HEADERS)
         with urllib.request.urlopen(req, timeout=30) as resp:
             html = resp.read().decode("utf-8", "replace")
         if total is None:
