@@ -132,6 +132,31 @@ APPLITRACK = [("Uplift Education", "uplifteducation")]
 # Taleo Business Edition career pages: (organization, search results address)
 TALEO_TBE = [("Bridgespan", "https://phh.tbe.taleo.net/phh01/ats/careers/v2/searchResults?org=THEBRIDG12&cws=40")]
 
+# Rippling job boards (ats.rippling.com/<account>/jobs): (organization, account name)
+RIPPLING = [
+    ("iEducate", "ieducate"),
+    ("Afton Partners", "aftonpartners"),
+    ("Acceleration Academies", "acceleration-academies"),
+    ("STEM School Highlands Ranch", "stem-school-highlands-ranch"),
+    ("Thrive Scholars", "thrive-scholars-jobs"),
+    ("LEARN LA", "learnla-careers"),
+    ("The Learning Lamp", "tllignitejobs"),
+    ("Ocean Discovery Institute", "ocean-discovery-institute"),
+    ("Choice Schools Associates", "choice-schools-associates"),
+    ("Benton Harbor Charter School Academy", "bentonharborcharterschoolacademy"),
+    ("New Branches Charter Academy", "newbranchescharteracademy"),
+    ("Creative Montessori Academy", "creativemontessoriacademy"),
+    ("Battle Creek Montessori Academy", "battlecreekmontessoriacademy"),
+    ("Macomb Montessori Academy", "macombmontessoriacademy"),
+    ("Four Corners Montessori Academy", "fourcornersmontessoriacademy"),
+    ("Bradford Academy", "bradfordacademy"),
+    ("West Michigan Academy of Environmental Science", "westmichiganacademyofenvironmentalscience"),
+    ("Founders Grove Classical Academy", "foundersgroveclassicalacademy"),
+    ("Livingston Classical Academy", "livingstonclassicalacademy"),
+    ("Ivywood Classical Academy", "ivywoodclassicalacademy"),
+    ("Muskegon Montessori Academy for Environmental Change", "muskegonmontessoriacademyforenvironmentalchange"),
+]
+
 # JazzHR career pages (<name>.applytojob.com): (organization, account name)
 JAZZHR = [("Instruction Partners", "instructionpartners"),
           ("Education Resource Strategies", "educationresourcestrategies")]
@@ -156,6 +181,7 @@ PINPOINT = [("CommonLit", "commonlit")]   # (organization, company subdomain)
 
 # Some networks list a school name instead of a city. These give the state for such jobs.
 DEFAULT_STATE = {
+    "iEducate": "Texas", "Choice Schools Associates": "Michigan", "LEARN LA": "California",
     "Uplift Education": "Texas", "Impact Public Schools": "Washington",
     "Bold Charter School": "New York", "Aspire Public Schools": "California",
     "Constellation Schools": "Ohio", "Harlem Village Academies": "New York",
@@ -799,6 +825,52 @@ def fetch_taleo_tbe(org, url):
     return jobs
 
 
+def fetch_rippling(org, account):
+    """Read a Rippling job board through its public board API (a list, then one call per job for details)."""
+    base = f"https://api.rippling.com/platform/api/ats/v1/board/{account}/jobs"
+    listing = get_json(base)
+    if listing is None:
+        raise RuntimeError(f"board '{account}' not found")
+    jobs = []
+    for item in listing:
+        job_id = item.get("uuid")
+        if not job_id:
+            continue
+        loc = item.get("workLocation") or {}
+        location = loc.get("label") or loc.get("id") or ""
+        if not us_ok(location):
+            continue
+        detail = {}
+        try:
+            detail = get_json(f"{base}/{job_id}") or {}
+        except Exception:
+            pass  # the list alone is enough to show the job
+        time.sleep(PAUSE)
+        desc = detail.get("description") or {}
+        text = clean_text(" ".join(str(v) for v in desc.values()) if isinstance(desc, dict) else str(desc))
+        salary = (None, None)
+        for pay in detail.get("payRangeDetails") or []:
+            lo, hi = pay.get("rangeStart"), pay.get("rangeEnd")
+            freq = str(pay.get("frequency") or "").upper()
+            if not lo:
+                continue
+            lo, hi = float(lo), float(hi) if hi and float(hi) > float(lo) else None
+            mult = {"HOUR": None, "YEAR": 1, "ANNUAL": 1, "MONTH": 12, "WEEK": 52, "BIWEEKLY": 26}.get(freq, 1)
+            if freq == "HOUR":
+                salary = _format(lo, hi, True)
+            elif lo * mult <= 400000:
+                salary = _format(lo * mult, hi * mult if hi else None, False)
+            if salary[0]:
+                break
+        if not salary[0]:
+            salary = find_salary(text)
+        kind = (detail.get("employmentType") or {}).get("id") if isinstance(detail.get("employmentType"), dict) else None
+        jobs.append(make_job(f"rp-{account}-{job_id}", org, item.get("name", ""), location,
+                             item.get("url") or f"https://ats.rippling.com/{account}/jobs/{job_id}", text, kind, salary,
+                             remote=True if re.match(r"\s*remote", location, re.I) else None))
+    return jobs
+
+
 def fetch_ashby(org, board):
     data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true")
     if data is None:
@@ -982,6 +1054,7 @@ def main():
                + [(fetch_edjoin, n, (i,)) for n, i in EDJOIN]
                + [(fetch_applitrack, n, (a,)) for n, a in APPLITRACK]
                + [(fetch_jazzhr, n, (a,)) for n, a in JAZZHR]
+               + [(fetch_rippling, n, (a,)) for n, a in RIPPLING]
                + [(fetch_onegoal, "OneGoal", ())]
                + [(fetch_taleo_tbe, n, (u,)) for n, u in TALEO_TBE]
                + [(fetch_ashby, n, (c,)) for n, c in ASHBY]
