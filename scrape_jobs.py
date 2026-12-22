@@ -135,6 +135,9 @@ TALEO_TBE = [("Bridgespan", "https://phh.tbe.taleo.net/phh01/ats/careers/v2/sear
 # Rippling job boards (ats.rippling.com/<account>/jobs): (organization, account name)
 PAYCOM = [
     ("DC Scholars Public Charter School", "641A694D21A3D8192A4D6B7FE6D9A447"),
+    ("Reading Partners", "C6E509DA25AF86C245FEA97ACA0FC120"),
+    ("Waterford.org", "331B479E8FD113A8751AEE3AC103ABFD"),
+    ("National Math and Science Initiative", "AAB9947AA0D6C7C3BCDA1F6FF5007EF8"),
 ]
 
 RIPPLING = [
