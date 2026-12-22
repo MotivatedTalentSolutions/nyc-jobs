@@ -133,6 +133,10 @@ APPLITRACK = [("Uplift Education", "uplifteducation")]
 TALEO_TBE = [("Bridgespan", "https://phh.tbe.taleo.net/phh01/ats/careers/v2/searchResults?org=THEBRIDG12&cws=40")]
 
 # Rippling job boards (ats.rippling.com/<account>/jobs): (organization, account name)
+PAYCOM = [
+    ("DC Scholars Public Charter School", "641A694D21A3D8192A4D6B7FE6D9A447"),
+]
+
 RIPPLING = [
     ("iEducate", "ieducate"),
     ("Afton Partners", "aftonpartners"),
@@ -871,6 +875,50 @@ def fetch_rippling(org, account):
     return jobs
 
 
+def fetch_paycom(org, portal):
+    """Read a Paycom career portal: the page embeds a session token, which the portal's own API accepts."""
+    page = f"https://www.paycomonline.net/v4/ats/web.php/portal/{portal}/career-page"
+    req = urllib.request.Request(page, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        html = resp.read().decode("utf-8", "replace")
+    m = re.search(r'"sessionJWT":"([^"]+)"', html)
+    if not m:
+        raise RuntimeError("no session token on the Paycom page")
+    hdr = {"User-Agent": USER_AGENT, "Authorization": m.group(1), "Accept": "application/json",
+           "Content-Type": "application/json", "Portal-Host-Referrer": page, "Locale": "en-US"}
+    api = "https://portal-applicant-tracking.us-cent.paycomonline.net/api/ats/"
+
+    def call(path, body=None):
+        data = json.dumps(body).encode() if body is not None else None
+        r = urllib.request.Request(api + path, data=data, headers=hdr, method="POST" if body is not None else "GET")
+        with urllib.request.urlopen(r, timeout=30) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    jobs = []
+    for item in call("job-posting-previews/search", {"skip": 0, "take": 200}).get("jobPostingPreviews", []):
+        jid = item.get("jobId")
+        if not jid:
+            continue
+        try:
+            d = call(f"job-postings/{jid}").get("jobPosting") or {}
+        except Exception:
+            d = {}
+        time.sleep(PAUSE)
+        location = d.get("location") or item.get("locations") or ""
+        if location and not us_ok(location):
+            continue
+        text = clean_text(d.get("description") or item.get("description") or "")
+        salary = find_salary(d.get("salaryRange") or "")
+        if not salary[0]:
+            salary = find_salary(text)
+        remote = True if re.search(r"remote", f"{d.get('remoteType','')} {location}", re.I) else None
+        kind = d.get("positionType") or None
+        jobs.append(make_job(f"pc-{portal[:8]}-{jid}", org, d.get("jobTitle") or item.get("jobTitle", ""), location,
+                             f"https://www.paycomonline.net/v4/ats/web.php/portal/{portal}/jobs/{jid}", text, kind, salary,
+                             remote=remote))
+    return jobs
+
+
 def fetch_ashby(org, board):
     data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true")
     if data is None:
@@ -1055,6 +1103,7 @@ def main():
                + [(fetch_applitrack, n, (a,)) for n, a in APPLITRACK]
                + [(fetch_jazzhr, n, (a,)) for n, a in JAZZHR]
                + [(fetch_rippling, n, (a,)) for n, a in RIPPLING]
+               + [(fetch_paycom, n, (a,)) for n, a in PAYCOM]
                + [(fetch_onegoal, "OneGoal", ())]
                + [(fetch_taleo_tbe, n, (u,)) for n, u in TALEO_TBE]
                + [(fetch_ashby, n, (c,)) for n, c in ASHBY]
