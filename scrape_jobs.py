@@ -144,7 +144,6 @@ PAYCOM = [
     ("LEARN Charter School Network", "47A296C9FCD8315BBB806D7763FB6D90"),
     ("Education Success Foundation", "0F0ED144A1BF977F5C16B6B744330C72"),
     ("Ursuline Academy of New Orleans", "0ECCF5A9D97782DDE40E172B6DC2C753"),
-    ("Waterford Public Schools", "F46F310A3E55077602F01D9F5B320994"),
     ("ARC After School and Experiential Education", "1B36404CE0D67BE691FA3114FD6133DD"),
 ]
 
