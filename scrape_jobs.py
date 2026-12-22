@@ -138,6 +138,14 @@ PAYCOM = [
     ("Reading Partners", "C6E509DA25AF86C245FEA97ACA0FC120"),
     ("Waterford.org", "331B479E8FD113A8751AEE3AC103ABFD"),
     ("National Math and Science Initiative", "AAB9947AA0D6C7C3BCDA1F6FF5007EF8"),
+    ("82nd Street Academics", "DC5D6C3D6B9D5CBAD7710A23916EE6F4"),
+    ("Youth Guidance", "11A87B40FB96A463EEF10E545B19C34D"),
+    ("Lifelong Learning Administration Corp (Desert Sands)", "28EEAE70F323F96283236F3727E65FEC"),
+    ("LEARN Charter School Network", "47A296C9FCD8315BBB806D7763FB6D90"),
+    ("Education Success Foundation", "0F0ED144A1BF977F5C16B6B744330C72"),
+    ("Ursuline Academy of New Orleans", "0ECCF5A9D97782DDE40E172B6DC2C753"),
+    ("Waterford Public Schools", "F46F310A3E55077602F01D9F5B320994"),
+    ("ARC After School and Experiential Education", "1B36404CE0D67BE691FA3114FD6133DD"),
 ]
 
 RIPPLING = [
