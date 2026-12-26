@@ -32,6 +32,9 @@ from pathlib import Path
 # Each line is one employer. The name is what the page shows as the company.
 # (name shown on the page, board token)
 GREENHOUSE = [
+    ("Jobs for the Future", "jobsforthefuture"),
+    ("Chan Zuckerberg Initiative", "chanzuckerberginitiative"),
+    ("Building Excellent Schools", "buildingexcellentschools"),
     ("Bold Charter School", "boldcharterschool"),
     # Education nonprofits that hire remotely (found through K12 Jobs Blast, December 2026)
     ("CodePath", "codepath"),
@@ -96,6 +99,7 @@ SMARTRECRUITERS = [
 
 # (name shown on the page, board name)
 LEVER = [
+    ("BRICK Networks", "bricknetworks"),
     ("Classical Charter Schools", "classicalcharterschools"),
     ("DREAM Charter Schools", "wearedream"),
     ("Rocketship Public Schools", "rocketship"),
@@ -111,6 +115,8 @@ LEVER = [
 
 # (name shown on the page, board name, optional pattern: keep only jobs whose title or department match)
 WORKABLE = [
+    ("Braven", "braven", None),
+    ("Tutored by Teachers", "tutoredbyteachers", None),
     ("Explore Schools", "explore-schools-1", None),
     ("UnboundEd", "unbounded", None),
     # Harlem Children's Zone also runs non-school programs; keep only the Promise Academy charter school jobs
@@ -124,6 +130,7 @@ WORKDAY = [
     ("Teach For America", "teachforamerica.wd1.myworkdayjobs.com", "teachforamerica", "TFA_Careers"),
     ("TNTP", "tntp.wd5.myworkdayjobs.com", "tntp", "TNTP"),
     ("Impact Public Schools", "impactps.wd501.myworkdayjobs.com", "impactps", "Impact_Public_Schools_External_Careers"),
+    ("Meeting Street Schools", "beemok.wd5.myworkdayjobs.com", "beemok", "Meeting_Street_Schools_"),
 ]
 
 # AppliTrack job pages (a common school-HR system): (organization, account name)
@@ -145,6 +152,9 @@ PAYCOM = [
     ("Education Success Foundation", "0F0ED144A1BF977F5C16B6B744330C72"),
     ("Ursuline Academy of New Orleans", "0ECCF5A9D97782DDE40E172B6DC2C753"),
     ("ARC After School and Experiential Education", "1B36404CE0D67BE691FA3114FD6133DD"),
+    ("InspireNOLA Charter Schools", "7D42032A19A307EC89659C2292D3CEFF"),
+    ("Fortune Schools", "62C3B9BC903692B08751275037F9E7FB"),
+    ("American Reading Company", "E93CCC6D454104319EA9B7C781FF657C"),
 ]
 
 RIPPLING = [
@@ -173,6 +183,11 @@ RIPPLING = [
 
 # JazzHR career pages (<name>.applytojob.com): (organization, account name)
 JAZZHR = [("Instruction Partners", "instructionpartners"),
+          ("KIPP Colorado Public Schools", "kippcolorado"),
+          ("Rocky Mountain Prep", "rockymountainprep"),
+          ("Phalen Leadership Academies", "phalenleadershipacademies"),
+          ("FirstLine Schools", "firstlineschools"),
+          ("Tulsa Honor Academy", "tulsahonoracademy"),
           ("Education Resource Strategies", "educationresourcestrategies")]
 
 # Talemetry/Jobvite career sites that list jobs in plain web pages: (organization, site address)
@@ -181,7 +196,8 @@ TALEMETRY = [
 ]
 
 # Jobvite career sites: (organization, company slug, list page under jobs.jobvite.com/<slug>/)
-JOBVITE = [("IDEA Public Schools", "ideapublicschools-english", "jobs"),
+JOBVITE = [("Excel Academy", "excel", "jobs"),
+           ("IDEA Public Schools", "ideapublicschools-english", "jobs"),
            ("Aspire Public Schools", "aspirepublicschools", "jobs/alljobs")]
 
 # EdJoin employer portals (California school jobs): (organization, edjoin district id)
@@ -189,8 +205,8 @@ EDJOIN = [("Alliance College-Ready Public Schools", 2878), ("Green Dot Public Sc
 
 ASHBY = [("Primer", "primer"), ("Playlab", "Playlab")]
 RECRUITEE = [("Camelback Ventures", "camelbackventures")]   # (organization, company subdomain)
-BREEZY = [("Committee for Children", "committee-for-children"), ("Edops", "edops"), ("Fort Worth STEAM Academy", "fort-worth-steam-academy"), ("ILO Group", "ilo-group"), ("Propel America", "propelamerica"), ("Surge Institute", "surge-institute")]      # (organization, company subdomain)
-BAMBOOHR = []    # (organization, company subdomain)
+BREEZY = [("Reach Out and Read", "reach-out-and-read"), ("Committee for Children", "committee-for-children"), ("Edops", "edops"), ("Fort Worth STEAM Academy", "fort-worth-steam-academy"), ("ILO Group", "ilo-group"), ("Propel America", "propelamerica"), ("Surge Institute", "surge-institute")]      # (organization, company subdomain)
+BAMBOOHR = [("Brooklyn Laboratory Charter School", "brooklynlaboratoryschool")]    # (organization, company subdomain)
 PINPOINT = [("CommonLit", "commonlit")]   # (organization, company subdomain)
 
 # Some networks list a school name instead of a city. These give the state for such jobs.
