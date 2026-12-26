@@ -149,6 +149,18 @@ ADP = [
     ("Bottom Line", "fd18affd-ef15-4d26-8c18-759e9ab8eb3d"),
 ]
 
+# ClearCompany career sites: (organization, site id from the careers page address)
+CLEARCOMPANY = [
+    ("Ednovate", "6e17a1e4-3500-1842-c1b4-d5f63a974ba4"),
+    ("Summit Public Schools", "fb1105a9-3a0c-0ca9-d681-e00ad5b48e4d"),
+]
+
+# Paylocity recruiting pages: (organization, listing id, name as it appears in the address)
+PAYLOCITY = [
+    ("Gestalt Community Schools", "9b40ccb9-5f57-4341-84cf-14bcbb3c4d1d", "Gestalt-Community-Schools"),
+    ("New Classrooms Innovation Partners", "d088d2c3-b575-4e9c-9fc0-ac042bb85b28", "New-Classrooms-Innovation-Partners-Inc"),
+]
+
 PAYCOM = [
     ("DC Scholars Public Charter School", "641A694D21A3D8192A4D6B7FE6D9A447"),
     ("Reading Partners", "C6E509DA25AF86C245FEA97ACA0FC120"),
@@ -994,6 +1006,72 @@ def fetch_adp(org, cid):
     return jobs
 
 
+def fetch_clearcompany(org, site_id):
+    """Read a ClearCompany career site through its public careers API."""
+    jobs, page = [], 0
+    while True:
+        data = get_json(f"https://careers-api.clearcompany.com/v1/{site_id}?pageIndex={page}&pageSize=100")
+        if data is None:
+            raise RuntimeError(f"site '{site_id}' not found")
+        items = data.get("results") or []
+        for item in items:
+            locs = item.get("locations") or []
+            parts = []
+            for l in locs[:3]:
+                place = ", ".join(p for p in (l.get("city"), l.get("subdivision")) if p)
+                if place and place not in parts:
+                    parts.append(place)
+            location = " / ".join(parts) or item.get("location") or ""
+            if locs and not any((l.get("country") or "US") in ("US", "USA") for l in locs):
+                continue
+            if location and not us_ok(location):
+                continue
+            text = clean_text(item.get("description") or "")
+            url = item.get("applyLink") or f"https://apply.clearcompany.com/jobs/{item.get('id')}"
+            jobs.append(make_job(f"cc-{site_id[:8]}-{item.get('id')}", org, item.get("positionTitle", ""), location, url,
+                                 text, None, find_salary(text),
+                                 remote=True if re.search(r"remote", location, re.I) else None))
+        if not items or (page + 1) * 100 >= (data.get("totalCount") or 0):
+            break
+        page += 1
+    return jobs
+
+
+def fetch_paylocity(org, guid, name):
+    """Read a Paylocity recruiting page: the job list is embedded in the page, and each job has a detail page."""
+    base = "https://recruiting.paylocity.com"
+    req = urllib.request.Request(f"{base}/Recruiting/Jobs/All/{guid}/{name}", headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        html = resp.read().decode("utf-8", "replace")
+    i = html.find("window.pageData")
+    if i < 0:
+        raise RuntimeError("no job data on the Paylocity page")
+    start = html.index("{", i)
+    obj, _ = json.JSONDecoder().raw_decode(html[start:])
+    jobs = []
+    for item in obj.get("Jobs") or []:
+        jid = item.get("JobId")
+        title = item.get("JobTitle") or ""
+        if not jid or PLACEHOLDER_RE.search(title):
+            continue
+        loc = item.get("JobLocation") or {}
+        location = ", ".join(p for p in (loc.get("City"), loc.get("State")) if p) or item.get("LocationName") or ""
+        if location and not us_ok(location):
+            continue
+        url = f"{base}/recruiting/jobs/Details/{jid}/{name}"
+        text = ""
+        try:
+            dreq = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(dreq, timeout=30) as resp:
+                text = clean_text(resp.read().decode("utf-8", "replace"))
+        except Exception:
+            pass  # the list alone is enough to show the job
+        time.sleep(PAUSE)
+        jobs.append(make_job(f"pl-{guid[:8]}-{jid}", org, title, location, url, text, None, find_salary(text),
+                             remote=True if item.get("IsRemote") else None))
+    return jobs
+
+
 def fetch_ashby(org, board):
     data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true")
     if data is None:
@@ -1180,6 +1258,8 @@ def main():
                + [(fetch_rippling, n, (a,)) for n, a in RIPPLING]
                + [(fetch_paycom, n, (a,)) for n, a in PAYCOM]
                + [(fetch_adp, n, (a,)) for n, a in ADP]
+               + [(fetch_clearcompany, n, (a,)) for n, a in CLEARCOMPANY]
+               + [(fetch_paylocity, n, (g, nm)) for n, g, nm in PAYLOCITY]
                + [(fetch_onegoal, "OneGoal", ())]
                + [(fetch_taleo_tbe, n, (u,)) for n, u in TALEO_TBE]
                + [(fetch_ashby, n, (c,)) for n, c in ASHBY]
