@@ -23,6 +23,7 @@ import json
 from html import unescape as html_unescape
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -632,7 +633,20 @@ def fetch_workable(org, account, only=None):
     return jobs
 
 
+_WD_LOCKS = {}
+_WD_GUARD = threading.Lock()
+
+
 def fetch_workday(org, host, tenant, site):
+    """Workday rate-limits by server family (wd1, wd5, ...), so one employer per family is read at a time."""
+    family = host.split(".")[1] if host.count(".") >= 2 else host
+    with _WD_GUARD:
+        lock = _WD_LOCKS.setdefault(family, threading.Lock())
+    with lock:
+        return _fetch_workday(org, host, tenant, site)
+
+
+def _fetch_workday(org, host, tenant, site):
     base = f"https://{host}/wday/cxs/{tenant}/{site}"
     jobs, offset, total = [], 0, None
     while total is None or offset < total:
