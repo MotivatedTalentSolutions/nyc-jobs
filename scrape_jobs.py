@@ -140,6 +140,15 @@ APPLITRACK = [("Uplift Education", "uplifteducation")]
 TALEO_TBE = [("Bridgespan", "https://phh.tbe.taleo.net/phh01/ats/careers/v2/searchResults?org=THEBRIDG12&cws=40")]
 
 # Rippling job boards (ats.rippling.com/<account>/jobs): (organization, account name)
+# ADP WorkforceNow career centers: (organization, career center id)
+ADP = [
+    ("Bridgeprep Academy", "c0201fdc-34ad-44a1-b0a5-6bd2e603ac46"),
+    ("Regeneration Schools", "4589d170-2c77-4900-a412-0838247991ac"),
+    ("The Education Trust", "9e2312b5-b5bd-498a-975d-1e1c12aead82"),
+    ("Teach Plus", "d33f3f31-743f-48fe-bcc9-d83c20f00331"),
+    ("Bottom Line", "fd18affd-ef15-4d26-8c18-759e9ab8eb3d"),
+]
+
 PAYCOM = [
     ("DC Scholars Public Charter School", "641A694D21A3D8192A4D6B7FE6D9A447"),
     ("Reading Partners", "C6E509DA25AF86C245FEA97ACA0FC120"),
@@ -945,6 +954,45 @@ def fetch_paycom(org, portal):
     return jobs
 
 
+def fetch_adp(org, cid):
+    """Read an ADP WorkforceNow career center through its public requisitions feed."""
+    api = ("https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions"
+           f"?cid={cid}&ccId=19000101_000001&lang=en_US&locale=en_US&%24top=200")
+    data = get_json(api)
+    if data is None:
+        raise RuntimeError(f"career center '{cid}' not found")
+    jobs = []
+    for item in data.get("jobRequisitions", []):
+        cf = item.get("customFieldGroup") or {}
+        fields = {}
+        for grp in ("codeFields", "stringFields"):
+            for f in cf.get(grp) or []:
+                fields[(f.get("nameCode") or {}).get("codeValue")] = f.get("codeValue") if grp == "codeFields" else f.get("stringValue")
+        ext = fields.get("ExternalJobID") or item.get("itemID")
+        loc = (item.get("requisitionLocations") or [{}])[0]
+        addr = loc.get("address") or {}
+        state = (addr.get("countrySubdivisionLevel1") or {}).get("codeValue") or ""
+        location = ", ".join(p for p in (addr.get("cityName"), state) if p) or (loc.get("nameCode") or {}).get("shortName", "")
+        if location and not us_ok(location):
+            continue
+        pay = item.get("payGradeRange") or {}
+        lo = (pay.get("minimumRate") or {}).get("amountValue")
+        hi = (pay.get("maximumRate") or {}).get("amountValue")
+        salary = (None, None)
+        if lo:
+            hourly = fields.get("SalaryType") in ("HR", "HOUR", "H")
+            salary = _format(float(lo), float(hi) if hi and float(hi) > float(lo) else None, hourly)
+        else:
+            salary = find_salary(str(fields.get("SalaryRange") or ""))
+        title = item.get("requisitionTitle", "")
+        url = (f"https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid={cid}"
+               f"&ccId=19000101_000001&jobId={ext}&lang=en_US")
+        jobs.append(make_job(f"adp-{cid[:8]}-{ext}", org, title.title() if title.isupper() else title, location, url, "",
+                             (item.get("workLevelCode") or {}).get("shortName"), salary,
+                             remote=True if re.search(r"remote|virtual", f"{title} {location}", re.I) else None))
+    return jobs
+
+
 def fetch_ashby(org, board):
     data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true")
     if data is None:
@@ -1130,6 +1178,7 @@ def main():
                + [(fetch_jazzhr, n, (a,)) for n, a in JAZZHR]
                + [(fetch_rippling, n, (a,)) for n, a in RIPPLING]
                + [(fetch_paycom, n, (a,)) for n, a in PAYCOM]
+               + [(fetch_adp, n, (a,)) for n, a in ADP]
                + [(fetch_onegoal, "OneGoal", ())]
                + [(fetch_taleo_tbe, n, (u,)) for n, u in TALEO_TBE]
                + [(fetch_ashby, n, (c,)) for n, c in ASHBY]
