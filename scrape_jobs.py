@@ -33,6 +33,7 @@ from pathlib import Path
 # Each line is one employer. The name is what the page shows as the company.
 # (name shown on the page, board token)
 GREENHOUSE = [
+    ("Merit America", "meritamerica"),
     ("Jobs for the Future", "jobsforthefuture"),
     ("Chan Zuckerberg Initiative", "chanzuckerberginitiative"),
     ("Building Excellent Schools", "besfellowship"),
@@ -154,12 +155,14 @@ ADP = [
 
 # ClearCompany career sites: (organization, site id from the careers page address)
 CLEARCOMPANY = [
+    ("The Aspen Institute", "35b429f9-984c-7071-2cc8-5374d8082ba1"),
     ("Ednovate", "6e17a1e4-3500-1842-c1b4-d5f63a974ba4"),
     ("Summit Public Schools", "fb1105a9-3a0c-0ca9-d681-e00ad5b48e4d"),
 ]
 
 # Paylocity recruiting pages: (organization, listing id, name as it appears in the address)
 PAYLOCITY = [
+    ("Communities In Schools", "e9449d81-50a9-476a-8b96-132ed175e455", "Communities-in-Schools"),
     ("Gestalt Community Schools", "9b40ccb9-5f57-4341-84cf-14bcbb3c4d1d", "Gestalt-Community-Schools"),
     ("New Classrooms Innovation Partners", "d088d2c3-b575-4e9c-9fc0-ac042bb85b28", "New-Classrooms-Innovation-Partners-Inc"),
 ]
@@ -192,6 +195,7 @@ PAYCOM = [
 ]
 
 RIPPLING = [
+    ("Digital Promise", "digital-promise"),
     ("iEducate", "ieducate"),
     ("Afton Partners", "aftonpartners"),
     ("Acceleration Academies", "acceleration-academies"),
@@ -240,7 +244,8 @@ EDJOIN = [("Alliance College-Ready Public Schools", 2878), ("Green Dot Public Sc
 ASHBY = [("Primer", "primer"), ("Playlab", "Playlab")]
 RECRUITEE = [("Camelback Ventures", "camelbackventures")]   # (organization, company subdomain)
 BREEZY = [("Reach Out and Read", "reach-out-and-read"), ("Committee for Children", "committee-for-children"), ("Edops", "edops"), ("Fort Worth STEAM Academy", "fort-worth-steam-academy"), ("ILO Group", "ilo-group"), ("Propel America", "propelamerica"), ("Surge Institute", "surge-institute")]      # (organization, company subdomain)
-BAMBOOHR = [("Brooklyn Laboratory Charter School", "brooklynlaboratoryschool")]    # (organization, company subdomain)
+BAMBOOHR = [("Brooklyn Laboratory Charter School", "brooklynlaboratoryschool"),
+            ("First Book", "firstbook"), ("Generation Hope", "generationhope")]    # (organization, company subdomain)
 PINPOINT = [("CommonLit", "commonlit")]   # (organization, company subdomain)
 
 # Some networks list a school name instead of a city. These give the state for such jobs.
