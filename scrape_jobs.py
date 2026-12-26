@@ -163,6 +163,16 @@ PAYLOCITY = [
     ("New Classrooms Innovation Partners", "d088d2c3-b575-4e9c-9fc0-ac042bb85b28", "New-Classrooms-Innovation-Partners-Inc"),
 ]
 
+# ApplicantPro career sites: (organization, subdomain, site id)
+APPLICANTPRO = [
+    ("College Possible", "collegepossiblelt", 152),
+]
+
+# TTC Portals career sites: (organization, base address)
+TTC = [
+    ("Noble Schools", "https://nobleschoolscareers.ttcportals.com"),
+]
+
 PAYCOM = [
     ("DC Scholars Public Charter School", "641A694D21A3D8192A4D6B7FE6D9A447"),
     ("Reading Partners", "C6E509DA25AF86C245FEA97ACA0FC120"),
@@ -1074,6 +1084,99 @@ def fetch_paylocity(org, guid, name):
     return jobs
 
 
+def _get_text(url, tries=3):
+    """Fetch a page as text; returns None on a 404."""
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return resp.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as err:
+            if err.code == 404:
+                return None
+            if attempt == tries - 1:
+                raise
+        except Exception:
+            if attempt == tries - 1:
+                raise
+        time.sleep(2 * (attempt + 1))
+    return None
+
+
+def fetch_applicantpro(org, sub, site_id):
+    """Read an ApplicantPro (iSolved) career site through its public jobs API."""
+    base = f"https://{sub}.applicantpro.com"
+    data = get_json(f"{base}/core/jobs/{site_id}?getParams=%7B%7D")
+    if data is None:
+        raise RuntimeError(f"site '{sub}' not found")
+    jobs = []
+    for item in (data.get("data") or {}).get("jobs") or []:
+        title = item.get("title") or ""
+        if not title or PLACEHOLDER_RE.search(title):
+            continue
+        city, st = item.get("city") or "", item.get("abbreviation") or ""
+        location = ", ".join(p for p in (city, st) if p)
+        if item.get("iso3") not in (None, "", "USA"):
+            continue
+        if location and not us_ok(location):
+            continue
+        url = item.get("jobUrl") or f"{base}/jobs/{item.get('id')}"
+        text = ""
+        try:
+            page = _get_text(url)
+            if page:
+                text = clean_text(page)
+        except Exception:
+            pass
+        time.sleep(PAUSE)
+        salary = None
+        lo = (item.get("minSalary") or "").replace(",", "")
+        hi = (item.get("maxSalary") or "").replace(",", "")
+        try:
+            if lo and item.get("payType") == "Salary":
+                lov = float(lo)
+                hiv = float(hi) if hi else lov
+                salary = _format(lov, hiv, False)
+        except ValueError:
+            salary = None
+        wp = (item.get("workplaceType") or "").lower()
+        jobs.append(make_job(f"ap-{item.get('siteId', site_id)}-{item.get('id')}", org, title, location, url, text,
+                             item.get("employmentType"), salary or find_salary(text),
+                             remote=True if "remote" in wp else None))
+    return jobs
+
+
+def fetch_ttc(org, base):
+    """Read a TTC Portals career site: server-rendered search pages plus a detail page per job."""
+    seen, jobs = set(), []
+    slug = re.sub(r"\W+", "", org)[:8].lower()
+    for page in range(1, 12):
+        html = _get_text(f"{base}/search/jobs?page={page}")
+        if not html:
+            break
+        links = [m for m in re.findall(r'href="((?:https?://[^"/]+)?/jobs/(\d+)-[^"]*)"', html)]
+        fresh = [(u, i) for u, i in links if i not in seen]
+        if not fresh:
+            break
+        for u, i in fresh:
+            seen.add(i)
+            url = u if u.startswith("http") else base + u
+            detail = _get_text(url) or ""
+            time.sleep(PAUSE)
+            m = re.search(r"<title>([^<]*)</title>", detail)
+            raw = html_unescape(m.group(1)).strip() if m else ""
+            title, _, place = raw.partition(" in ")
+            parts = [p.strip() for p in place.split(",")]
+            location = ", ".join(parts[:2]) if len(parts) >= 2 else ""
+            if not title or PLACEHOLDER_RE.search(title):
+                continue
+            if location and not us_ok(location):
+                continue
+            text = clean_text(detail)
+            jobs.append(make_job(f"ttc-{slug}-{i}", org, title, location, url, text, None, find_salary(text)))
+    return jobs
+
+
 def fetch_ashby(org, board):
     data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true")
     if data is None:
@@ -1261,6 +1364,8 @@ def main():
                + [(fetch_paycom, n, (a,)) for n, a in PAYCOM]
                + [(fetch_adp, n, (a,)) for n, a in ADP]
                + [(fetch_clearcompany, n, (a,)) for n, a in CLEARCOMPANY]
+               + [(fetch_applicantpro, n, (a, b)) for n, a, b in APPLICANTPRO]
+               + [(fetch_ttc, n, (a,)) for n, a in TTC]
                + [(fetch_paylocity, n, (g, nm)) for n, g, nm in PAYLOCITY]
                + [(fetch_onegoal, "OneGoal", ())]
                + [(fetch_taleo_tbe, n, (u,)) for n, u in TALEO_TBE]
