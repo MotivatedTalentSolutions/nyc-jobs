@@ -221,6 +221,7 @@ RIPPLING = [
 
 # JazzHR career pages (<name>.applytojob.com): (organization, account name)
 JAZZHR = [("Instruction Partners", "instructionpartners"),
+          ("National Summer School Initiative", "nationalsummerschoolinitiativeinc"),
           ("KIPP Colorado Public Schools", "kippcolorado"),
           ("Rocky Mountain Prep", "rockymountainprep"),
           ("Phalen Leadership Academies", "phalenleadershipacademies"),
@@ -235,6 +236,7 @@ TALEMETRY = [
 
 # Jobvite career sites: (organization, company slug, list page under jobs.jobvite.com/<slug>/)
 JOBVITE = [("Excel Academy", "excel", "jobs"),
+           ("Valor Collegiate Academies", "valorcollegiate", "jobs"),
            ("IDEA Public Schools", "ideapublicschools-english", "jobs"),
            ("Aspire Public Schools", "aspirepublicschools", "jobs/alljobs")]
 
