@@ -131,6 +131,8 @@ WORKDAY = [
     ("TNTP", "tntp.wd5.myworkdayjobs.com", "tntp", "TNTP"),
     ("Impact Public Schools", "impactps.wd501.myworkdayjobs.com", "impactps", "Impact_Public_Schools_External_Careers"),
     ("Meeting Street Schools", "beemok.wd5.myworkdayjobs.com", "beemok", "Meeting_Street_Schools_"),
+    ("Green Dot Public Schools", "greendotca.wd5.myworkdayjobs.com", "greendotca", "CA"),
+    ("DSST Public Schools", "dsstpublicschools.wd503.myworkdayjobs.com", "dsstpublicschools", "DSST_Careers"),
 ]
 
 # AppliTrack job pages (a common school-HR system): (organization, account name)
