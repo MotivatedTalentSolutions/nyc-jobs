@@ -34,7 +34,7 @@ from pathlib import Path
 GREENHOUSE = [
     ("Jobs for the Future", "jobsforthefuture"),
     ("Chan Zuckerberg Initiative", "chanzuckerberginitiative"),
-    ("Building Excellent Schools", "buildingexcellentschools"),
+    ("Building Excellent Schools", "besfellowship"),
     ("Bold Charter School", "boldcharterschool"),
     # Education nonprofits that hire remotely (found through K12 Jobs Blast, December 2026)
     ("CodePath", "codepath"),
@@ -220,6 +220,7 @@ PINPOINT = [("CommonLit", "commonlit")]   # (organization, company subdomain)
 
 # Some networks list a school name instead of a city. These give the state for such jobs.
 DEFAULT_STATE = {
+    "Meeting Street Schools": "South Carolina",
     "iEducate": "Texas", "Choice Schools Associates": "Michigan", "LEARN LA": "California",
     "Uplift Education": "Texas", "Impact Public Schools": "Washington",
     "Bold Charter School": "New York", "Aspire Public Schools": "California",
