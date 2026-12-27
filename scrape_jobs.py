@@ -1217,9 +1217,13 @@ def fetch_trakstar(org, sub):
         t = re.search(r'<h3[^>]*>(.*?)</h3>', block, re.S)
         title = html_unescape(re.sub(r"<[^>]+>", " ", t.group(1))).strip() if t else ""
         title = re.sub(r"\s+", " ", title)
-        loc = re.search(r'js-job-list-opening-loc[^>]*data-original-title="([^"]*)"', block)
-        location = html_unescape(loc.group(1)).strip() if loc else ""
-        location = re.sub(r",?\s*United States\s*$", "", location).strip()
+        city = re.search(r'meta-job-location-city[^>]*>\s*([^<]*?)\s*<', block)
+        state = re.search(r'meta-job-location-state[^>]*>\s*([^<]*?)\s*<', block)
+        location = ", ".join(html_unescape(x.group(1)).strip() for x in (city, state) if x and x.group(1).strip())
+        if not location:
+            loc = re.search(r'js-job-list-opening-loc[^>]*(?:data-original-)?title="([^"]*)"', block)
+            location = html_unescape(loc.group(1)).strip() if loc else ""
+            location = re.sub(r",?\s*United States\s*$", "", location).strip()
         if not title or PLACEHOLDER_RE.search(title):
             continue
         if location and not us_ok(location):
