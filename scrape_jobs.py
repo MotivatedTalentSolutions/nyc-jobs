@@ -172,6 +172,10 @@ APPLICANTPRO = [
     ("College Possible", "collegepossiblelt", 152),
 ]
 
+# Trakstar Hire sites: (organization, subdomain). JobScore sites: (organization, company slug)
+TRAKSTAR = [("Collegiate Academies", "collegiateacademies")]
+JOBSCORE = [("Lighthouse Community Public Schools", "lighthousecharter")]
+
 # TTC Portals career sites: (organization, base address)
 TTC = [
     ("Noble Schools", "https://nobleschoolscareers.ttcportals.com"),
@@ -1198,6 +1202,74 @@ def fetch_ttc(org, base):
     return jobs
 
 
+def fetch_trakstar(org, sub):
+    """Read a Trakstar Hire career site: server-rendered list, one detail page per job."""
+    base = f"https://{sub}.hire.trakstar.com"
+    html = _get_text(base + "/")
+    if html is None:
+        raise RuntimeError(f"site '{sub}' not found")
+    jobs, seen = [], set()
+    for block in re.split(r'(?=<div class="js-card list-item)', html)[1:]:
+        m = re.search(r'data-href="(/jobs/([^/"]+)/?)"', block)
+        if not m or m.group(2) in seen:
+            continue
+        seen.add(m.group(2))
+        t = re.search(r'<h3[^>]*>(.*?)</h3>', block, re.S)
+        title = html_unescape(re.sub(r"<[^>]+>", " ", t.group(1))).strip() if t else ""
+        title = re.sub(r"\s+", " ", title)
+        loc = re.search(r'js-job-list-opening-loc[^>]*data-original-title="([^"]*)"', block)
+        location = html_unescape(loc.group(1)).strip() if loc else ""
+        location = re.sub(r",?\s*United States\s*$", "", location).strip()
+        if not title or PLACEHOLDER_RE.search(title):
+            continue
+        if location and not us_ok(location):
+            continue
+        url = base + m.group(1)
+        detail = _get_text(url) or ""
+        time.sleep(PAUSE)
+        text = clean_text(detail)
+        jobs.append(make_job(f"trakstar-{sub}-{m.group(2)}", org, title, location, url, text, None, find_salary(text)))
+    return jobs
+
+
+def fetch_jobscore(org, slug):
+    """Read a JobScore careers site through its public Atom feed."""
+    xml = _get_text(f"https://careers.jobscore.com/jobs/{slug}/feed.atom")
+    if xml is None:
+        raise RuntimeError(f"feed '{slug}' not found")
+    jobs = []
+    for entry in re.findall(r"<entry>(.*?)</entry>", xml, re.S):
+        def tag(name):
+            m = re.search(rf"<{name}[^>]*>(.*?)</{name}>", entry, re.S)
+            return html_unescape(m.group(1)).strip() if m else ""
+        title = tag("title")
+        link = re.search(r'<link rel="alternate" href="([^"]+)"', entry)
+        if not title or not link or PLACEHOLDER_RE.search(title):
+            continue
+        url = html_unescape(link.group(1)).split("?")[0]
+        loc = re.search(r'atom#location" term="([^"]*)"', entry)
+        location = html_unescape(loc.group(1)).strip() if loc else ""
+        jtype = re.search(r'atom#job_type" term="([^"]*)"', entry)
+        if location and not us_ok(location):
+            continue
+        salary = None
+        lo, hi = tag("j:salaryMinimum"), tag("j:salaryMaximum")
+        interval = tag("j:interval").lower()
+        if lo.isdigit() and int(lo) > 0:
+            lo_v = int(lo) / 100
+            hi_v = int(hi) / 100 if hi.isdigit() and int(hi) > 0 else None
+            hourly = "hour" in interval
+            if hourly or "year" in interval:
+                salary = _format(lo_v, hi_v, hourly)
+        body = tag("content")
+        text = clean_text(body)
+        if salary is None:
+            salary = find_salary(text)
+        jid = re.sub(r"\W+", "", url.rsplit("-", 1)[-1])[:24] or url[-24:]
+        jobs.append(make_job(f"jobscore-{slug}-{jid}", org, title, location, url, text, jtype.group(1) if jtype else None, salary))
+    return jobs
+
+
 def fetch_ashby(org, board):
     data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true")
     if data is None:
@@ -1387,6 +1459,8 @@ def main():
                + [(fetch_clearcompany, n, (a,)) for n, a in CLEARCOMPANY]
                + [(fetch_applicantpro, n, (a, b)) for n, a, b in APPLICANTPRO]
                + [(fetch_ttc, n, (a,)) for n, a in TTC]
+               + [(fetch_trakstar, n, (a,)) for n, a in TRAKSTAR]
+               + [(fetch_jobscore, n, (a,)) for n, a in JOBSCORE]
                + [(fetch_paylocity, n, (g, nm)) for n, g, nm in PAYLOCITY]
                + [(fetch_onegoal, "OneGoal", ())]
                + [(fetch_taleo_tbe, n, (u,)) for n, u in TALEO_TBE]
