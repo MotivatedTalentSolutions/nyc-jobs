@@ -39,6 +39,9 @@ GREENHOUSE = [
     ("Building Excellent Schools", "besfellowship"),
     ("Building Excellent Schools", "bescareers"),
     ("EdReports", "edreports"),
+    ("Edmentum", "edmentum"),
+    ("RePublic Schools", "republicschools"),
+    ("LINQ", "emslinqinc"),
     ("EdReports", "edreports2"),
     ("Bold Charter School", "boldcharterschool"),
     # Education nonprofits that hire remotely (found through K12 Jobs Blast, December 2026)
@@ -104,6 +107,7 @@ SMARTRECRUITERS = [
 
 # (name shown on the page, board name)
 LEVER = [
+    ("Zum", "ridezum"),
     ("BRICK Networks", "bricknetworks"),
     ("Classical Charter Schools", "classicalcharterschools"),
     ("DREAM Charter Schools", "wearedream"),
@@ -120,6 +124,7 @@ LEVER = [
 
 # (name shown on the page, board name, optional pattern: keep only jobs whose title or department match)
 WORKABLE = [
+    ("Excellence Community Schools", "excellence-community-schools", None),
     ("Braven", "braven", None),
     ("Tutored by Teachers", "tutoredbyteachers", None),
     ("Explore Schools", "explore-schools-1", None),
@@ -187,6 +192,7 @@ TTC = [
 ]
 
 PAYCOM = [
+    ("Cesar Chavez Public Charter Schools", "629CA5B29D373B6AB205D2A8D20E1EDD"),
     ("DC Scholars Public Charter School", "641A694D21A3D8192A4D6B7FE6D9A447"),
     ("Reading Partners", "C6E509DA25AF86C245FEA97ACA0FC120"),
     ("Waterford.org", "331B479E8FD113A8751AEE3AC103ABFD"),
@@ -255,7 +261,7 @@ EDJOIN = [("Alliance College-Ready Public Schools", 2878), ("Green Dot Public Sc
 
 ASHBY = [("Primer", "primer"), ("Playlab", "Playlab")]
 RECRUITEE = [("Camelback Ventures", "camelbackventures")]   # (organization, company subdomain)
-BREEZY = [("Reach Out and Read", "reach-out-and-read"), ("Committee for Children", "committee-for-children"), ("Edops", "edops"), ("Fort Worth STEAM Academy", "fort-worth-steam-academy"), ("ILO Group", "ilo-group"), ("Propel America", "propelamerica"), ("Surge Institute", "surge-institute")]      # (organization, company subdomain)
+BREEZY = [("KaiPod Learning", "kaipod-learning"), ("Reach Out and Read", "reach-out-and-read"), ("Committee for Children", "committee-for-children"), ("Edops", "edops"), ("Fort Worth STEAM Academy", "fort-worth-steam-academy"), ("ILO Group", "ilo-group"), ("Propel America", "propelamerica"), ("Surge Institute", "surge-institute")]      # (organization, company subdomain)
 BAMBOOHR = [("Brooklyn Laboratory Charter School", "brooklynlaboratoryschool"),
             ("First Book", "firstbook"), ("Generation Hope", "generationhope")]    # (organization, company subdomain)
 PINPOINT = [("CommonLit", "commonlit")]   # (organization, company subdomain)
