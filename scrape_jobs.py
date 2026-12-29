@@ -37,6 +37,9 @@ GREENHOUSE = [
     ("Jobs for the Future", "jobsforthefuture"),
     ("Chan Zuckerberg Initiative", "chanzuckerberginitiative"),
     ("Building Excellent Schools", "besfellowship"),
+    ("Building Excellent Schools", "bescareers"),
+    ("EdReports", "edreports"),
+    ("EdReports", "edreports2"),
     ("Bold Charter School", "boldcharterschool"),
     # Education nonprofits that hire remotely (found through K12 Jobs Blast, December 2026)
     ("CodePath", "codepath"),
@@ -120,6 +123,7 @@ WORKABLE = [
     ("Braven", "braven", None),
     ("Tutored by Teachers", "tutoredbyteachers", None),
     ("Explore Schools", "explore-schools-1", None),
+    ("Education First Consulting", "education-first-consulting", None),
     ("UnboundEd", "unbounded", None),
     # Harlem Children's Zone also runs non-school programs; keep only the Promise Academy charter school jobs
     ("Harlem Children's Zone", "harlem-childrens-zone", r"promise academy|\bPA\b"),
@@ -135,6 +139,7 @@ WORKDAY = [
     ("Meeting Street Schools", "beemok.wd5.myworkdayjobs.com", "beemok", "Meeting_Street_Schools_"),
     ("Green Dot Public Schools", "greendotca.wd5.myworkdayjobs.com", "greendotca", "CA"),
     ("DSST Public Schools", "dsstpublicschools.wd503.myworkdayjobs.com", "dsstpublicschools", "DSST_Careers"),
+    ("Year Up", "yearup.wd503.myworkdayjobs.com", "yearup", "YearUp"),
 ]
 
 # AppliTrack job pages (a common school-HR system): (organization, account name)
@@ -225,6 +230,7 @@ RIPPLING = [
 
 # JazzHR career pages (<name>.applytojob.com): (organization, account name)
 JAZZHR = [("Instruction Partners", "instructionpartners"),
+          ("Achievement Network (ANet)", "theachievementnetwork"),
           ("National Summer School Initiative", "nationalsummerschoolinitiativeinc"),
           ("KIPP Colorado Public Schools", "kippcolorado"),
           ("Rocky Mountain Prep", "rockymountainprep"),
