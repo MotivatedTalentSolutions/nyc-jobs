@@ -177,9 +177,7 @@ PAYLOCITY = [
 ]
 
 # ApplicantPro career sites: (organization, subdomain, site id)
-ICIMS = [("Acero Schools", "careers-aceroschools.icims.com"),
-         ("Friendship Public Charter Schools", "careers-friendshipschools.icims.com"),
-         ("Camino Nuevo Charter Academy", "careers-caminonuevo.icims.com")]   # (organization, iCIMS host)
+ICIMS = []   # (organization, iCIMS host); reader kept, hosts did not resolve from the runner (Dec 2026)
 APPLICANTPRO = [
     ("College Possible", "collegepossiblelt", 152),
 ]
