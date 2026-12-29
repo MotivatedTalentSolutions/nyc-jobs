@@ -40,7 +40,6 @@ GREENHOUSE = [
     ("Building Excellent Schools", "bescareers"),
     ("EdReports", "edreports"),
     ("Edmentum", "edmentum"),
-    ("RePublic Schools", "republicschools"),
     ("LINQ", "emslinqinc"),
     ("EdReports", "edreports2"),
     ("Bold Charter School", "boldcharterschool"),
@@ -178,6 +177,9 @@ PAYLOCITY = [
 ]
 
 # ApplicantPro career sites: (organization, subdomain, site id)
+ICIMS = [("Acero Schools", "careers-aceroschools.icims.com"),
+         ("Friendship Public Charter Schools", "careers-friendshipschools.icims.com"),
+         ("Camino Nuevo Charter Academy", "careers-caminonuevo.icims.com")]   # (organization, iCIMS host)
 APPLICANTPRO = [
     ("College Possible", "collegepossiblelt", 152),
 ]
@@ -1183,6 +1185,80 @@ def fetch_applicantpro(org, sub, site_id):
     return jobs
 
 
+def fetch_icims(org, host):
+    """Read an iCIMS career site: paged server-rendered search, then each job's detail page (JSON-LD when present)."""
+    ids, order = {}, []
+    for pr in range(0, 40):
+        page = _get_text(f"https://{host}/jobs/search?ss=1&in_iframe=1&pr={pr}")
+        if page is None:
+            if pr == 0:
+                raise RuntimeError(f"site '{host}' not found")
+            break
+        new = 0
+        for m in re.finditer(r'href="(?:https?://[^"/]+)?/jobs/(\d+)/([^"/?]*)/job', page):
+            if m.group(1) not in ids:
+                ids[m.group(1)] = m.group(2)
+                order.append(m.group(1))
+                new += 1
+        if not new:
+            break
+        time.sleep(PAUSE)
+    if not order:
+        raise RuntimeError("no jobs found")
+    jobs = []
+    for jid in order:
+        slug = ids[jid]
+        url = f"https://{host}/jobs/{jid}/{slug}/job"
+        try:
+            page = _get_text(url + "?in_iframe=1")
+        except Exception:
+            page = None
+        time.sleep(PAUSE)
+        if not page:
+            continue
+        ld = {}
+        for blob in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', page, re.S | re.I):
+            try:
+                cand = json.loads(blob, strict=False)
+            except ValueError:
+                continue
+            if isinstance(cand, list):
+                cand = next((c for c in cand if isinstance(c, dict) and c.get("title")), {})
+            if isinstance(cand, dict) and cand.get("title"):
+                ld = cand
+                break
+        title = html_unescape(ld.get("title") or "").strip()
+        if not title:
+            h = re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S | re.I)
+            title = clean_text(h.group(1)) if h else slug.replace("-", " ").title()
+        if not title or PLACEHOLDER_RE.search(title):
+            continue
+        location = ""
+        loc = ld.get("jobLocation")
+        if isinstance(loc, list):
+            loc = loc[0] if loc else None
+        if isinstance(loc, dict):
+            addr = loc.get("address") or {}
+            if isinstance(addr, dict):
+                location = ", ".join(p for p in (addr.get("addressLocality"), addr.get("addressRegion")) if p)
+        if not location:
+            m = re.search(r'\bUS-([A-Z]{2})-([A-Za-z .\'-]+)', page)
+            if m:
+                location = f"{m.group(2).strip()}, {m.group(1)}"
+        if not location:
+            m = re.search(r'Location\s*:\s*(?:<[^>]+>\s*)*([A-Za-z .\'-]+,\s*[A-Z]{2})\b', page)
+            if m:
+                location = m.group(1).strip()
+        if location and not us_ok(location):
+            continue
+        body = ld.get("description") or page
+        text = clean_text(body)
+        jobs.append(make_job(f"icims-{host.split('.')[0]}-{jid}", org, title, location, url, text,
+                             ld.get("employmentType") if isinstance(ld.get("employmentType"), str) else None,
+                             find_salary(text)))
+    return jobs
+
+
 def fetch_ttc(org, base):
     """Read a TTC Portals career site: server-rendered search pages plus a detail page per job."""
     seen, jobs = set(), []
@@ -1474,6 +1550,7 @@ def main():
                + [(fetch_adp, n, (a,)) for n, a in ADP]
                + [(fetch_clearcompany, n, (a,)) for n, a in CLEARCOMPANY]
                + [(fetch_applicantpro, n, (a, b)) for n, a, b in APPLICANTPRO]
+               + [(fetch_icims, n, (a,)) for n, a in ICIMS]
                + [(fetch_ttc, n, (a,)) for n, a in TTC]
                + [(fetch_trakstar, n, (a,)) for n, a in TRAKSTAR]
                + [(fetch_jobscore, n, (a,)) for n, a in JOBSCORE]
