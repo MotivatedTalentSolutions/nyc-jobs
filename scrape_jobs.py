@@ -537,12 +537,21 @@ _ABBR_BY_NAME = {name.lower(): ab for ab, name in STATES.items()}
 _KEEP_CAPS = {"USA", "US", "NYC", "DC", "NJ", "NY"}
 
 
+_STREET_RE = re.compile(
+    r"(?:\b[A-Z][A-Z0-9]{1,6}\s+)?\(?\d{1,6}\s+(?:[A-Za-z0-9.'-]+\s+){0,4}?"
+    r"(?:Street|St|Avenue|Ave|Boulevard|Blvd|Road|Rd|Drive|Dr|Place|Pl|Parkway|Pkwy|Lane|Ln|Way|Court|Ct)\.?,?\s+"
+)
+
+
 def clean_location(loc):
     """Drop zip codes that follow a state, and fix ALL-CAPS place names ('Boston, MASSACHUSETTS' -> 'Boston, MA')."""
     if not loc:
         return loc
     out = re.sub(r"\b([A-Z]{2})[,\s]+\d{5}(?:-\d{4})?\b", r"\1", loc)
     out = re.sub(r"(?i)\b(" + "|".join(re.escape(n) for n in _STATE_NAMES) + r")[,\s]+\d{5}(?:-\d{4})?\b", r"\1", out)
+    out = _STREET_RE.sub("", out)
+    if out.count(")") > out.count("("):
+        out = out.replace(")", "", 1) if "(" not in out else out
     parts = []
     pieces = out.split(",")
     for i, p in enumerate(pieces):
