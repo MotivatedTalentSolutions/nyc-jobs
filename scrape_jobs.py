@@ -533,6 +533,28 @@ def make_summary(body):
     return out
 
 
+_ABBR_BY_NAME = {name.lower(): ab for ab, name in STATES.items()}
+_KEEP_CAPS = {"USA", "US", "NYC", "DC", "NJ", "NY"}
+
+
+def clean_location(loc):
+    """Drop zip codes that follow a state, and fix ALL-CAPS place names ('Boston, MASSACHUSETTS' -> 'Boston, MA')."""
+    if not loc:
+        return loc
+    out = re.sub(r"\b([A-Z]{2})[,\s]+\d{5}(?:-\d{4})?\b", r"\1", loc)
+    out = re.sub(r"(?i)\b(" + "|".join(re.escape(n) for n in _STATE_NAMES) + r")[,\s]+\d{5}(?:-\d{4})?\b", r"\1", out)
+    parts = []
+    pieces = out.split(",")
+    for i, p in enumerate(pieces):
+        core = p.strip()
+        if i == len(pieces) - 1 and i > 0 and core.lower() in _ABBR_BY_NAME:
+            core = _ABBR_BY_NAME[core.lower()]
+        elif core.isupper() and len(core) > 2 and core not in _KEEP_CAPS and re.fullmatch(r"[A-Z .'\-]+", core):
+            core = core.title()
+        parts.append(core)
+    return re.sub(r"\s{2,}", " ", ", ".join(parts)).strip(" ,")
+
+
 def make_job(job_id, org, title, location, url, body, declared_type, salary, remote=None):
     text, minimum = salary
     if not text:
@@ -1584,6 +1606,7 @@ def main():
         if job["url"] and job["url"] not in seen and job["org"] not in EXCLUDED_ORGS and is_immediate(job["title"]):
             seen.add(job["url"])
             job.pop("summary", None)
+            job["location"] = clean_location(job.get("location"))
             job["type"] = norm_type(job.get("type"))
             if PER_DIEM_RE.search(job["title"]):
                 job["type"] = "Contract"
