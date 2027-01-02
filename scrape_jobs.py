@@ -33,6 +33,14 @@ from pathlib import Path
 # Each line is one employer. The name is what the page shows as the company.
 # (name shown on the page, board token)
 GREENHOUSE = [
+    ("Newsela", "newsela"),
+    ("Amira Learning", "amiralearning"),
+    ("2U", "2u"),
+    ("BrainPOP", "brainpop"),
+    ("IXL Learning", "ixllearning"),
+    ("Seesaw", "seesaw"),
+    ("Guild", "guild"),
+    ("Clever", "clever"),
     ("Merit America", "meritamerica"),
     ("Jobs for the Future", "jobsforthefuture"),
     ("Chan Zuckerberg Initiative", "chanzuckerberginitiative"),
@@ -106,6 +114,7 @@ SMARTRECRUITERS = [
 
 # (name shown on the page, board name)
 LEVER = [
+    ("Edpuzzle", "edpuzzle"),
     ("Zum", "ridezum"),
     ("BRICK Networks", "bricknetworks"),
     ("Classical Charter Schools", "classicalcharterschools"),
@@ -259,7 +268,7 @@ JOBVITE = [("Excel Academy", "excel", "jobs"),
 # EdJoin employer portals (California school jobs): (organization, edjoin district id)
 EDJOIN = [("Alliance College-Ready Public Schools", 2878), ("Green Dot Public Schools", 2704), ("Summit Public Schools", 9725)]
 
-ASHBY = [("Primer", "primer"), ("Playlab", "Playlab")]
+ASHBY = [("Primer", "primer"), ("Playlab", "Playlab"), ("ClassDojo", "classdojo"), ("Amplify", "amplify"), ("Kiddom", "kiddom"), ("Instructure", "instructure"), ("Kahoot", "kahoot"), ("Outschool", "outschool")]
 RECRUITEE = [("Camelback Ventures", "camelbackventures")]   # (organization, company subdomain)
 BREEZY = [("KaiPod Learning", "kaipod-learning"), ("Reach Out and Read", "reach-out-and-read"), ("Committee for Children", "committee-for-children"), ("Edops", "edops"), ("Fort Worth STEAM Academy", "fort-worth-steam-academy"), ("ILO Group", "ilo-group"), ("Propel America", "propelamerica"), ("Surge Institute", "surge-institute")]      # (organization, company subdomain)
 BAMBOOHR = [("Brooklyn Laboratory Charter School", "brooklynlaboratoryschool"),
