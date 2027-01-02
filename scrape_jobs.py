@@ -601,9 +601,9 @@ def normalize_place(loc, org=""):
     loc = (loc or "").strip()
     if re.search(r",\s*[A-Z]{2}\b", loc):
         return re.sub(r"\s*\(Address coming soon!?\)", "", loc)
-    if re.fullmatch(r"(?i)(US-)?remote(\s*[-/,]\s*(US|N/A|home office))?|home office|remote \(us\)", loc):
+    if re.fullmatch(r"(?i)(US-)?remote(\s*[-/,]\s*(USA?|N/A|home office))?|home office|remote \(us\)", loc):
         return "Remote"
-    if _REMOTE_RE.search(loc):
+    if _REMOTE_RE.search(loc) and not re.search(r"[;|&]", loc):
         return "Remote" if re.search(r"\bremote\b", loc, re.I) and not re.search(r"\(United States\)", loc) and len(loc) < 40 and not re.search(r"[A-Z]{2}-|\d", loc) and not re.search(r"\bremote\s*-\s*\w", loc, re.I) and not re.search(r"\(", loc) and not re.search(r"[;|]", loc) else loc
     if re.search(r"queensland|new zealand|australia|whanganui", loc, re.I):
         return loc
