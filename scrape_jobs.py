@@ -417,7 +417,7 @@ REGION_HINTS = {
 }
 NOT_US = ["spain", "madrid", "barcelona", "canada", "toronto", "vancouver", "united kingdom", "london", "england",
           "ireland", "india", "mexico", "belgium", "germany", "france", "netherlands", "australia", "brazil",
-          "melbourne", "sydney", "auckland", "wellington", "waikato", "geelong", "bairnsdale", "new south wales", "new zealand", "philippines", "nigeria", "kenya", "south africa", "singapore", "colombia", "argentina", "china", "japan", "mumbai", "delhi", "bangalore", "bengaluru", "hyderabad", "chennai", "dhaka", "lagos", "nairobi", "johannesburg", "manila", "jakarta"]
+          "melbourne", "sydney", "auckland", "wellington", "waikato", "geelong", "bairnsdale", "new south wales", "new zealand", "philippines", "nigeria", "kenya", "south africa", "singapore", "colombia", "argentina", "china", "japan", "mumbai", "delhi", "bangalore", "bengaluru", "hyderabad", "chennai", "dhaka", "lagos", "nairobi", "johannesburg", "manila", "jakarta", "queensland", "brisbane", "whanganui", "manawatu", "canterbury", "bay of plenty", "christchurch", "tauranga", "fortitude valley", "southport", "mooloolaba", "mooloolabah", "gold coast", "perth", "adelaide", "victoria, australia", "tasmania"]
 _STATE_NAMES = sorted(STATES.values(), key=len, reverse=True)
 
 
@@ -454,6 +454,8 @@ def states_in(text):
 def us_ok(location):
     """Keep US jobs and jobs with no clear place; drop jobs that name another country."""
     low = (location or "").lower()
+    if re.search(r"queensland|brisbane|whanganui|manawatu|christchurch|tauranga|bay of plenty|fortitude valley|mooloolaba|tasmania|new zealand|australia", low):
+        return False
     if states_in(location):
         return True
     return not any(re.search(r"\b" + re.escape(w) + r"\b", low) for w in NOT_US)
