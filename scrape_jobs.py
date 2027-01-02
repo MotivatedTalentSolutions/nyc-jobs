@@ -533,6 +533,102 @@ def make_summary(body):
     return out
 
 
+# ----------------------------------------------------------------------------- place tidying
+_NY = "NY"
+CITY_STATE = {
+    "new york": "New York, NY", "new york city": "New York, NY", "nyc": "New York, NY", "bronx": "Bronx, NY",
+    "brooklyn": "Brooklyn, NY", "manhattan": "Manhattan, NY", "queens": "Queens, NY", "staten island": "Staten Island, NY",
+    "harlem": "Harlem, NY", "albany": "Albany, NY", "troy": "Troy, NY", "new haven": "New Haven, CT",
+    "los angeles": "Los Angeles, CA", "central los angeles": "Los Angeles, CA", "oakland": "Oakland, CA",
+    "san francisco": "San Francisco, CA", "san jose": "San Jose, CA", "sacramento": "Sacramento, CA",
+    "san diego": "San Diego, CA", "dallas": "Dallas, TX", "houston": "Houston, TX", "austin": "Austin, TX",
+    "san antonio": "San Antonio, TX", "fort worth": "Fort Worth, TX", "seattle": "Seattle, WA", "chicago": "Chicago, IL",
+    "boston": "Boston, MA", "philadelphia": "Philadelphia, PA", "pittsburgh": "Pittsburgh, PA", "atlanta": "Atlanta, GA",
+    "nashville": "Nashville, TN", "memphis": "Memphis, TN", "new orleans": "New Orleans, LA", "denver": "Denver, CO",
+    "baltimore": "Baltimore, MD", "detroit": "Detroit, MI", "cleveland": "Cleveland, OH", "parma": "Parma, OH",
+    "elyria": "Elyria, OH", "columbus": "Columbus, OH", "cincinnati": "Cincinnati, OH", "indianapolis": "Indianapolis, IN",
+    "miami": "Miami, FL", "miami-dade": "Miami-Dade, FL", "washington dc": "Washington, DC", "washington, dc": "Washington, DC",
+    "washington d.c.": "Washington, DC", "washington, d.c.": "Washington, DC", "district of columbia, washington dc": "Washington, DC",
+    "montgomery": "Montgomery, AL", "birmingham": "Birmingham, AL", "spartanburg": "Spartanburg, SC", "charleston": "Charleston, SC",
+    "prince george's county": "Prince George's County, MD", "twin cities": "Twin Cities, MN", "providence": "Providence, RI",
+}
+# Employers that work in one area: used when the posting names only a school or nothing at all
+ORG_PLACE = {
+    "uplift education": "Dallas-Fort Worth, TX", "success academy": "New York, NY", "amber charter": "New York, NY",
+    "harlem village": "New York, NY", "brooke charter": "Boston, MA", "impact public schools": "Puget Sound, WA",
+    "dc scholars": "Washington, DC", "inspirenola": "New Orleans, LA", "firstline": "New Orleans, LA",
+    "fortune school": "Sacramento, CA", "meeting street": "South Carolina", "constellation": "Ohio",
+}
+_BY_NAME = {n.lower(): n for n in STATES.values()}
+_REMOTE_RE = re.compile(r"\bremote\b|home office|^flexible|anywhere|all regions|^national$|^multiple$", re.I)
+
+
+def _place(part):
+    """Return a tidy 'City, ST' (or a full state name) for one place, or None if it can't be read."""
+    p = re.sub(r"\s*\((?:or within|address coming)[^)]*\)", "", part.strip(), flags=re.I)
+    p = re.sub(r"\s+Office$", "", p).strip()
+    p = re.sub(r",?\s*(United States|USA)$", "", p).strip(" ,")
+    low = p.lower()
+    if not p or low in ("n/a", "n/a, n/a"):
+        return None
+    m = re.fullmatch(r"US-([A-Z]{2})-(.+)", p)
+    if m and m.group(1) in STATES:
+        return f"{m.group(2)}, {m.group(1)}"
+    m = re.fullmatch(r"([A-Z]{2}) - (.+)", p)
+    if m and m.group(1) in STATES:
+        rest = re.sub(r"\s*\(Region\)$", "", m.group(2)).strip()
+        return rest if rest.lower() in _BY_NAME else f"{rest}, {m.group(1)}"
+    m = re.fullmatch(r"(.+?),\s*([A-Za-z ]+)", p)
+    if m and m.group(2).strip().lower() in _BY_NAME and not re.search(r",\s*[A-Z]{2}$", p):
+        st = next(ab for ab, nm in STATES.items() if nm.lower() == m.group(2).strip().lower())
+        return f"{m.group(1).strip()}, {st}"
+    if low in CITY_STATE:
+        return CITY_STATE[low]
+    if low in _BY_NAME:
+        return _BY_NAME[low]
+    if p in STATES:
+        return STATES[p]
+    if " - " in p:
+        bits = [b.strip().lower() for b in p.split(" - ")]
+        for b in bits:
+            if b in CITY_STATE:
+                return CITY_STATE[b]
+    return None
+
+
+def normalize_place(loc, org=""):
+    """Turn messy locations (bare cities, full state names, 'US-IL-Chicago', school names) into 'City, ST'."""
+    loc = (loc or "").strip()
+    if re.search(r",\s*[A-Z]{2}\b", loc):
+        return re.sub(r"\s*\(Address coming soon!?\)", "", loc)
+    if re.fullmatch(r"(?i)(US-)?remote(\s*[-/,]\s*(US|N/A|home office))?|home office|remote \(us\)", loc):
+        return "Remote"
+    if _REMOTE_RE.search(loc):
+        return "Remote" if re.search(r"\bremote\b", loc, re.I) and not re.search(r"\(United States\)", loc) and len(loc) < 40 and not re.search(r"[A-Z]{2}-|\d", loc) and not re.search(r"\bremote\s*-\s*\w", loc, re.I) and not re.search(r"\(", loc) and not re.search(r"[;|]", loc) else loc
+    if re.search(r"queensland|new zealand|australia|whanganui", loc, re.I):
+        return loc
+    parts = [x for x in re.split(r"\s*(?:\||;|&)\s*", loc) if x]
+    out = []
+    for x in parts:
+        if re.search(r"\bremote\b", x, re.I):
+            t = "Remote"
+        else:
+            t = _place(x)
+        if t and t not in out:
+            out.append(t)
+    states = {t.rsplit(", ", 1)[-1] for t in out if ", " in t}
+    out = [t for t in out if not (t.lower() in _BY_NAME and any(t == STATES.get(s) for s in states))]
+    if out and all(t == "Remote" or t in _BY_NAME.values() or re.search(r",\s*[A-Z]{2}$", t) for t in out):
+        return "; ".join(out)
+    low = (org or "").lower()
+    for key, place in ORG_PLACE.items():
+        if key in low:
+            return place
+    if loc.lower() in ("us", "united states", "united states.", "n/a, n/a", "new city, country", "remote, n/a"):
+        return "United States"
+    return loc
+
+
 _ABBR_BY_NAME = {name.lower(): ab for ab, name in STATES.items()}
 _KEEP_CAPS = {"USA", "US", "NYC", "DC", "NJ", "NY"}
 
@@ -1615,7 +1711,11 @@ def main():
         if job["url"] and job["url"] not in seen and job["org"] not in EXCLUDED_ORGS and is_immediate(job["title"]):
             seen.add(job["url"])
             job.pop("summary", None)
-            job["location"] = clean_location(job.get("location"))
+            job["location"] = clean_location(normalize_place(job.get("location"), job.get("org")))
+            if job.get("states") in (["Multiple or unspecified"], None):
+                found = states_in(job["location"])
+                if found:
+                    job["states"] = found
             job["type"] = norm_type(job.get("type"))
             if PER_DIEM_RE.search(job["title"]):
                 job["type"] = "Contract"
